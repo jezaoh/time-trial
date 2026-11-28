@@ -5,6 +5,8 @@ Saída (resolução cheia, na pasta de cada folha): m_roupa.webp, m_pele.webp, m
 O jogo monta o "base" (pele em cinza) na hora, com filtro de canvas.
 Rodar da raiz:  python3 tools/poly/mascaras_npc.py [--previa pasta]"""
 import os, sys, colorsys, math
+import numpy as np
+from scipy import ndimage as ndi
 from PIL import Image
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CB = os.path.join(RAIZ, 'prototipos/2026-11-26/ciclista branco')
@@ -22,21 +24,28 @@ def faz(pasta, arq, FW, ox, oy, empe):
     BB = S((147, 234)); RODAS = [S((72, 228)), S((252, 228))]
     TUBOS = [(BB, RODAS[0]), (BB, S((118, 150))), (BB, S((232, 152))), (S((118, 150)), S((232, 152))), (S((118, 150)), RODAS[0]), (S((232, 152)), RODAS[1])]
     topo = 150 + oy; barra = 185 + oy
+    # 28/11 (dono: "a cor do quadro sobrepõe a perna"): QUADRO = branco que fica no MESMO lugar em quase todos os quadros
+    # (a bike é parada, só o corpo se mexe), e perto dos tubos. Antes era só "perto dos tubos" e pegava perna, bermuda e sapato.
+    A = np.array(im).astype(float); n = W // FW
+    fr = np.stack([A[:, q * FW:(q + 1) * FW] for q in range(n)]); lum = fr[..., :3].mean(3); sat = fr[..., :3].max(3) - fr[..., :3].min(3)
+    claro = (fr[..., 3] > 200) & (lum > 165) & (sat < 30)
+    fixo = np.mean([ndi.binary_dilation(c) for c in claro], 0) >= .6
+    quadro_q = ndi.binary_dilation(fixo) & claro             # por quadro: claro agora e claro "sempre" ali
     for y in range(H):
         for x in range(W):
             r, g, b, a = src[x, y]
             if a < 10: continue
-            lx = x % FW
+            lx = x % FW; q = x // FW
             h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
             if .015 < h < .125 and s > .22 and v > .25: mp['pele'][x, y] = a; continue
             if s > .2 or v < .4: continue          # 28/11: .5 → .4 (a perna de dentro, cinza-azulada ~125, entra no uniforme)
-            if any(44 < math.hypot(lx - cx, y - cy) < 60 for cx, cy in RODAS): continue
-            if y < 42 + (12 if empe else 0) and lx > 200 + ox: continue          # capacete branco
+            naRoda = any(44 < math.hypot(lx - cx, y - cy) < 60 for cx, cy in RODAS)   # garfo e gancheiras cruzam o anel
+            if y < (46 if empe else 42) and lx > 200 + ox: continue          # capacete branco (em pé: 54 pegava o ombro)
             if 165 + ox < lx < 198 + ox and 168 + oy < y < 210 + oy: continue   # caramanhola
-            tubo = any(perto_linha(lx, y, A, B, 6) for A, B in TUBOS) or perto_linha(lx, y, BB, S((118, 150)), 13)
-            if y < topo and not (empe and tubo and y > topo - 12): mp['roupa'][x, y] = a; continue
-            if tubo: mp['quadro'][x, y] = a
-            elif lx < 170 + ox and y < barra: mp['roupa'][x, y] = a
+            tubo = any(perto_linha(lx, y, A_, B_, 9) for A_, B_ in TUBOS) or perto_linha(lx, y, BB, S((118, 150)), 13)
+            if tubo and quadro_q[q, y, lx] and y > topo - 6: mp['quadro'][x, y] = a; continue
+            if naRoda: continue
+            if y < topo or (lx < 170 + ox and y < barra): mp['roupa'][x, y] = a
     for k, m in mk.items():
         o = Image.new('RGBA', im.size, (255, 255, 255, 0)); o.putalpha(m); o.save(os.path.join(CB, pasta, f'm_{k}.webp'), quality=88, method=6)
     if '--previa' in sys.argv:

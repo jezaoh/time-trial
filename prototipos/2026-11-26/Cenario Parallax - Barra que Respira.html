@@ -232,7 +232,7 @@ nav.abas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 </aside>
 
 <script>
-const VERSAO='28/11/2026 13:40 provador na Garagem';
+const VERSAO='28/11/2026 13:55 quadro e rodas de carbono no lugar certo';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:1,morde:1.5,come:6,tauIn:.06,volta:.1,dureza:0,vazio:5,   // 27/11 12:29: números do dono (GM)
@@ -803,6 +803,7 @@ function desenhaCiclista(s,dt,u){
   const PJf=folhasJogador(),fS=PJf?PJf.ped:SPR,fT=PJf?PJf.lev:LEV.img,fE=PJf?PJf.empe:EMPE.img;
  const tr=ok(EMPE.img)?S.empeA:0,E=EMPE;let aS=1-tr,aT=0,aE=tr;
  if(ok(LEV.img)&&tr>0&&tr<1){const e=.12;aS=tr<e?1-tr/e:0;aE=tr>1-e?(tr-1+e)/e:0;aT=1-Math.max(aS,aE)}   // pontas: esmaece 12% para entrar/sair da animação
+ rodasGiram(k,0,S.v,garRodas(),true,'atras');   // carbono atrás do ciclista
  if(ok(SPR)&&aS>0){const q=Math.floor(S.quadro)%NQ;ox.globalAlpha=aS;ox.drawImage(fS,q*FW,0,FW,FH,-w/2,-PE*k,w,h)}
  if(aT>0){const q=clamp(Math.round(tr*(LEV.n-1)),0,LEV.n-1);ox.globalAlpha=aT;ox.drawImage(fT,q*E.fw,0,E.fw,E.fh,(E.dx-E.fw/2)*k,-E.pe*k,E.fw*k,E.fh*k)}
  if(aE>0){const n=Math.max(1,Math.round(E.img.naturalWidth/E.fw)),q=Math.floor(S.quadro/NQ*n)%n;
@@ -1005,6 +1006,7 @@ function desenhaNPC(n,sk,bx,yT,RT,cw,s){const x=bx+(n.x-S.x)*sk;if(x<-cw||x>W+cw
  ox.fillStyle='rgba(0,0,0,.2)';ox.beginPath();ox.ellipse(0,0,w*.42,h*.035,0,0,7);ox.fill();
  const q=Math.floor(n.quadro)%NQ;
  const ea=fe?n.empeA:0,A0=ox.globalAlpha;   // 28/11: NPC pedala em pé no ataque/sprint (troca suave)
+ if(n.rodas)rodasGiram(k,0,n.v,n.rodas,true,'atras');
  if(ea<1){ox.globalAlpha=A0*(1-ea);if(fo)ox.drawImage(fo,q*FW/2,0,FW/2,FH/2,-w/2,-PE*k,w,h);else if(ok(SPR))ox.drawImage(SPR,q*FW,0,FW,FH,-w/2,-PE*k,w,h)}
  if(ea>0){const E=EMPE,ne=Math.max(1,Math.round(E.img.naturalWidth/E.fw)),qe=Math.floor(n.quadro/NQ*ne)%ne;ox.globalAlpha=A0*ea;
   ox.drawImage(fe,qe*E.fw/2,0,E.fw/2,E.fh/2,(E.dx-E.fw/2)*k,-E.pe*k,E.fw*k,E.fh*k)}
@@ -1014,12 +1016,16 @@ function desenhaNPC(n,sk,bx,yT,RT,cw,s){const x=bx+(n.x-S.x)*sk;if(x<-cw||x>W+cw
  if(n.fala&&n.fala.t>0)FALAS_TELA.push({x:x+w*.08,y:y-h*1.0,s:n.fala.s,a:clamp(n.fala.t*3,0,1)*Math.min(1,(FALA.cfg.dur-n.fala.t)*6)*n.a})}
 // rodas da Garagem: 0 original · 1 perfil 40 · 2 perfil 60 · 3 disco atrás + perfil 60 na frente (aro de carbono por cima da arte)
 const RODA_P=[0,.12,.24,.24];
-function rodasGiram(k,giro,v,tipo=0,reflexo=true){const rr0=50*k,wv=v/.34;   // reflexo=false: parada (prévia da Garagem), sem o traço
- [72,252].forEach((cx,i)=>{const X=(cx-FW/2)*k,Y=(228-PE)*k;
-  if(tipo===3&&i===0){ox.save();const g=ox.createRadialGradient(X-rr0*.3,Y-rr0*.3,rr0*.1,X,Y,rr0*1.02);g.addColorStop(0,'#4a505a');g.addColorStop(1,'#16181d');
+// 28/11 (dono: "as rodas sobrepõem o quadro"): parte 'atras' = aro de carbono/disco, desenhado ANTES do ciclista (garfo, gancheira e
+// câmbio ficam na frente; o pneu e o aro claro da arte cobrem a borda de fora); parte 'frente' = borrão e reflexo, depois do ciclista.
+// Centros = os das rodas redesenhadas na folha (tools/poly/limpar_recorte.py): 73,3 e 250,9.
+function rodasGiram(k,giro,v,tipo=0,reflexo=true,parte='frente'){const rr0=50*k,wv=v/.34;   // reflexo=false: parada (prévia da Garagem), sem o traço
+ [73.3,250.9].forEach((cx,i)=>{const X=(cx-FW/2)*k,Y=(228-PE)*k;
+  if(parte==='atras'){if(tipo===3&&i===0){ox.save();const g=ox.createRadialGradient(X-rr0*.3,Y-rr0*.3,rr0*.1,X,Y,rr0*1.02);g.addColorStop(0,'#4a505a');g.addColorStop(1,'#16181d');
    ox.fillStyle=g;ox.beginPath();ox.arc(X,Y,rr0*1.0,0,7);ox.fill();ox.fillStyle='#8a929c';ox.beginPath();ox.arc(X,Y,rr0*.1,0,7);ox.fill();ox.restore();return}
   if(tipo>0){const d=RODA_P[tipo];ox.save();ox.strokeStyle='#1b1e24';ox.lineWidth=rr0*d;ox.beginPath();ox.arc(X,Y,rr0*(1-d/2),0,7);ox.stroke();
-   ox.strokeStyle='rgba(255,255,255,.14)';ox.lineWidth=Math.max(1,rr0*.03);ox.beginPath();ox.arc(X,Y,rr0*(1-d*.75),Math.PI*1.1,Math.PI*1.6);ox.stroke();ox.restore()}
+   ox.strokeStyle='rgba(255,255,255,.14)';ox.lineWidth=Math.max(1,rr0*.03);ox.beginPath();ox.arc(X,Y,rr0*(1-d*.75),Math.PI*1.1,Math.PI*1.6);ox.stroke();ox.restore()}return}
+  if(tipo===3&&i===0)return;
   ox.save();ox.globalAlpha*=.16*clamp(wv/20,0,1);ox.fillStyle='#d8dde3';ox.beginPath();ox.arc(X,Y,rr0,0,7);ox.fill();ox.restore();
   if(!reflexo)return;
   ox.save();ox.globalAlpha*=.55*clamp(1-wv/45,.15,1);ox.strokeStyle='#eef2f6';ox.lineWidth=Math.max(1,1.6*k);ox.beginPath();
@@ -1605,8 +1611,8 @@ const GAR_Q=6;
 function garPrevia(){const c=document.getElementById('garCv');if(!c)return;const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
  const PJf=folhasJogador(garCores(true)),im=PJf?PJf.ped:SPR;if(!ok(SPR)){setTimeout(garPrevia,300);return}
  const k=Math.min(c.width/FW,(c.height-10)/FH),w=FW*k,h=FH*k;g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(c.width/2,PE*k+4,w*.42,h*.035,0,0,7);g.fill();
- g.drawImage(im,GAR_Q*FW,0,FW,FH,c.width/2-w/2,4,w,h);
- const sv=ox;ox=g;g.save();g.translate(c.width/2,4+PE*k);rodasGiram(k,0,0,garRodas(true),false);g.restore();ox=sv}
+ const sv=ox;ox=g;g.save();g.translate(c.width/2,4+PE*k);rodasGiram(k,0,0,garRodas(true),false,'atras');g.restore();ox=sv;
+ g.drawImage(im,GAR_Q*FW,0,FW,FH,c.width/2-w/2,4,w,h)}
 // botões embaixo da prévia: o que está provando, com COMPRAR (ou quanto falta)
 function garProvaHTML(){const L=Object.entries(GAR_PROVA).map(([cat,id])=>[cat,id,garOp(cat,id),GAR.find(c=>c.k===cat)]).filter(x=>x[2]);
  if(!L.length)return'';
