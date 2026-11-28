@@ -226,7 +226,7 @@ nav.abas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 </aside>
 
 <script>
-const VERSAO='28/11/2026 NPCs em pé também nas subidas';
+const VERSAO='28/11/2026 13:07 recorte do ciclista limpo';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:1,morde:1.5,come:6,tauIn:.06,volta:.1,dureza:0,vazio:5,   // 27/11 12:29: números do dono (GM)
@@ -1586,11 +1586,12 @@ function garEscolhe(cat,id){const o=garOp(cat,id);if(!o||trava('g'+cat+id))retur
   confirmar('COMPRAR '+(o[1]||C.n)+'?',`${C.n} · <b class="ac">${fmt(o[3],0)} moedas</b>. Você tem ${fmt(CS.moedas,0)}; fica com ${fmt(CS.moedas-o[3],0)}. Já passa a usar.`,
    ()=>{if(garTem(cat,id)||CS.moedas<o[3])return;CS.moedas-=o[3];CS.gar.tem[cat+':'+id]=1;som('moeda');CS.gar.uso[cat]=id;csSalvar();renderCentral()});return}
  CS.gar.uso[cat]=id;csSalvar();renderCentral()}
-// prévia: o seu ciclista parado (quadro 0) com as peças escolhidas
+// prévia: o seu ciclista parado com as peças escolhidas. 28/11: quadro 6 (pé em cima; no quadro 0 a coroa preta cobria o pé)
+const GAR_Q=6;
 function garPrevia(){const c=document.getElementById('garCv');if(!c)return;const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
  const PJf=folhasJogador(),im=PJf?PJf.ped:SPR;if(!ok(SPR)){setTimeout(garPrevia,300);return}
  const k=Math.min(c.width/FW,(c.height-10)/FH),w=FW*k,h=FH*k;g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(c.width/2,PE*k+4,w*.42,h*.035,0,0,7);g.fill();
- g.drawImage(im,0,0,FW,FH,c.width/2-w/2,4,w,h);
+ g.drawImage(im,GAR_Q*FW,0,FW,FH,c.width/2-w/2,4,w,h);
  const sv=ox;ox=g;g.save();g.translate(c.width/2,4+PE*k);rodasGiram(k,0,0,garRodas());g.restore();ox=sv}
 // compra: confere o saldo NA HORA, desconta e entrega juntos e salva; travada contra toque duplo
 // 28/11: toda compra pergunta antes ("tem que perguntar se quer mesmo")
