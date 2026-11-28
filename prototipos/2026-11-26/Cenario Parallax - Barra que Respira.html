@@ -232,7 +232,7 @@ nav.abas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 </aside>
 
 <script>
-const VERSAO='28/11/2026 13:55 quadro e rodas de carbono no lugar certo';
+const VERSAO='28/11/2026 14:30 ver as etapas dos Tours';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:1,morde:1.5,come:6,tauIn:.06,volta:.1,dureza:0,vazio:5,   // 27/11 12:29: números do dono (GM)
@@ -438,10 +438,25 @@ const campDef=id=>CAMP.lista.find(c=>c.id===id);
 const campInsc=()=>CAMP.insc[Math.min(CS.pat,CAMP.insc.length-1)];
 const campAtivo=()=>CS.camp&&campDef(CS.camp.id)?CS.camp:null;
 // trechos da etapa i: plano ondulado entre as subidas; subida em 2 partes (75% e 100% do pico); descida
-function campSegs(C,i){const km=C.km,E=campDef(C.id).et[i],out=[],plano=(a,b)=>{let x=a;while(x<b-1){const l=Math.min(b-x,ri(700,1400));out.push({len:l,g:ri(-1.2,1.6)});x+=l}};
+function campSegs(C,i,fixo){const km=C.km,E=campDef(C.id).et[i],out=[],plano=(a,b)=>{let x=a;while(x<b-1){const l=Math.min(b-x,fixo?1000:ri(700,1400));out.push({len:l,g:fixo?.2:ri(-1.2,1.6)});x+=l}};
  let cur=0;for(const[a,b,p,d]of E.cl){const s=a*km*1000,e=b*km*1000,de=d*km*1000;plano(cur,s);
   out.push({len:(e-s)*.4,g:p*.75},{len:(e-s)*.6,g:p},{len:Math.max(200,de-e),g:-p*.9});cur=de}
  plano(cur,km*1000+3000);return out}
+// 28/11: prévia das etapas (pedido do dono: ver as pistas mesmo sem moedas para se inscrever). Altimetria sem o sorteio do plano.
+let TOUR_VER=null;
+function campPrevia(id){const D=campDef(id),C=campAtivo(),km=C&&C.id===id?C.km:patAtual().km;
+ return D.et.map((E,i)=>{const sg=campSegs({id,km},i,true),pts=[[0,0]];let x=0,h=0,sobe=0;
+  for(const q of sg){const l=Math.min(q.len,km*1000-x);if(l<=0)break;x+=l;const dh=l*q.g/100;h+=dh;if(dh>0)sobe+=dh;pts.push([x,h])}
+  const mn=Math.min(...pts.map(p=>p[1])),mx=Math.max(...pts.map(p=>p[1])),W=300,H=56,esc=Math.max(mx-mn,60);
+  const pl=pts.map(([a,b])=>(a/(km*1000)*W).toFixed(1)+','+(H-2-(b-mn)/esc*(H-8)).toFixed(1)).join(' ');
+  const svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:56px;display:block"><polygon points="0,${H} ${pl} ${W},${H}" fill="rgba(255,200,40,.22)"/><polyline points="${pl}" fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+  const pico=Math.max(...E.cl.map(c=>c[2]));
+  return {n:E.n,svg,txt:`${E.cl.length} subida${E.cl.length>1?'s':''} · pico ${fmt(pico,pico%1?1:0)}% · +${fmt(sobe,0)} m`+(E.cl.some(c=>c[1]>=1)?' · chegada no alto':'')}})}
+function campVerHTML(id){const D=campDef(id),C=campAtivo(),km=C&&C.id===id?C.km:patAtual().km;
+ return `<div class="card larga" id="tourVer"><div class="linha"><span class="selo">ETAPAS · ${D.esp.toUpperCase()}</span><h3>${D.n}</h3>
+  <button class="lp sec peq" data-tourver="${id}" type="button" style="margin-left:auto">FECHAR</button></div>
+  <p>5 etapas de ${km} km. A pista de cada etapa é sempre a mesma.</p>
+  ${campPrevia(id).map((e,i)=>`<div style="display:flex;flex-direction:column;gap:2px"><p><span class="ac">${i+1}. ${e.n}</span> · ${e.txt}</p>${e.svg}</div>`).join('')}</div>`}
 function campInscrever(id){const D=campDef(id),p=campInsc();if(campAtivo()||(!LAB()&&CS.moedas<p))return;if(!LAB())CS.moedas-=p;
  const forca=Math.max(patAtual().forca,FTPv()),nomes=NOMES.slice().sort(()=>Math.random()-.5),G=[];
  for(const[t,q]of Object.entries(D.grade))for(let k=0;k<q;k++){const fraco=t==='fraco';
@@ -1538,12 +1553,15 @@ function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};   // saiu da Gara
     <div class="etapas">${D.et.map((e,i)=>`<span class="${i<C.etapa?'ok':i===C.etapa?'ag':''}">${i+1}${i<C.etapa&&C.pos[i]?' · '+C.pos[i]+'º':''}</span>`).join('')}</div>
     <p>${C.etapa?`Geral: <span class="ac">${eu.pos}º</span>${eu.gap>0?' · +'+relogio(eu.gap)+' do líder ('+esc(G[0].nome)+')':' · você lidera!'}`:'Geral: começa na 1ª etapa'}</p>
     <div class="linha"><button class="lp peq" data-etapa="1" type="button">CORRER ETAPA ${C.etapa+1}</button>
-     <button class="lp sec peq" data-desiste="1" type="button">DESISTIR</button></div></div>`)}
+     <button class="lp sec peq" data-tourver="${D.id}" type="button">${TOUR_VER===D.id?'FECHAR ETAPAS':'VER ETAPAS'}</button>
+     <button class="lp sec peq" data-desiste="1" type="button">DESISTIR</button></div></div>`);if(TOUR_VER===D.id)h.push(campVerHTML(D.id))}
   else{const p=campInsc();
    CAMP.lista.forEach(D=>{const sem=!LAB()&&CS.moedas<p,tit=cqQ('tit_'+D.id);
     h.push(`<div class="card"><span class="selo">CORRIDA · TOUR · ${D.esp.toUpperCase()}</span><h3>${D.n}</h3><p>${D.d} 5 etapas de ${patAtual().km} km, os mesmos 14 rivais; ganha quem somar menos tempo.</p>
      <p>Inscrição <span class="ac">${fmt(p,0)}</span> · campeão leva ${fmt(p*CAMP.premio[0],0)} e sobe de patente${tit?' · <span class="ac">🏆 ×'+tit+'</span>':''}</p>
-     <button class="lp peq" data-tour="${D.id}" type="button" ${sem?'disabled':''}>${sem?'SEM MOEDAS':'INSCREVER'}</button></div>`)})}
+     <div class="linha"><button class="lp peq" data-tour="${D.id}" type="button" ${sem?'disabled':''}>${sem?'SEM MOEDAS':'INSCREVER'}</button>
+     <button class="lp sec peq" data-tourver="${D.id}" type="button">${TOUR_VER===D.id?'FECHAR':'VER ETAPAS'}</button></div></div>`)});
+   if(TOUR_VER&&campDef(TOUR_VER))h.push(campVerHTML(TOUR_VER))}
   if(GM)h.push(`<div class="card"><span class="selo">SÓ GM · TESTE</span><h3>CONTRARRELÓGIO</h3><p>${fmt(P.dist,0)} km contra o relógio (recorde local). Usa os ajustes.</p>
    <button class="lp sec peq" data-modo="crono" type="button">TESTAR</button></div>`)}
  else if(abaAtual==='habil'){const s=CS.sk,bd=B(),ftp=ftpDe(CS.nivel,s.motor),kg=ECO.peso-s.escalada,nx=xpNec(CS.nivel),fim=CS.nivel>=ECO.nivelMax;
@@ -1588,6 +1606,8 @@ function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};   // saiu da Gara
  conteudo.querySelectorAll('[data-atr]').forEach(b=>b.onclick=()=>{const k=b.dataset.atr;if(trava('a'+k))return;
   if(CS.pontos>0&&CS.sk[k]<ECO.maxAtr){CS.pontos--;CS.sk[k]++;csSalvar()}renderCentral()});
  conteudo.querySelectorAll('[data-compra]').forEach(b=>b.onclick=()=>comprar(b.dataset.compra));
+ conteudo.querySelectorAll('[data-tourver]').forEach(b=>b.onclick=()=>{const id=b.dataset.tourver;TOUR_VER=TOUR_VER===id?null:id;const st=conteudo.scrollTop;renderCentral();conteudo.scrollTop=st;
+  const v=document.getElementById('tourVer');if(v)v.scrollIntoView({behavior:'smooth',block:'nearest'})});
  conteudo.querySelectorAll('[data-tour]').forEach(b=>b.onclick=()=>{const D=campDef(b.dataset.tour),p=campInsc();
   confirmar('INSCREVER NO '+D.n+'?',`Inscrição <b class="ac">${fmt(p,0)} moedas</b>. Você tem ${fmt(CS.moedas,0)}; fica com ${fmt(CS.moedas-p,0)}. Desistir no meio devolve só 30%.`,()=>{campInscrever(D.id);renderCentral()})});
  conteudo.querySelectorAll('[data-etapa]').forEach(b=>b.onclick=()=>{if(trava('e'))return;comecar('corrida',{etapa:true})});
