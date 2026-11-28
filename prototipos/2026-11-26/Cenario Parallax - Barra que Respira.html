@@ -86,7 +86,13 @@ nav.abas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .chip:disabled{opacity:.35;cursor:default}
 .chip .moeda{width:14px;height:14px}
 .chip .sw{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
-.garPrev{align-items:center;text-align:center}.garPrev canvas{position:static;flex:none;height:min(150px,32vh);width:auto;background:radial-gradient(ellipse at 50% 80%,#3a4a5e,#222c38 70%)}
+.chip.gar.prova{background:#33404f;outline:2px dashed var(--acc);outline-offset:-2px}
+.provando{display:flex;flex-direction:column;gap:6px;align-items:stretch}.provando b{font:italic 900 13px system-ui;color:var(--acc)}
+.chip.compra{background:var(--acc);color:#1c2634;padding:7px 24px;justify-content:center}#garTira{justify-content:center}.chip.compra:disabled{background:#33404f;color:var(--fg);opacity:.7}
+.garPrev{align-items:center;text-align:center;position:sticky;top:0;z-index:3;background-color:rgb(28,38,52);box-shadow:0 6px 14px rgba(0,0,0,.45)}   /* 28/11: prévia fica no topo ao rolar */
+.garPrev{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 16px;padding-top:8px;padding-bottom:8px}
+.garPrev p{margin:0;font-size:12px;max-width:340px}.garLado{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
+.garPrev canvas{position:static;flex:none;height:min(130px,24vh);width:auto;background:radial-gradient(ellipse at 50% 80%,#3a4a5e,#222c38 70%)}
 #central footer{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 #fim{background:rgba(8,12,22,.62);display:flex;align-items:center;justify-content:center;padding:16px}
 #fim .card{width:min(460px,100%);max-height:100%;overflow-y:auto}
@@ -226,7 +232,7 @@ nav.abas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 </aside>
 
 <script>
-const VERSAO='28/11/2026 13:27 recorte profissional + rodas redesenhadas';
+const VERSAO='28/11/2026 13:40 provador na Garagem';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:1,morde:1.5,come:6,tauIn:.06,volta:.1,dureza:0,vazio:5,   // 27/11 12:29: números do dono (GM)
@@ -406,10 +412,12 @@ const GAR=[
  {k:'rodas',n:'RODAS',d:'Aro de carbono. Só visual.',campo:null,op:[['orig','ORIGINAL',0,0],['p40','PERFIL 40',1,3000],['p60','PERFIL 60',2,6000],['disco','DISCO + PERFIL 60',3,10000]]},
  {k:'pele',n:'PELE',d:'Grátis: escolha a sua.',campo:'pele',op:[['orig','ORIGINAL',null,0],['p1','','#f3cfa6',0],['p2','','#e2ad7e',0],['p3','','#c68642',0],['p4','','#9b6338',0],['p5','','#6b4226',0]]}];
 const garOp=(cat,id)=>{const C=GAR.find(c=>c.k===cat);return C&&C.op.find(o=>o[0]===id)};
-const garUso=cat=>{const id=(CS.gar.uso||{})[cat];return garOp(cat,id)||GAR.find(c=>c.k===cat).op[0]};
+// 28/11 (pedido do dono): PROVADOR — tocar numa peça que não é sua só veste na prévia (mesmo sem moedas); comprar no botão embaixo dela
+let GAR_PROVA={};
+const garUso=(cat,pr)=>{const id=pr&&GAR_PROVA[cat]||(CS.gar.uso||{})[cat];return garOp(cat,id)||GAR.find(c=>c.k===cat).op[0]};
 const garTem=(cat,id)=>{const o=garOp(cat,id);return !!o&&(o[3]===0||!!(CS.gar.tem||{})[cat+':'+id])};
-function garCores(){const c={};for(const C of GAR)if(C.campo)c[C.campo]=garUso(C.k)[2];return c}
-const garRodas=()=>garUso('rodas')[2];
+function garCores(pr){const c={};for(const C of GAR)if(C.campo)c[C.campo]=garUso(C.k,pr)[2];return c}
+const garRodas=pr=>garUso('rodas',pr)[2];
 let PJ={key:null};
 // ---------- TOURS (28/11, do campeonato.js antigo): dentro de CORRIDA. 5 etapas, mesmos 14 rivais, geral por tempo somado ----------
 const CAMP={insc:[1500,1800,2200,2600,3000,3500,4000],   // inscrição por patente
@@ -535,7 +543,7 @@ function cqTick(dt){if(!cqVivo()||S.fim)return;const kmh=S.v*3.6,g=rampa(S.x),b=
 // fim de pedalada: contadores permanentes + checa (as linhas de conquista entram no placar)
 function cqFim(o){if(LAB()||!CQS)return[];CQF=o;CS.cq.elev=(CS.cq.elev||0)+S.ganho;cqChecar(false);CQS=null;
  return CQ_RUN.map(c=>['CONQUISTA: '+c.n,CQ_DIF[c.dif].m?'+'+CQ_DIF[c.dif].m+' moedas':'medalha'])}
-function folhasJogador(){const c=garCores();if(!c.roupa&&!c.pele&&!c.quadro)return null;const key=JSON.stringify(c);
+function folhasJogador(c=garCores()){if(!c.roupa&&!c.pele&&!c.quadro)return null;const key=JSON.stringify(c);
  if(PJ.key!==key||!PJ.ped||!PJ.empe||!PJ.lev){if(!okF('ped')||!okF('empe')||!okF('lev'))return null;PJ={key,ped:pintar('ped',c,1),empe:pintar('empe',c,1),lev:pintar('lev',c,1)}}
  return PJ}
 function ganharXP(x){let up=0;if(CS.nivel>=ECO.nivelMax){CS.xp=0;return 0}CS.xp+=x;
@@ -1462,7 +1470,7 @@ const conteudo=document.getElementById('conteudo');let abaAtual='pedalar';
 // trava contra toque duplo: a mesma ação não repete em menos de 300 ms
 const TRAVA={},trava=k=>{const n=performance.now();if(n-(TRAVA[k]||0)<300)return true;TRAVA[k]=n;return false};
 function abreCentral(aba){if(MODO!=='abertura')return;abaAtual=aba||abaAtual;centralEl.hidden=false;mostraInicio(false);renderCentral();conteudo.scrollTop=0}
-function fechaCentral(){centralEl.hidden=true;if(MODO==='abertura'&&INTRO.botoes)mostraInicio(true)}
+function fechaCentral(){centralEl.hidden=true;GAR_PROVA={};if(MODO==='abertura'&&INTRO.botoes)mostraInicio(true)}
 document.getElementById('cVoltar').onclick=fechaCentral;
 // NOME DO JOGADOR (28/11): pedido na 1ª vez que toca em PEDALAR AGORA/CENTRAL; troca tocando nele na Central
 const nomeEl=document.getElementById('nomeDlg'),nomeIn=document.getElementById('nomeIn');let nomeDepois=null;
@@ -1492,7 +1500,7 @@ function vaiAba(dir){const L=abasLista(),i=L.indexOf(abaAtual),j=i+dir;if(j<0||j
 centralEl.querySelectorAll('.aba').forEach(b=>b.onclick=()=>{abaAtual=b.dataset.aba;renderCentral();conteudo.scrollTop=0});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const imgItem=id=>id==='reset'?'':`<img src="elementos/${GARRAFA(id)?id+'_5':id}.webp" alt="">`;
-function renderCentral(){
+function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};   // saiu da Garagem: tira o que estava provando
  document.getElementById('cMoedas').textContent=fmt(CS.moedas,0);
  document.getElementById('cNivel').textContent='NÍVEL '+CS.nivel;
  document.getElementById('cNome').innerHTML=esc(meuNome())+'<i>✎</i>';
@@ -1556,11 +1564,11 @@ function renderCentral(){
    (banana até 5, gel até 3, 1 garrafa de isotônico, 1 gel azul). Só sai do inventário o que você usar.</p></div>`)}
  else if(abaAtual==='garagem'){
   h.push(`<div class="card larga garPrev"><canvas id="garCv" width="640" height="300" aria-label="Seu ciclista"></canvas>
-   <p>Só visual: não muda a força. Toque numa peça para comprar; o que já é seu, toque para usar.</p></div>`);
-  GAR.forEach(C=>{const u=garUso(C.k)[0];
+   <div class="garLado">${garProvaHTML()||'<p>Só visual: não muda a força. Toque numa peça para PROVAR (mesmo sem moedas); o que já é seu, toque para usar.</p>'}</div></div>`);
+  GAR.forEach(C=>{const u=garUso(C.k)[0],pv=GAR_PROVA[C.k];
    h.push(`<div class="card${C.k==='uniforme'?' larga':''}"><div class="linha"><h3>${C.n}</h3><span style="color:var(--dim)">${C.d}</span></div><div class="linha">${C.op.map(o=>{
     const tem=garTem(C.k,o[0]),cor=C.k==='rodas'?'':`<i class="sw" style="background:${o[2]||(C.k==='pele'?'#e2ad7e':'#f4f6f8')}"></i>`;
-    return `<button class="chip gar" data-gar="${C.k}:${o[0]}" type="button" aria-pressed="${u===o[0]}" ${!tem&&CS.moedas<o[3]&&!LAB()?'disabled':''}>${cor}${o[1]?esc(o[1]):''}${tem?'':` <i class="moeda"></i>${fmt(o[3],0)}`}</button>`}).join('')}</div></div>`)})}
+    return `<button class="chip gar${pv===o[0]?' prova':''}" data-gar="${C.k}:${o[0]}" type="button" aria-pressed="${!pv&&u===o[0]}">${cor}${o[1]?esc(o[1]):''}${tem?'':` <i class="moeda"></i>${fmt(o[3],0)}`}</button>`}).join('')}</div></div>`)})}
  else{CS.conq=CS.conq||{};const tot=CONQ.filter(c=>CS.conq[c.id]).length;
   h.push(`<div class="card larga"><div class="linha"><h3>CONQUISTAS</h3><span class="ac">${tot} de ${CONQ.length}</span></div>
    <div class="xp"><i style="width:${tot/CONQ.length*100}%"></i></div><p>Recompensa: fácil 10 · média 25 · difícil 50 · lendária 100 moedas (paga uma vez).</p></div>`);
@@ -1580,20 +1588,31 @@ function renderCentral(){
  conteudo.querySelectorAll('[data-desiste]').forEach(b=>b.onclick=()=>{const C=campAtivo();if(!C)return;
   confirmar('DESISTIR DO TOUR?',`Você recebe de volta só <b class="ac">${fmt(Math.floor(C.insc*CAMP.devolve),0)} moedas</b> (30% da inscrição).`,()=>{campDesistir();renderCentral()})});
  conteudo.querySelectorAll('[data-gar]').forEach(b=>b.onclick=()=>{const[cat,id]=b.dataset.gar.split(':');garEscolhe(cat,id)});
+ conteudo.querySelectorAll('[data-garc]').forEach(b=>b.onclick=()=>{const[cat,id]=b.dataset.garc.split(':');garCompra(cat,id)});
+ const gt=document.getElementById('garTira');if(gt)gt.onclick=()=>{GAR_PROVA={};renderCentral()};
  if(abaAtual==='garagem')garPrevia()}
 // garagem: comprar (confere o saldo na hora) e já usar; o que é seu só troca
 function garEscolhe(cat,id){const o=garOp(cat,id);if(!o||trava('g'+cat+id))return;
- if(!garTem(cat,id)){if(CS.moedas<o[3])return;const C=GAR.find(c=>c.k===cat);
+ if(!garTem(cat,id)){if(GAR_PROVA[cat]===id)delete GAR_PROVA[cat];else GAR_PROVA[cat]=id;renderCentral();return}   // provar / tirar
+ delete GAR_PROVA[cat];CS.gar.uso[cat]=id;csSalvar();renderCentral()}
+// compra do que está provando (confere o saldo na hora)
+function garCompra(cat,id){const o=garOp(cat,id);if(!o||garTem(cat,id)||trava('c'+cat+id))return;
+ if(CS.moedas<o[3]&&!LAB())return;const C=GAR.find(c=>c.k===cat);
   confirmar('COMPRAR '+(o[1]||C.n)+'?',`${C.n} · <b class="ac">${fmt(o[3],0)} moedas</b>. Você tem ${fmt(CS.moedas,0)}; fica com ${fmt(CS.moedas-o[3],0)}. Já passa a usar.`,
-   ()=>{if(garTem(cat,id)||CS.moedas<o[3])return;CS.moedas-=o[3];CS.gar.tem[cat+':'+id]=1;som('moeda');CS.gar.uso[cat]=id;csSalvar();renderCentral()});return}
- CS.gar.uso[cat]=id;csSalvar();renderCentral()}
+   ()=>{if(garTem(cat,id)||CS.moedas<o[3])return;CS.moedas-=o[3];CS.gar.tem[cat+':'+id]=1;som('moeda');CS.gar.uso[cat]=id;delete GAR_PROVA[cat];csSalvar();renderCentral()})}
 // prévia: o seu ciclista parado com as peças escolhidas. 28/11: quadro 6 (pé em cima; no quadro 0 a coroa preta cobria o pé)
 const GAR_Q=6;
 function garPrevia(){const c=document.getElementById('garCv');if(!c)return;const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
- const PJf=folhasJogador(),im=PJf?PJf.ped:SPR;if(!ok(SPR)){setTimeout(garPrevia,300);return}
+ const PJf=folhasJogador(garCores(true)),im=PJf?PJf.ped:SPR;if(!ok(SPR)){setTimeout(garPrevia,300);return}
  const k=Math.min(c.width/FW,(c.height-10)/FH),w=FW*k,h=FH*k;g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(c.width/2,PE*k+4,w*.42,h*.035,0,0,7);g.fill();
  g.drawImage(im,GAR_Q*FW,0,FW,FH,c.width/2-w/2,4,w,h);
- const sv=ox;ox=g;g.save();g.translate(c.width/2,4+PE*k);rodasGiram(k,0,0,garRodas(),false);g.restore();ox=sv}
+ const sv=ox;ox=g;g.save();g.translate(c.width/2,4+PE*k);rodasGiram(k,0,0,garRodas(true),false);g.restore();ox=sv}
+// botões embaixo da prévia: o que está provando, com COMPRAR (ou quanto falta)
+function garProvaHTML(){const L=Object.entries(GAR_PROVA).map(([cat,id])=>[cat,id,garOp(cat,id),GAR.find(c=>c.k===cat)]).filter(x=>x[2]);
+ if(!L.length)return'';
+ return `<div class="provando"><b>PROVANDO</b>${L.map(([cat,id,o,C])=>{const falta=o[3]-CS.moedas;
+  return `<button class="chip compra" data-garc="${cat}:${id}" type="button" ${falta>0&&!LAB()?'disabled':''}>${esc(C.n)}${o[1]?' '+esc(o[1]):''} · ${falta>0&&!LAB()?'FALTAM '+fmt(falta,0):'COMPRAR'} <i class="moeda"></i>${fmt(o[3],0)}</button>`}).join('')}
+  <button class="chip" id="garTira" type="button">TIRAR (VOLTAR AO MEU)</button></div>`}
 // compra: confere o saldo NA HORA, desconta e entrega juntos e salva; travada contra toque duplo
 // 28/11: toda compra pergunta antes ("tem que perguntar se quer mesmo")
 const cfEl=document.getElementById('confirma');let cfFaz=null;
