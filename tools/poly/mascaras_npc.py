@@ -29,7 +29,7 @@ def faz(pasta, arq, FW, ox, oy, empe):
             lx = x % FW
             h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
             if .015 < h < .125 and s > .22 and v > .25: mp['pele'][x, y] = a; continue
-            if s > .2 or v < .5: continue
+            if s > .2 or v < .4: continue          # 28/11: .5 → .4 (a perna de dentro, cinza-azulada ~125, entra no uniforme)
             if any(44 < math.hypot(lx - cx, y - cy) < 60 for cx, cy in RODAS): continue
             if y < 42 + (12 if empe else 0) and lx > 200 + ox: continue          # capacete branco
             if 165 + ox < lx < 198 + ox and 168 + oy < y < 210 + oy: continue   # caramanhola
