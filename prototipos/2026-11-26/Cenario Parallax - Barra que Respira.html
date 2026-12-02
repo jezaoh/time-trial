@@ -783,16 +783,18 @@ function desenhaCeu(c,u,cy=0){
  const g=ctx.createLinearGradient(0,cy*.35,0,H*.7+cy*.35);g.addColorStop(0,c.top);g.addColorStop(1,c.hor);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  if(c.est>.02){ctx.fillStyle='#fff';for(let i=0;i<90;i++){ctx.globalAlpha=c.est*(.3+.7*hash(i+.5))*(.7+.3*Math.sin(S.t*2+i));
   ctx.fillRect(hash(i)*W,hash(i+50)*H*.55,1.4,1.4)}ctx.globalAlpha=1}
- // sol (ou lua) — desce com o fim do dia
+ // 02/12 (dono): céu MINIMALISTA — sem disco de sol e sem nuvens de desenho: só o brilho do sol, uma faixa de névoa no horizonte
+ // e poucas nuvens finas e alongadas, quase transparentes, em parallax bem lento
  const sx=W*.24,sy=H*(.3+.22*Math.min(c.sol,1.1))+cy*.22,sr=48*u,lua=c.sol>1.2;
- const gl=ctx.createRadialGradient(sx,sy,sr*.6,sx,sy,sr*5);gl.addColorStop(0,lua?'rgba(220,230,255,.25)':'rgba(255,236,180,.55)');gl.addColorStop(1,'rgba(255,236,180,0)');
+ const gl=ctx.createRadialGradient(sx,sy,0,sx,sy,sr*7);gl.addColorStop(0,lua?'rgba(220,230,255,.3)':'rgba(255,240,200,.6)');gl.addColorStop(.25,lua?'rgba(220,230,255,.1)':'rgba(255,236,190,.22)');gl.addColorStop(1,'rgba(255,236,180,0)');
  ctx.fillStyle=gl;ctx.fillRect(0,0,W,H);
- ctx.fillStyle=lua?'#e8ecf6':'#fff3cf';ctx.beginPath();ctx.arc(sx,lua?H*.2:sy,lua?sr*.6:sr,0,7);ctx.fill();
- // nuvens: elipses suaves, parallax bem lento
- ctx.fillStyle='rgba(255,255,255,'+(.85-c.est*.6)+')';
- const nv=5,larg=W*1.4;
- for(let i=0;i<nv;i++){const x=((hash(i+9)*larg-S.roll*.01*(.5+hash(i))*u)%larg+larg)%larg-W*.2,y=H*(.12+hash(i+3)*.25)+cy*(.3+.1*hash(i+7)),k=(.6+hash(i+4)*.8)*u;
-  ctx.beginPath();ctx.ellipse(x,y,120*k,22*k,0,0,7);ctx.ellipse(x-20*k,y-16*k,55*k,30*k,0,0,7);ctx.ellipse(x+35*k,y-10*k,45*k,22*k,0,0,7);ctx.fill()}
+ if(lua){ctx.fillStyle='rgba(232,236,246,.9)';ctx.beginPath();ctx.arc(sx,H*.2,sr*.45,0,7);ctx.fill()}
+ const hz=ctx.createLinearGradient(0,H*.3+cy*.35,0,H*.62+cy*.35);hz.addColorStop(0,'rgba(255,255,255,0)');hz.addColorStop(1,'rgba(255,250,240,'+(.28-c.est*.2)+')');
+ ctx.fillStyle=hz;ctx.fillRect(0,0,W,H);
+ const larg=W*1.6,al=.16-c.est*.1;
+ for(let i=0;i<3;i++){const x=((hash(i+9)*larg-S.roll*.006*(.5+hash(i))*u)%larg+larg)%larg-W*.3,y=H*(.1+hash(i+3)*.2)+cy*(.3+.1*hash(i+7)),k=(.8+hash(i+4)*.7)*u,w=260*k,h=7*k;
+  const g2=ctx.createLinearGradient(x-w,0,x+w,0);g2.addColorStop(0,'rgba(255,255,255,0)');g2.addColorStop(.5,'rgba(255,255,255,'+al+')');g2.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=g2;rr(ctx,x-w,y-h/2,w*2,h,h/2);ctx.fill();rr(ctx,x-w*.55,y+h*1.6,w*1.1,h*.7,h*.35);ctx.fill()}
 }
 const REF=740;   // linha da arte original onde ficava a borda de cima da estrada
 function camadaTile(L,s,y0){const iw=IW*s,o=((S.roll*L.f*s)%iw+iw)%iw;
@@ -1266,12 +1268,12 @@ function hud(u){
  txt(fmt(kmh,0),xx,base,fv,'#fff','left',900);txt(' km/h',xx+M.v,base,fv*.46,'#fff','left',800);xx+=M.v+M.vu;
  col.forEach(([a,b],i)=>{ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(xx+gap-1*u,base-fv*.62,2*u+.5,fv*.66);xx+=gap*2;const cx=xx+M.cs[i]/2;
   txt(a,cx,base-fs*.72,fs,'#fff','center',800);txt(b,cx,base,fs*.66,'#eef2f6','center',600,false);xx+=M.cs[i]});
- // barra fina: amarelo = o que você tem agora · branco = o que volta ao soltar · vermelho = fadiga
+ // barra fina: SÓ DUAS CORES (dono) — amarelo = o que você tem, vermelho = o resto
  raio(x1-20*u,byB+bh/2,30*u,'#f5c518');
- const pB=barra()/100,pT=clamp(S.teto/100,0,1);
- ctx.shadowBlur=4*u;rr(ctx,x1,byB,larg,bh,bh/2);ctx.fillStyle='rgba(255,255,255,.28)';ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+ const pB=barra()/100;
+ ctx.shadowBlur=4*u;ctx.shadowOffsetY=0;
  ctx.save();rr(ctx,x1,byB,larg,bh,bh/2);ctx.clip();
- ctx.fillStyle='rgba(232,69,60,.9)';ctx.fillRect(x1+larg*pT,byB,larg*(1-pT),bh);
+ ctx.fillStyle='#e8453c';ctx.fillRect(x1+larg*pB,byB,larg*(1-pB),bh);
  ctx.fillStyle=S.spr||S.gas>0?'#ffe066':'#f5c518';ctx.fillRect(x1,byB,larg*pB,bh);ctx.restore();
  ctx.shadowColor=SH;ctx.shadowBlur=8*u;ctx.shadowOffsetY=1.5*u;
  if(tp<4)txt('Toque ou segure em qualquer lugar da tela (ou Espaço)',W/2,H*.44,20*u,'#fff','center',700);
