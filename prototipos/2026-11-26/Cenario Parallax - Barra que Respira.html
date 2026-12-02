@@ -123,6 +123,29 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
 .cq.ok i{background:var(--c)}.cq b{display:block;font:italic 800 13px system-ui,sans-serif}.cq span{font-size:12px;color:var(--dim)}
 #confirma{position:fixed;inset:0;background:rgba(8,12,22,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:6}
 #confirma .card{width:min(380px,100%)}
+/* 02/12: transições leves (estilo Alto's): telas entram com fade e sobem um pouco; véu claro ao largar */
+#central:not([hidden]){animation:tlFade .45s ease-out both}#fim:not([hidden]){animation:tlFade .6s ease-out both}
+#fim:not([hidden]) .card,#pausa:not([hidden]) .box,#confirma:not([hidden]) .card,#nomeDlg:not([hidden]) .card,#opcoes:not([hidden]) .card{animation:tlSobe .5s cubic-bezier(.2,1.1,.4,1) both}
+#pausa:not([hidden]),#confirma:not([hidden]),#nomeDlg:not([hidden]),#opcoes:not([hidden]){animation:tlFade .3s ease-out both}
+@keyframes tlFade{from{opacity:0}}@keyframes tlSobe{from{opacity:0;transform:translateY(18px) scale(.97)}}
+#veu{position:fixed;inset:0;z-index:4;pointer-events:none;background:#eef3f8;opacity:0}
+/* 02/12: tela do bolso antes de pedalar (caramanholas + bolso) */
+#bolsoDlg{position:fixed;inset:0;background:rgba(8,12,22,.72);display:flex;align-items:center;justify-content:center;padding:12px;z-index:6;animation:bdEntra .35s ease-out both}
+#bolsoDlg[hidden]{display:none}@keyframes bdEntra{from{opacity:0}}
+#bolsoDlg .card{width:min(560px,100%);max-height:100%;overflow-y:auto;align-items:center;text-align:center;animation:bdSobe .4s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes bdSobe{from{transform:translateY(24px) scale(.96);opacity:0}}
+#bolsoDlg h3{margin:0}#bolsoDlg .sub{margin:0;color:var(--dim);font-size:13px}
+.bdSec{width:100%;display:flex;flex-direction:column;gap:6px;align-items:center}.bdSec>b{font:italic 800 12px system-ui,sans-serif;letter-spacing:.1em;color:var(--dim)}
+.bdLinha{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bdCar{border:0;cursor:pointer;width:96px;padding:8px 4px 6px;border-radius:14px;background:rgba(255,255,255,.07);color:var(--fg);display:flex;flex-direction:column;align-items:center;gap:2px;
+ font:italic 800 12px system-ui,sans-serif;transition:transform .15s,background .2s}.bdCar:active{transform:scale(.94)}
+.bdCar img{height:58px}.bdCar small{font:600 10px Poppins,system-ui,sans-serif;color:var(--dim)}.bdCar.iso{background:rgba(120,200,60,.18)}
+.bdIt{width:110px;padding:8px 4px;border-radius:14px;background:rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;gap:4px}
+.bdIt img{height:46px}.bdIt small{font:600 10px Poppins,system-ui,sans-serif;color:var(--dim)}
+.bdQt{display:flex;align-items:center;gap:8px}.bdQt b{min-width:18px;font:italic 900 20px system-ui,sans-serif;color:var(--acc)}
+.bdQt button{border:0;cursor:pointer;width:32px;height:32px;border-radius:50%;background:#33404f;color:#fff;font:900 18px system-ui,sans-serif;line-height:1}
+.bdQt button:disabled{opacity:.3;cursor:default}.bdQt button:active{transform:scale(.9)}
+@media (max-height:460px){.bdCar img{height:40px}.bdIt img{height:32px}.bdCar,.bdIt{padding:4px}#bolsoDlg .card{gap:4px}}
 #nomeDlg{position:fixed;inset:0;background:rgba(8,12,22,.7);display:flex;align-items:center;justify-content:center;padding:16px;z-index:7}
 #nomeDlg[hidden]{display:none}#nomeDlg .card{width:min(380px,100%)}
 #nomeIn{box-sizing:border-box;width:100%;font:italic 900 22px system-ui,sans-serif;letter-spacing:.04em;padding:12px 14px;border:2px solid var(--acc);
@@ -203,6 +226,11 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
 <div id="cqToast" hidden role="status"></div>
 <div id="confirma" hidden><div class="card"><h3 id="cfTit">COMPRAR?</h3><p id="cfTxt"></p>
  <div class="linha" style="justify-content:flex-end"><button class="lp sec peq" id="cfNao" type="button">CANCELAR</button><button class="lp peq" id="cfSim" type="button">COMPRAR</button></div></div></div>
+<div id="veu"></div>
+<div id="bolsoDlg" hidden><div class="card"><h3>O QUE VOCÊ VAI LEVAR</h3><p class="sub" id="bdSub"></p>
+ <div class="bdSec"><b>CARAMANHOLAS</b><div class="bdLinha" id="bdCars"></div></div>
+ <div class="bdSec"><b>BOLSO</b><div class="bdLinha" id="bdBolso"></div></div>
+ <div class="linha" style="justify-content:center"><button class="lp sec peq" id="bdVolta" type="button">VOLTAR</button><button class="lp peq" id="bdVai" type="button">PEDALAR</button></div></div></div>
 <div id="nomeDlg" hidden><div class="card"><h3>SEU NOME</h3><p>Aparece nas classificações. Dá para trocar depois tocando nele na Central.</p>
  <input id="nomeIn" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SEU NOME">
  <div class="linha" style="justify-content:flex-end"><button class="lp sec peq" id="nomeNao" type="button">CANCELAR</button><button class="lp peq" id="nomeOk" type="button">OK</button></div></div></div>
@@ -247,7 +275,7 @@ const PADRAO={ftp:246,toque:1,morde:1.5,come:6,tauIn:.06,volta:.1,dureza:0,vazio
  fadH:80,fadExp:4.2,fadAcima:5.8,tetoVazio:85,escuro:5,
  sprintApos:3,sprMin:25,sprCheia:5,sprMeio:3,sprPicoMeio:60,sprCusto:50,sprVolta:.1,
  empeLiga:115,empeSai:100,levDur:.5,
- ts:40,dist:100,altEsc:250,zoomV:.12,empurra:1,tremor:.3,vento:2.5,
+ ts:40,dist:100,altEsc:250,reta:.55,zoomV:.12,empurra:1,tremor:.3,vento:2.5,
  vis:55,tam:.25,faixa:.24,larg:25,incl:1,dia:4,neblina:1.2,
  nvSprint:8,nvFolego:6,nvRec:7,nvEsc:5,
  aguaQ:5,aguaFad:2,aguaSeg:2,isoQ:5,isoFad:5,isoSta:5,bananaQ:2,bananaFad:6,bananaSta:5,gelQ:5,gelFrac:10,
@@ -296,6 +324,7 @@ const SL=[
  ['faixa','Faixa do ciclista',0,1,.01,'0 = borda de trás da pista, 1 = borda da frente. Faixa de trás ≈ 0,25.'],
  ['larg','Largura da estrada',10,90,1,'Altura da pista na tela (os dois lados sempre aparecem).'],
  ['incl','Inclinação desenhada (×)',.3,2,.05,'1 = 6% ≈ 18°, 10% ≈ 30°, 12% ≈ 35°.'],
+ ['reta','Chance de reta longa (Pedal Livre)',0,1,.05,'No vale (e metade disso no topo) entra um trecho de 2–6 km quase plano. 0 = só sobe e desce.'],
  ['dia','Ciclo do dia (min reais)',0,20,.5,'Dia → pôr do sol → noite → amanhecer. 0 = sempre dia.'],
  ['neblina','Neblina entre camadas',0,2,.1,'Névoa de profundidade nas montanhas.'],
  ['zoomV','Câmera afasta na velocidade',0,.6,.01,'Quanto a câmera abre quando está rápido.'],
@@ -358,6 +387,8 @@ function proxSeg(){const f=(seg.fase+1)%4,x0=seg.x0+seg.len,g0=seg.g;let len,g;
  else if(f===2){len=ri(900,3200);g=-ri(3,10)}
  else{len=ri(150,900);g=ri(-1,1)}
  if(rnd()<.2&&f===0){len=ri(400,900);g=ri(2,4)}
+ // 02/12 (dono): Pedal Livre com RETAS — no vale e às vezes no topo, trechos longos quase planos (0–1,5%)
+ if(MODO!=='rachao'&&MODO!=='corrida'){if(f===3&&rnd()<P.reta){len=ri(2000,6000);g=ri(-.8,1)}else if(f===1&&rnd()<P.reta*.5){len=ri(1200,3500);g=ri(-.5,1.2)}}
  seg={fase:f,x0,len,g,g0}}
 function estende(ate){while(GR_.length*DX<ate){const x=GR_.length*DX;while(x>seg.x0+seg.len)proxSeg();
  const tr=Math.min(450,seg.len*.45),u=Math.min(1,(x-seg.x0)/tr),s=u*u*(3-2*u),g=seg.g0+(seg.g-seg.g0)*s;
@@ -379,7 +410,7 @@ const GM=/[?&]gm=1\b/.test(location.search);if(GM)document.body.classList.add('g
 const SAVE='tt_poly_v1';
 const ECO={xpKm:.6,xpVac:.5,xpRec:20,moedaKm:.35,moedaVac:.2,moedaRec:20,aband:.8,   // Pedal Livre (livre.js: LIV)
  ftp0:180,ftpNivel:6.5,ftpMotor:4,peso:75,maxAtr:10,nivelMax:25,                     // carreira.js: CAR
- bolso:{agua:5,iso:5,banana:5,gel:3,azul:1},                                         // por pedalada (água grátis; iso = 1 garrafa de 5 goles)
+ bolso:{agua:5,iso:5,banana:3,gel:3,azul:1},cars:2,                                  // 02/12: 2 caramanholas de 5 goles (água grátis, iso = garrafa comprada); bolso até 3 de cada
  caminhao:{prim:[6,12],prox:[25,40],ritmo:1.05,vac:.5,encher:5,tempo:16},
  moedasPista:{prim:[.5,1.2],prox:[6,10]},
  // Rachão (aposta) e Corrida (patente) — carreira.js antigo
@@ -387,9 +418,9 @@ const ECO={xpKm:.6,xpVac:.5,xpRec:20,moedaKm:.35,moedaVac:.2,moedaRec:20,aband:.
   aposta:{op:[100,250,500],mult:{1:5,2:2,3:1}},km:[30,50,80,100],libera:{30:0,50:2,80:4,100:6},itensCorrida:['agua','iso','gel']},
  patentes:[{n:'INICIANTE',km:30,forca:190},{n:'INTERMEDIÁRIO',km:30,forca:205},{n:'ESPORTE',km:50,forca:220},{n:'ELITE',km:50,forca:235},
   {n:'SEMIPROFISSIONAL',km:80,forca:250},{n:'ESTRELA NACIONAL',km:80,forca:265},{n:'NÍVEL MUNDIAL',km:100,forca:285}],
- loja:[{id:'banana',n:'BANANA',d:'−fadiga e +stamina. Leva até 5 por pedalada.',p:20},
+ loja:[{id:'banana',n:'BANANA',d:'−fadiga e +stamina. Leva até 3 por pedalada.',p:20},
   {id:'gel',n:'GEL',d:'Tira parte da fadiga acumulada (o 2º rende menos). Até 3 por pedalada.',p:60},
-  {id:'iso',n:'ISOTÔNICO',d:'Garrafa de 5 goles: −fadiga e +stamina. Vale 1 pedalada (abriu, gastou).',p:40},
+  {id:'iso',n:'ISOTÔNICO',d:'Garrafa de 5 goles: −fadiga e +stamina. Vai numa caramanhola (até 2); abriu, gastou.',p:40},
   {id:'azul',n:'GEL AZUL',d:'Zera a fadiga: vida extra. Máximo 1 por pedalada.',p:1000},
   {id:'reset',n:'RESETAR PONTOS',d:'Devolve todos os pontos de habilidade para refazer a build.',p:250}]};
 const PAT_PEDAL=[{n:'CICLOTURISTA',v:0,m:1,mm:1},{n:'PEDAL DE DOMINGO',v:24,m:1.2,mm:1.1},{n:'RITMO DE GRUPO',v:27,m:1.4,mm:1.2},
@@ -403,7 +434,7 @@ const ATR=[{k:'motor',n:'MOTOR',d:'+4 W de FTP por ponto (cada nível do ciclist
  {k:'escalada',n:'ESCALADA',d:'−1 kg por ponto: sobe melhor.'},
  {k:'sprint',n:'SPRINT',d:'+40 W de pico por ponto.'}];
 function csNovo(){return{v:1,nivel:1,xp:0,pontos:1,moedas:0,inv:{banana:0,gel:0,iso:0,azul:0},sk:{motor:0,folego:0,recup:0,escalada:0,sprint:0},
- recLivre:0,livres:0,kmTotal:0,cq:{},conq:{},camp:null,etapas:0,gar:{tem:{},uso:{}},nome:'',pat:0,rec:{},melhorPos:{},treinos:0,corridas:0,vitorias:0,aposta:100,rachaoKm:30,titulo:'',dias:{ult:'',seq:0,max:0,dom:{}}}}
+ recLivre:0,livres:0,kmTotal:0,cq:{},conq:{},camp:null,etapas:0,gar:{tem:{},uso:{}},nome:'',pat:0,rec:{},melhorPos:{},treinos:0,corridas:0,vitorias:0,aposta:100,rachaoKm:30,titulo:'',bolso:null,dias:{ult:'',seq:0,max:0,dom:{}}}}
 // campos novos entram com o padrão de csNovo (saves antigos continuam valendo)
 function csLer(){const n=csNovo();try{const j=JSON.parse(localStorage.getItem(SAVE)||'null');
  if(j&&j.v===1){Object.assign(n,j);n.inv=Object.assign(csNovo().inv,j.inv);n.gar=Object.assign({tem:{},uso:{}},j.gar);n.cq=n.cq||{};n.conq=n.conq||{};n.sk=Object.assign(csNovo().sk,j.sk);n.rec=n.rec||{};n.melhorPos=n.melhorPos||{};n.dias=Object.assign(csNovo().dias,j.dias);n.dias.dom=n.dias.dom||{}}}catch(e){}return n}
@@ -884,7 +915,8 @@ function desenhaCiclista(s,dt,u){
  ox.fillStyle='rgba(0,0,0,.22)';ox.beginPath();ox.ellipse(0,0,w*.42,h*.035,0,0,7);ox.fill();
   const PJf=folhasJogador(),fS=PJf?PJf.ped:SPR,fT=PJf?PJf.lev:LEV.img,fE=PJf?PJf.empe:EMPE.img;
  const tr=ok(EMPE.img)?S.empeA:0,E=EMPE;let aS=1-tr,aT=0,aE=tr;
- if(ok(LEV.img)&&tr>0&&tr<1){const e=.12;aS=tr<e?1-tr/e:0;aE=tr>1-e?(tr-1+e)/e:0;aT=1-Math.max(aS,aE)}   // pontas: esmaece 12% para entrar/sair da animação
+ // 02/12: ao SENTAR não toca a animação de levantar de trás para a frente (a perna girava para trás): só esmaece em pé → sentado
+ if(ok(LEV.img)&&tr>0&&tr<1&&S.empe){const e=.12;aS=tr<e?1-tr/e:0;aE=tr>1-e?(tr-1+e)/e:0;aT=1-Math.max(aS,aE)}   // pontas: esmaece 12% para entrar/sair da animação
  rodasGiram(k,0,S.v,garRodas(),true,'atras');   // carbono atrás do ciclista
  if(ok(SPR)&&aS>0){const q=Math.floor(S.quadro)%NQ;ox.globalAlpha=aS;ox.drawImage(fS,q*FW,0,FW,FH,-w/2,-PE*k,w,h)}
  if(aT>0){const q=clamp(Math.round(tr*(LEV.n-1)),0,LEV.n-1);ox.globalAlpha=aT;ox.drawImage(fT,q*E.fw,0,E.fw,E.fh,(E.dx-E.fw/2)*k,-E.pe*k,E.fw*k,E.fh*k)}
@@ -1008,7 +1040,8 @@ function livreEncontro(inicio){const C=NPCK.livre,L=LB(),{bx,sk}=CAMV,km=(S.x-S.
  const forte=!inicio&&Math.random()<.35,grupo=Math.random()<.3?2+Math.floor(Math.random()*(Math.random()<.15?6:3)):1,passeio=grupo===1&&Math.random()<C.passeio;
  const base=FTPv()*(forte?mr(1.05,1.3):mr(.7,1)),pace=forte?mr(.8,.9):mr(.55,.72),cores=coresNovas();
  const canP=C.cansP[0]+(C.cansP[1]-C.cansP[0])*clamp((km-C.cansKm[0])/(C.cansKm[1]-C.cansKm[0]),0,1);
- const x0=inicio?S.x+mr(1.5,3)*L:forte?S.x-(bx+L*sk*1.5)/sk:S.x+(W-bx)/sk+L;
+ // 02/12 (dono): na largada ninguém surge do nada na tela — os primeiros começam logo depois da borda direita e você os alcança
+ const x0=inicio?S.x+(W-bx)/sk+mr(.6,1.5)*L:forte?S.x-(bx+L*sk*1.5)/sk:S.x+(W-bx)/sk+L;
  for(let i=0;i<grupo;i++){if(NPCS.length>=C.max)break;
   const c=grupo>1&&Math.random()<.6?cores:coresNovas();   // grupinho: muitos com o mesmo uniforme (equipe)
   NPCS.push(npcNovo({x:x0+(forte?-1:1)*i*L*1.15,v:forte?S.v+3:Math.max(4,S.v*.7),ftp:base*mr(.95,1.05),pace,papel:passeio?'passeio':'livre',
@@ -1061,7 +1094,7 @@ function eventosPasso(dt){S.vac=0;if(MODO==='abertura'||!EV||!CAMV.sk||S.fim)ret
  // torcedor com água: garrafa com espaço = +1 gole; cheia = bebe ali mesmo
  if(S.x>=EV.proxTorc){EV.torcs.push({d:S.x+(W-bx+120*q)/sk,ok:false,fase:Math.random()*6});EV.proxTorc=S.x+mr(9,15)*(1+km/30)*1000}
  for(const o of EV.torcs){const x=bx+(o.d-S.x)*sk;if(!o.ok&&x<bx+cw*.45&&x>bx-cw*.2){o.ok=true;som('bonus');if(!LAB())cqAdd('torc');
-  if(S.it.agua<ECO.bolso.agua){S.it.agua++;S.msg={t:S.t,txt:'+1 GOLE DE ÁGUA'}}
+  if(S.it.agua<(S.cap&&S.cap.agua||0)){S.it.agua++;S.msg={t:S.t,txt:'+1 GOLE DE ÁGUA'}}
   else{S.efe.push({id:'torc',fad:P.aguaFad,sta:0,f0:P.aguaFad,s0:0,seg:P.aguaSeg});S.msg={t:S.t,txt:'ÁGUA DO TORCEDOR! −FADIGA'}}}}
  EV.torcs=EV.torcs.filter(o=>bx+(o.d-S.x)*sk>-cw*2);
  // moedas em fileiras na pista (+1 cada)
@@ -1149,8 +1182,9 @@ function desenhaCoisas(sk,bx,yT,RT,cw){if(!EV)return;const r=cw*.13;
  for(const m of EV.moedas){const x=bx+(m.d-S.x)*sk;if(x<-30||x>W+30)continue;const y=yT(m.d)+RT*P.faixa-r*1.02;   // em pé no asfalto
   moedaIc(ox,x,y,r,S.t*10+m.d*.01)}
  for(const e of EV.energ){const p=clamp(e.t/.8,0,1),x1=bx+(e.d-S.x)*sk,x=e.x0+(x1-e.x0)*p,y=(yT(e.d)+RT*P.faixa)-Math.sin(Math.PI*p)*cw*.6;
-  if(x<-30||x>W+30)continue;if(p>=1){ox.globalAlpha=.3+.2*Math.sin(S.t*6);ox.fillStyle='#fff';ox.beginPath();ox.ellipse(x,y+cw*.08,cw*.22,cw*.065,0,0,7);ox.fill();ox.globalAlpha=1}
-  const G=ITEM[3].img;if(ok(G)){const gh=cw*.44,gw=gh*G.width/G.height;ox.drawImage(G,x-gw/2,y-gh*.75,gw,gh)}}}
+  if(x<-30||x>W+30)continue;if(p>=1){ox.globalAlpha=.3+.2*Math.sin(S.t*6);ox.fillStyle='#fff';ox.beginPath();ox.ellipse(x,y+cw*.1,cw*.34,cw*.09,0,0,7);ox.fill();ox.globalAlpha=1}
+  const G=ITEM[3].img;if(ok(G)){const gh=cw*.72*(p>=1?1+.06*Math.sin(S.t*5):1),   // 02/12 (dono): gel do furgão maior
+   gw=gh*G.width/G.height;ox.drawImage(G,x-gw/2,y-gh*.75,gw,gh)}}}
 // faixa de chegada (Rachão/Corrida)
 function desenhaChegada(sk,bx,yT,RT,cw){if(MODO!=='rachao'&&MODO!=='corrida')return;const d=S.x0+PROVA.km*1000,x=bx+(d-S.x)*sk;if(x<-cw||x>W+cw)return;
  const y0=yT(d),y1=y0+RT,hh=cw*1.5,sq=Math.max(3,RT/8);
@@ -1163,97 +1197,78 @@ function desenhaChegada(sk,bx,yT,RT,cw){if(MODO!=='rachao'&&MODO!=='corrida')ret
 // base central = painel de números + barra; direita = % e watts sobre o botão; esquerda = só os itens que você tem.
 let botPausa={x:0,y:0,w:0,h:0},botRaio={x:0,y:0,r:0},botItens=[];
 function hud(u){
- const F=FTPv(),kmh=S.v*3.6,m=22*u+10,tp=S.t-S.t0,media=tp>0?S.soma/tp:0,PL='rgba(28,38,52,.8)',corr=MODO==='rachao'||MODO==='corrida';
- ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6*u;
- // ── topo esquerdo: pausa + relógio; moedas; posição na prova
- const ph=54*u+6;botPausa={x:m,y:m,w:ph,h:ph};
- rr(ctx,m,m,ph,ph,ph*.28);ctx.fillStyle=PL;ctx.fill();
- ctx.fillStyle='#fff';ctx.fillRect(m+ph*.33,m+ph*.27,ph*.12,ph*.46);ctx.fillRect(m+ph*.55,m+ph*.27,ph*.12,ph*.46);
- const rx=m+ph+12*u,rw=196*u+16;pilula(rx,m,rw,ph);
- ctx.strokeStyle='#fff';ctx.lineWidth=2.4*u+.5;ctx.beginPath();ctx.arc(rx+30*u,m+ph/2+2*u,12*u+2,0,7);ctx.moveTo(rx+30*u,m+ph/2+2*u);ctx.lineTo(rx+36*u,m+ph/2-5*u);
- ctx.moveTo(rx+26*u,m+ph/2-14*u);ctx.lineTo(rx+34*u,m+ph/2-14*u);ctx.stroke();
- txt(relogio(tp*P.ts),rx+54*u,m+ph/2+11*u,30*u,'#fff');
- {const cy=m+ph+12*u,chh=40*u+4,cwd=170*u+20;pilula(m,cy,cwd,chh);const cr=14*u+2,ccx=m+chh/2+2*u;
-  moedaIc(ctx,ccx,cy+chh/2,cr,S.t*8);
-  txt(LAB()?'LAB':fmt(CS.moedas,0)+(S.moedasRun?'  +'+S.moedasRun:''),ccx+cr+10*u,cy+chh/2+9*u,24*u,'#fff','left',800)
-  if(corr){const py=cy+chh+10*u;pilula(m,py,cwd,chh);txt(posAtual()+'º',m+16*u,py+chh/2+10*u,28*u,'#f5c518','left',900);
-   txt('de '+(NPCS.length+1),m+70*u,py+chh/2+8*u,18*u,'#e6ecf2','left',700)}}
- // ── topo centro: distância + progresso; próximos 10 km logo abaixo
+ // 02/12 (dono): HUD minimalista no estilo do exemplo dele — sem caixas, textos com sombra, tudo centralizado; botão do polegar como antes
+ const F=FTPv(),kmh=S.v*3.6,m=22*u+10,tp=S.t-S.t0,media=tp>0?S.soma/tp:0,corr=MODO==='rachao'||MODO==='corrida',SH='rgba(0,0,0,.42)';
+ ctx.save();ctx.shadowColor=SH;ctx.shadowBlur=8*u;ctx.shadowOffsetY=1.5*u;
+ // ── topo esquerdo: pausa (só o ícone) + relógio | moedas da pedalada; posição na prova embaixo
+ const ph=46*u+6,ty=m+ph/2;botPausa={x:m-8*u,y:m-8*u,w:ph+16*u,h:ph+16*u};
+ ctx.fillStyle='#fff';ctx.fillRect(m+ph*.18,m+ph*.24,ph*.15,ph*.52);ctx.fillRect(m+ph*.48,m+ph*.24,ph*.15,ph*.52);
+ const fT=30*u;let x=m+ph+18*u;txt(relogio(tp*P.ts),x,ty+fT*.36,fT,'#fff','left',800);
+ ctx.font='italic 800 '+fT+'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';x+=ctx.measureText(relogio(tp*P.ts)).width+18*u;
+ ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(x,ty-fT*.36,2*u+.5,fT*.72);x+=20*u;
+ const cr=13*u+2;moedaIc(ctx,x+cr,ty,cr,S.t*8);txt(LAB()?'LAB':'+'+(S.moedasRun||0),x+cr*2+10*u,ty+fT*.3,fT*.8,'#fff','left',800);
+ if(corr){const py=m+ph+26*u;txt(posAtual()+'º',m+4*u,py+12*u,34*u,'#f5c518','left',900);
+  ctx.font='italic 900 '+(34*u)+'px system-ui,sans-serif';txt('de '+(NPCS.length+1),m+4*u+ctx.measureText(posAtual()+'º').width+8*u,py+10*u,20*u,'#fff','left',700)}
+ // ── topo centro: distância (amarela) • recorde / meta; altimetria logo abaixo
  const km=Math.max(0,(S.x-S.x0)/1000),livre=MODO==='livre',recL=LAB()?0:CS.recLivre,meta=corr?PROVA.km:P.dist,
-  pc=clamp(livre?km/Math.max(recL||10,.1):km/meta,0,1),bw=Math.min(W*.32,540*u),bL=W/2-bw/2,bY=m+44*u;
- const rec=recorde(),nomeM={livre:'PEDAL LIVRE',rachao:'RACHÃO',corrida:'CORRIDA',crono:'CONTRARRELÓGIO'}[MODO];
- txt(livre?fmt(km,1)+' km • '+(recL?'recorde '+fmt(recL,1)+' km':nomeM):corr?fmt(km,1)+' / '+fmt(meta,0)+' km • '+nomeM:fmt(km,1)+' km • '+(rec?'recorde '+relogio(rec):'meta '+fmt(P.dist,0)+' km'),W/2,m+26*u,26*u,'#fff','center');
- pilula(bL,bY,bw,12*u+2,'rgba(28,38,52,.75)');pilula(bL,bY,Math.max(12*u+2,bw*pc),12*u+2,'rgba(245,197,24,.35)');
- ctx.fillStyle='#f5c518';ctx.beginPath();ctx.arc(bL+bw*pc,bY+6*u+1,13*u+2,0,7);ctx.fill();ctx.strokeStyle='#33404f';ctx.lineWidth=3*u;ctx.stroke();
- const fq=6*u;for(let i=0;i<3;i++)for(let j=0;j<4;j++){ctx.fillStyle=(i+j)%2?'#222':'#fff';ctx.fillRect(bL+bw-6*u+j*fq,bY-6*u+i*fq,fq,fq)}
+  bw=Math.min(W*.34,560*u),rec=recorde(),nomeM={livre:'Pedal Livre',rachao:'Rachão',corrida:PROVA.tipo==='etapa'?'Etapa '+((PROVA.etapa||0)+1):'Corrida',crono:'Contrarrelógio'}[MODO]||'';
+ const a1=corr?fmt(km,1)+' / '+fmt(meta,0)+' km':fmt(km,1)+' km',
+  a2=livre?(recL?'Recorde '+fmt(recL,1)+' km':nomeM):corr?nomeM:(rec?'Recorde '+relogio(rec):'Meta '+fmt(P.dist,0)+' km'),fD=30*u;
+ ctx.font='italic 800 '+fD+'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';const w1=ctx.measureText(a1).width,w3=ctx.measureText('  •  ').width,w2=ctx.measureText(a2).width;
+ let xc=W/2-(w1+w3+w2)/2;txt(a1,xc,m+fD*.75,fD,'#f5c518','left',800);txt('  •  '+a2,xc+w1,m+fD*.75,fD,'#fff','left',800);
  ctx.restore();
- perfil(u,bY+26*u,bw);
- ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6*u;
+ perfil(u,m+fD+14*u,bw);
+ ctx.save();ctx.shadowColor=SH;ctx.shadowBlur=8*u;ctx.shadowOffsetY=1.5*u;
  // ── topo direito: rampa e elevação ganha
- const rp=rampa(S.x),tw=230*u+20,tx=W-m-tw;pilula(tx,m,tw,ph);
- montanha(tx+54*u,m+ph/2,40*u,'#fff');
- txt((rp<0?'−':'')+fmt(Math.abs(rp),1)+'%',W-m-24*u,m+ph/2+13*u,36*u,'#fff','right');
- montanha(W-m-150*u,m+ph+38*u,34*u,'#fff');txt('+'+fmt(S.ganho,0)+' m',W-m-24*u,m+ph+46*u,26*u,'#fff','right');
- // ── base: botão, barra e painel de números (centralizados entre os itens e o botão)
- const br=58*u+10,bh=18*u+4,bX=W-m-br,bYr=H-m-br;botRaio={x:bX,y:bYr,r:br};
- // 28/11: barra e números CENTRALIZADOS na tela. Itens: 4 lugares fixos (água, iso, banana, gel); o gel azul fica em cima da água.
- const NIT=4,lista=ITEM.filter(I=>I.id!=='azul'&&S.it[I.id]>0);let ih=54*u+8,ig=8*u;
- let iw=ih*.8,itFim=m+NIT*(iw+ig)-ig;
- const meia0=Math.min(W/2-(itFim+56*u),bX-br-24*u-W/2),minMeia=Math.min(170*u,W*.17);
- if(meia0<minMeia){const k=clamp((W/2-56*u-minMeia-m)/(NIT*(iw+ig)),.55,1);ih*=k;ig*=k;iw=ih*.8;itFim=m+NIT*(iw+ig)-ig}
- const meia=Math.max(40,Math.min(W/2-(itFim+56*u),bX-br-24*u-W/2)),x1=W/2-meia,larg=meia*2,byB=H-m-bh-10*u;
- raio(x1-22*u,byB+bh/2,40*u,'#f5c518');
- pilula(x1,byB,larg,bh,'rgba(28,38,52,.8)');
- const pB=barra()/100;
- ctx.save();rr(ctx,x1,byB,larg,bh,bh/2);ctx.clip();
- ctx.fillStyle='#e8453c';ctx.fillRect(x1+larg*pB,byB,larg*(1-pB),bh);
- ctx.fillStyle=S.spr||S.gas>0?'#ffe066':'#f5c518';ctx.fillRect(x1,byB,larg*pB,bh);
- ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(x1,byB,larg,bh*.35);ctx.restore();
- if(S.pico>0)txt('PICO '+fmt(S.pico,0)+' W',x1+larg,byB+bh+16*u,13*u,'#fff','right',700);
- // números em cima da barra, centralizados nela: velocidade grande com o velocímetro; o resto menor
- const vMed=tp>0?(S.x-S.x0)/(tp*P.ts)*3.6:0,col=[[fmt(vMed,1),'km/h','Velocidade média'],
-  [fmt(media,0),'W','Potência média'],[fmt(F,0),'W','FTP'],[fmt(media/F*100,0)+'%','','do FTP']];
- ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=7*u;
- const meio=x1+larg/2,base=byB-14*u;
- let fs=28*u,fv=52*u;const gr=28*u;
- const largV=()=>{ctx.font='italic 900 '+fv+'px system-ui,sans-serif';const a=ctx.measureText(fmt(kmh,0)).width;ctx.font='italic 800 '+(fv*.45)+'px system-ui,sans-serif';return gr*2+12*u+a+ctx.measureText(' km/h').width};
- const largC=()=>{ctx.font='italic 900 '+fs+'px system-ui,sans-serif';return Math.max(...col.map(([v,un,r])=>{const a=ctx.measureText(v+(un?' '+un:'')).width;ctx.font='italic 700 '+(fs*.55)+'px system-ui,sans-serif';const b=ctx.measureText(r).width;ctx.font='italic 900 '+fs+'px system-ui,sans-serif';return Math.max(a,b)}))+18*u};
- let wV=largV(),wC=largC(),tot=wV+col.length*wC+20*u;
- if(tot>larg){const k=larg/tot;fs*=k;fv*=k;wV=largV();wC=largC();tot=wV+col.length*wC+20*u}
- let xx=meio-tot/2;
- // velocímetro (o de antes) + velocidade
- {const gx=xx+gr,gy=base-fv*.32;ctx.lineCap='round';ctx.lineWidth=5*u+1;ctx.strokeStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(gx,gy,gr,Math.PI*1.08,Math.PI*1.92);ctx.stroke();
-  const fvv=clamp(kmh/80,0,1);ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(gx,gy,gr,Math.PI*1.08,Math.PI*(1.08+.84*fvv));ctx.stroke();
-  const an=Math.PI*(1.08+.84*fvv);ctx.lineWidth=3*u+1;ctx.beginPath();ctx.moveTo(gx,gy-3*u);ctx.lineTo(gx+Math.cos(an)*gr*.75,gy+Math.sin(an)*gr*.75);ctx.stroke();
-  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(gx,gy-3*u,4.5*u,0,7);ctx.fill();ctx.lineCap='butt';
-  const vx=xx+gr*2+12*u;txt(fmt(kmh,0),vx,base,fv,'#fff','left',900);ctx.font='italic 900 '+fv+'px system-ui,sans-serif';
-  txt(' km/h',vx+ctx.measureText(fmt(kmh,0)).width,base,fv*.45,'#fff','left',800)}
- xx+=wV+20*u;
- col.forEach(([v,un,rot],i)=>{const cx=xx+wC*(i+.5),cor=i===3?'#f5c518':'#fff';
-  ctx.font='italic 900 '+fs+'px system-ui,sans-serif';const vw=ctx.measureText(v).width;ctx.font='italic 800 '+(fs*.6)+'px system-ui,sans-serif';const uw=un?ctx.measureText(' '+un).width:0;
-  txt(v,cx-(vw+uw)/2,base-fs*.62,fs,cor,'left',900);if(un)txt(' '+un,cx-(vw+uw)/2+vw,base-fs*.62,fs*.6,cor,'left',800);
-  txt(rot,cx,base,fs*.55,'#e6ecf2','center',700)});
- ctx.shadowBlur=6*u;
- // botão de força
- ctx.beginPath();ctx.arc(bX,bYr,br,0,7);ctx.fillStyle=S.hold?'rgba(245,197,24,.9)':'rgba(28,38,52,.55)';ctx.fill();
- ctx.lineWidth=4*u+1;ctx.strokeStyle=S.hold?'#f5c518':'rgba(255,255,255,.85)';ctx.stroke();
+ const rp=rampa(S.x),fR=34*u;
+ txt((rp>0?'+':rp<0?'−':'')+fmt(Math.abs(rp),1)+'%',W-m,m+fR*.8,fR,'#fff','right',800);
+ txt('+'+fmt(S.ganho,0)+' m',W-m,m+fR*.8+fR*1.35,fR,'#fff','right',800);
+ ctx.font='italic 800 '+fR+'px system-ui,sans-serif';
+ const mw=Math.max(ctx.measureText('+00,0%').width,ctx.measureText('+'+fmt(S.ganho,0)+' m').width);
+ montanha(W-m-mw-34*u,m+fR*.5,40*u,'#fff');montanha(W-m-mw-34*u,m+fR*.5+fR*1.35,40*u,'#fff');
+ // ── botão de força (como antes) + % e watts em cima dele
+ const br=58*u+10,bX=W-m-br,bYr=H-m-br;botRaio={x:bX,y:bYr,r:br};
+ ctx.beginPath();ctx.arc(bX,bYr,br,0,7);ctx.fillStyle=S.hold?'rgba(245,197,24,.9)':'rgba(28,38,52,.45)';ctx.fill();
+ ctx.lineWidth=4*u+1;ctx.strokeStyle=S.hold?'#f5c518':'rgba(255,255,255,.9)';ctx.stroke();
  raio(bX,bYr,br*.95,S.hold?'#1c2634':'#fff');
- ctx.save();ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=8*u;
  const pctA=S.pw/F*100,corP=pctA>120?'#ff6a2b':pctA>=90?'#f5c518':'#fff';
- txt(fmt(pctA,0)+'%',bX,bYr-br-58*u,44*u,corP,'center',900);
- txt(fmt(S.pw,0)+' w',bX,bYr-br-18*u,32*u,'#fff','center',900);
- ctx.restore();
- if(tp<4)txt('Toque ou segure em qualquer lugar da tela (ou Espaço)',W/2,H*.42,20*u,'#fff','center',700);
- // itens: só os que você tem (toque no item ou teclas 1–5)
- botItens=[];
- const az=ITEM.find(I=>I.id==='azul');if(S.it.azul>0)lista.push(az);
- lista.forEach((I,i)=>{const azul=I===az,x=azul?m:m+i*(iw+ig),y=byB+bh/2-ih/2-(azul?ih+ig*1.5:0),n=S.it[I.id],ativo=S.efe.some(e=>e.id===I.id);botItens.push({id:I.id,x,y,w:iw,h:ih});
-  rr(ctx,x,y,iw,ih,12*u);ctx.fillStyle=ativo?'rgba(245,197,24,.55)':'rgba(28,38,52,.7)';ctx.fill();
+ txt(fmt(pctA,0)+'%',bX,bYr-br-54*u,42*u,corP,'center',900);
+ txt(fmt(S.pw,0)+' w',bX,bYr-br-16*u,30*u,'#fff','center',900);
+ // ── itens embaixo à esquerda: só o desenho e o número embaixo (toque no item ou teclas 1–5)
+ botItens=[];const lista=ITEM.filter(I=>S.it[I.id]>0);let ih=52*u+8,ig=14*u;
+ const itW=n=>n*(ih*.8+ig)-ig;
+ // ── base central: velocidade grande | média | potência média | FTP, e a barra fina embaixo, centralizados NA TELA
+ const espaco=Math.min(W/2-(m+itW(5)+24*u),bX-br-24*u-W/2);   // meia largura livre entre os itens e o botão
+ const meia=Math.max(60,Math.min(Math.min(W*.24,380*u),espaco)),bh=9*u+3,byB=H-m-bh-4*u,x1=W/2-meia,larg=meia*2;
+ const vMed=tp>0?(S.x-S.x0)/(tp*P.ts)*3.6:0,col=[[fmt(vMed,1)+' km/h','Velocidade média'],[fmt(media,0)+' W','Potência média'],[fmt(F,0)+' W','FTP']];
+ let fv=56*u,fs=26*u,gap=22*u;const fam='system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+ const mede=()=>{ctx.font='italic 900 '+fv+'px '+fam;const v=ctx.measureText(fmt(kmh,0)).width;ctx.font='italic 800 '+(fv*.46)+'px '+fam;const vu=ctx.measureText(' km/h').width;
+  const cs=col.map(([a,b])=>{ctx.font='italic 800 '+fs+'px '+fam;const wa=ctx.measureText(a).width;ctx.font='600 '+(fs*.66)+'px '+fam;return Math.max(wa,ctx.measureText(b).width)});
+  return{v,vu,cs,tot:v+vu+cs.reduce((s,c)=>s+c,0)+gap*2*col.length}};
+ let M=mede();const maxT=Math.max(larg*1.25,Math.min(W-2*(m+itW(Math.min(lista.length,5))+16*u),2*(bX-br-16*u-W/2)));
+ if(M.tot>maxT){const k=maxT/M.tot;fv*=k;fs*=k;gap*=k;M=mede()}
+ const base=byB-16*u;let xx=W/2-M.tot/2;
+ txt(fmt(kmh,0),xx,base,fv,'#fff','left',900);txt(' km/h',xx+M.v,base,fv*.46,'#fff','left',800);xx+=M.v+M.vu;
+ col.forEach(([a,b],i)=>{ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(xx+gap-1*u,base-fv*.62,2*u+.5,fv*.66);xx+=gap*2;const cx=xx+M.cs[i]/2;
+  txt(a,cx,base-fs*.72,fs,'#fff','center',800);txt(b,cx,base,fs*.66,'#eef2f6','center',600,false);xx+=M.cs[i]});
+ // barra fina: amarelo = o que você tem agora · branco = o que volta ao soltar · vermelho = fadiga
+ raio(x1-20*u,byB+bh/2,30*u,'#f5c518');
+ const pB=barra()/100,pT=clamp(S.teto/100,0,1);
+ ctx.shadowBlur=4*u;rr(ctx,x1,byB,larg,bh,bh/2);ctx.fillStyle='rgba(255,255,255,.28)';ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+ ctx.save();rr(ctx,x1,byB,larg,bh,bh/2);ctx.clip();
+ ctx.fillStyle='rgba(232,69,60,.9)';ctx.fillRect(x1+larg*pT,byB,larg*(1-pT),bh);
+ ctx.fillStyle=S.spr||S.gas>0?'#ffe066':'#f5c518';ctx.fillRect(x1,byB,larg*pB,bh);ctx.restore();
+ ctx.shadowColor=SH;ctx.shadowBlur=8*u;ctx.shadowOffsetY=1.5*u;
+ if(tp<4)txt('Toque ou segure em qualquer lugar da tela (ou Espaço)',W/2,H*.44,20*u,'#fff','center',700);
+ // itens
+ if(m+itW(lista.length)>W/2-M.tot/2-12*u){const k=clamp((W/2-M.tot/2-12*u-m)/itW(lista.length),.55,1);ih*=k;ig*=k}
+ const iw=ih*.8,fN=20*u+2;
+ lista.forEach((I,i)=>{const x=m+i*(iw+ig),y=H-m-fN-ih-6*u,n=S.it[I.id],ativo=S.efe.some(e=>e.id===I.id);botItens.push({id:I.id,x:x-ig/2,y:y-8*u,w:iw+ig,h:ih+fN+14*u});
+  if(ativo){ctx.save();ctx.shadowBlur=0;const g=ctx.createRadialGradient(x+iw/2,y+ih/2,0,x+iw/2,y+ih/2,ih*.7);g.addColorStop(0,'rgba(255,224,102,.55)');g.addColorStop(1,'rgba(255,224,102,0)');
+   ctx.fillStyle=g;ctx.fillRect(x-ih*.3,y-ih*.2,iw+ih*.6,ih*1.4);ctx.restore()}
   const imI=I.niv?I.niv[clamp(n,0,5)]:I.img;
-  if(ok(imI)){const im=imI,k2=Math.min((iw-10*u)/im.width,(ih-10*u)/im.height);
-   ctx.drawImage(im,x+iw/2-im.width*k2/2,y+ih/2-im.height*k2/2,im.width*k2,im.height*k2)}
-  ctx.beginPath();ctx.arc(x+iw-4*u,y+6*u,11*u+3,0,7);ctx.fillStyle='#f5c518';ctx.fill();
-  txt(String(n),x+iw-4*u,y+11*u,15*u+2,'#1c2634','center',800,false)});
+  if(ok(imI)){const im=imI,k2=Math.min(iw/im.width,ih/im.height);ctx.drawImage(im,x+iw/2-im.width*k2/2,y+ih-im.height*k2,im.width*k2,im.height*k2)}
+  txt(String(n),x+iw/2,H-m-4*u,fN,'#fff','center',800)});
  ctx.restore();
  // vácuo: aviso em cima do ciclista
  if(S.vac>.05){const a=clamp(S.vac/.3,0,1),{bx,cw}=CAMV,y=CAMV.yc-cw*1.15;ctx.globalAlpha=.35+.65*a;
@@ -1265,16 +1280,20 @@ function hud(u){
 }
 function perfil(u,py,pw){
  const ph=66*u+10,px=W/2-pw/2;
- rr(ctx,px,py,pw,ph,14*u);ctx.fillStyle='rgba(28,38,52,.62)';ctx.fill();
- txt('Próximos 10 km',px+14*u,py+19*u,14*u,'#e6ecf2','left',700);
+ // 02/12 (dono): mais claro
+ rr(ctx,px,py,pw,ph,14*u);ctx.fillStyle='rgba(78,104,132,.34)';ctx.fill();ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1;ctx.stroke();
+ ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=4*u;txt('Próximos 10 km',px+14*u,py+19*u,14*u,'#fff','left',700);ctx.restore();
  const x0=S.x-500,x1=x0+10000,n=80,ix=px+14*u,iw=pw-28*u,iy=py+26*u,ih=ph-36*u;
  let lo=Infinity,hi=-Infinity;const hs=[];for(let i=0;i<=n;i++){const h=alt(Math.max(0,x0+(x1-x0)*i/n));hs.push(h);lo=Math.min(lo,h);hi=Math.max(hi,h)}
  const esc=Math.max(hi-lo,P.altEsc),Xp=i=>ix+iw*i/n,Yp=h=>iy+ih-(h-lo)/esc*ih;
  ctx.beginPath();ctx.moveTo(Xp(0),iy+ih);hs.forEach((h,i)=>ctx.lineTo(Xp(i),Yp(h)));ctx.lineTo(Xp(n),iy+ih);ctx.closePath();
- ctx.fillStyle='rgba(255,255,255,.14)';ctx.fill();
- ctx.beginPath();hs.forEach((h,i)=>i?ctx.lineTo(Xp(i),Yp(h)):ctx.moveTo(Xp(i),Yp(h)));ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=2*u+.5;ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,.2)';ctx.fill();
+ ctx.beginPath();hs.forEach((h,i)=>i?ctx.lineTo(Xp(i),Yp(h)):ctx.moveTo(Xp(i),Yp(h)));ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=2*u+.5;ctx.stroke();
  const corr=MODO==='rachao'||MODO==='corrida',meta=S.x0+(corr?PROVA.km:P.dist)*1000;
  if((MODO==='crono'||corr)&&meta>x0&&meta<x1){const fx=ix+iw*(meta-x0)/(x1-x0);ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(fx-1,iy,2,ih)}
+ // 02/12 (dono): na prova, os outros participantes aparecem na altimetria (bolinha na cor da camisa; quem ficou para trás, na borda esquerda)
+ if(corr)for(const n of NPCS){if(n.quebrou||n.fim!=null)continue;const nx=clamp(n.x,x0,x1),fx=ix+iw*(nx-x0)/(x1-x0),fy=Yp(alt(Math.max(0,nx)));
+  ctx.globalAlpha=n.x<x0?.45:1;ctx.beginPath();ctx.arc(fx,fy,3.2*u+1,0,7);ctx.fillStyle=n.cores&&n.cores.roupa||'#fff';ctx.fill();ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=1.2*u;ctx.stroke();ctx.globalAlpha=1}
  const cx=ix+iw*(S.x-x0)/(x1-x0),cy=Yp(alt(S.x));
  ctx.fillStyle='rgba(245,197,24,.55)';ctx.fillRect(ix,iy+ih-1,cx-ix,2*u+1);
  ctx.beginPath();ctx.arc(cx,cy,5*u+1.5,0,7);ctx.fillStyle='#f5c518';ctx.fill();ctx.strokeStyle='#1c2634';ctx.lineWidth=2*u;ctx.stroke()}
@@ -1321,7 +1340,7 @@ function fimCorrida(quebrouEu,chegou,aband){if(S.pago)return;S.pago=true;S.fim=t
  document.getElementById('fimL').innerHTML=L.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')+'<h3 style="margin:10px 0 2px;font:italic 900 15px system-ui">CLASSIFICAÇÃO</h3>'+top+
   (pos>5?`<div><span>${pos}º ${esc(meuNome())}${titSpan()}</span><b>${relogio(tp*P.ts)}</b></div>`:'');
  document.getElementById('fimDeNovo').textContent=rach?'RACHÃO DE NOVO':MODO==='corrida'?'CORRER DE NOVO':'PEDALAR DE NOVO';
- pausaEl.hidden=true;document.getElementById('fim').hidden=false}
+ pausaEl.hidden=true;mostraFim()}
 // fim de uma ETAPA de Tour: tempo de todos (quebrou/abandonou = último que chegou + 8% do vencedor), geral, prêmios; 5ª etapa = final
 function fimEtapa(cl,chegou,aband,tp,km){const C=campAtivo(),D=campDef(C.id),E=D.et[C.etapa],L=[];
  cl.sort((a,b)=>(a.t==null)-(b.t==null)||a.t-b.t);
@@ -1353,7 +1372,7 @@ function fimEtapa(cl,chegou,aband,tp,km){const C=campAtivo(),D=campDef(C.id),E=D
  document.getElementById('fimL').innerHTML=L.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')+'<h3 style="margin:10px 0 2px;font:italic 900 15px system-ui">GERAL</h3>'+top+
   (eu.pos>5?`<div><span>${eu.pos}º ${esc(meuNome())}${titSpan()}</span><b>+${relogio(eu.gap)}</b></div>`:'');
  document.getElementById('fimDeNovo').textContent=final?'VER CORRIDAS':'PRÓXIMA ETAPA';
- pausaEl.hidden=true;document.getElementById('fim').hidden=false;
+ pausaEl.hidden=true;mostraFim();
  if(campeao)mostraCampeao(campeao)}
 // tela de CAMPEÃO (venceu a geral do Tour)
 function mostraCampeao({D,G,pr,sobe}){const el=document.getElementById('campeao');
@@ -1384,21 +1403,21 @@ function fimPedal(aband){if(S.pago)return;S.pago=true;S.fim=true;pausado=true;de
  document.getElementById('fimT').textContent=rec?'NOVO RECORDE!':aband?'PEDALADA ENCERRADA':'QUEBROU';document.getElementById('fimDeNovo').textContent='PEDALAR DE NOVO';
  document.getElementById('fimS').textContent=rec?fmt(km,1)+' km'+(recAnt>0?' · antes: '+fmt(recAnt,1)+' km':''):aband?'':'Acabou o fôlego no km '+fmt(km,1);
  document.getElementById('fimL').innerHTML=L.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
- pausaEl.hidden=true;document.getElementById('fim').hidden=false}
+ pausaEl.hidden=true;mostraFim()}
 // ---------------------------------------------------------------------------------------------
 // Itens
 const GEL_RENDE=[1,.75,.55,.4],RENDE=[1,1,1,.9,.8,.72,.65,.58,.52,.47,.43,.4];
 const rendeItem=id=>{if((MODO!=='rachao'&&MODO!=='corrida')||!['iso','banana','gel'].includes(id))return 1;const k=RENDE[Math.min(S.nIt=(S.nIt||0)+1,RENDE.length)-1];return k}
 function usar(id){if(MODO==='abertura'||pausado||S.fim||!S.it[id]||S.efe.some(e=>e.id===id))return;S.it[id]--;let txtm='';
  // carreira: o item sai do inventário quando é usado (o que não usou continua seu); a garrafa de iso abre no 1º gole
- if(!LAB()){CS.cq[id]=(CS.cq[id]||0)+1;if(CQS){CQS.cons[id]=1;if(id!=='agua')CQS.usou=true}if(id==='iso'){if(!S.isoAberto){S.isoAberto=true;CS.inv.iso=Math.max(0,CS.inv.iso-1)}}else if(id!=='agua')CS.inv[id]=Math.max(0,CS.inv[id]-1);csSalvar()}
+ if(!LAB()){CS.cq[id]=(CS.cq[id]||0)+1;if(CQS){CQS.cons[id]=1;if(id!=='agua')CQS.usou=true}if(id==='iso'){if((S.isoGoles++)%ECO.bolso.iso===0)CS.inv.iso=Math.max(0,CS.inv.iso-1)}else if(id!=='agua')CS.inv[id]=Math.max(0,CS.inv[id]-1);csSalvar()}
  const kR=rendeItem(id);
  if(id==='azul'){S.teto=100;S.ms=0;S.mord=0;S.acum=0;txtm='GEL AZUL: VIDA EXTRA!'}
  else if(id==='gel'){const k=GEL_RENDE[Math.min(S.nGel++,3)],q=(100-S.teto)*P.gelFrac/100*k*kR;S.teto=Math.min(100,S.teto+q);txtm='GEL −'+fmt(q,0)+' FADIGA'+(k<1?' (rendeu '+Math.round(k*100)+'%)':'')}
  else{const f=(id==='agua'?P.aguaFad:id==='iso'?P.isoFad:P.bananaFad)*kR,s=(id==='agua'?0:id==='iso'?P.isoSta:P.bananaSta)*kR;
   S.efe.push({id,fad:f,sta:s,f0:f,s0:s,seg:id==='agua'?P.aguaSeg:1.5});
   txtm=(id==='agua'?'ÁGUA':id==='iso'?'ISOTÔNICO':'BANANA')+' −'+fmt(f,0)+' FADIGA'+(s?' · +'+fmt(s,0)+' STAMINA':'')+(kR<1?' (rendeu '+Math.round(kR*100)+'%)':'')}
- S.msg={t:S.t,txt:txtm};som('bonus');vibra(18)}
+ S.msg={t:S.t,txt:txtm};som('bonus');somUi('item');vibra(18)}
 // ---------------------------------------------------------------------------------------------
 // Som (Web Audio, liga no 1º toque): música, pedalada e roda livre em loop, "bonus" ao usar item
 let AC=null,gMus,gSfx,BUF={},LP={};
@@ -1407,6 +1426,20 @@ function somLiga(){if(AC){if(AC.state==='suspended')AC.resume();return}
  gMus=AC.createGain();gSfx=AC.createGain();gMus.gain.value=0;gSfx.gain.value=0;gMus.connect(AC.destination);gSfx.connect(AC.destination);
  ['game','menu','pedal','freewheel','bonus','caminhao','buzina','macaco','moeda'].forEach(k=>fetch('sons/'+k+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no)))
   .then(d=>{BUF[k]=d;if(['game','menu','pedal','freewheel','caminhao'].includes(k)){const s=AC.createBufferSource();s.buffer=d;s.loop=true;const g=AC.createGain();g.gain.value=0;s.connect(g);g.connect(k==='game'||k==='menu'?gMus:gSfx);s.start();LP[k]={s,g}}}).catch(()=>{}))}
+// 02/12: sons de interface sintetizados (estilo Alto's): notas suaves de sino com eco (delay com realimentação e filtro)
+let ECO_FX=null;
+function ecoFx(){if(ECO_FX)return ECO_FX;const d=AC.createDelay(1),fb=AC.createGain(),lp=AC.createBiquadFilter(),wet=AC.createGain();
+ d.delayTime.value=.19;fb.gain.value=.38;lp.type='lowpass';lp.frequency.value=2400;wet.gain.value=.42;
+ d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(wet);wet.connect(gSfx);return ECO_FX=d}
+function nota(f,t0,dur=.5,vol=.16,tipo='sine'){const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.type=tipo;o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.01;
+ const g2=AC.createGain();g2.gain.value=.18;o2.connect(g2);g2.connect(g);o.connect(g);
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.008);g.gain.exponentialRampToValueAtTime(.0005,t0+dur);
+ g.connect(gSfx);g.connect(ecoFx());o.start(t0);o2.start(t0);o.stop(t0+dur+.05);o2.stop(t0+dur+.05)}
+const UI_SONS={tic:[[1318.5,0,.35,.09]],tac:[[987.8,0,.35,.08]],toc:[[1174.7,0,.3,.07]],nao:[[293.7,0,.3,.1,'triangle'],[277.2,.07,.35,.08,'triangle']],
+ abre:[[784,0,.5,.1],[1174.7,.07,.6,.09]],vai:[[784,0,.5,.1],[987.8,.07,.5,.1],[1174.7,.14,.6,.1],[1568,.21,.9,.09]],
+ item:[[1568,0,.5,.07],[2093,.06,.7,.06]],fim:[[587.3,0,.8,.1],[784,.12,.8,.1],[1174.7,.24,1.2,.09]]};
+function somUi(k){if(!AC||P.som<=.5||!UI_SONS[k])return;try{const t=AC.currentTime+.01;for(const [f,d,du,v,tp] of UI_SONS[k])nota(f,t+d,du,v,tp)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.closest('#bolsoDlg'))somUi('toc')},true);
 function som(k){if(!AC||!BUF[k])return;const s=AC.createBufferSource();s.buffer=BUF[k];s.connect(gSfx);s.start()}
 function somTick(){if(!AC)return;const t=AC.currentTime,kmh=S.v*3.6,on=P.som>.5,cor=!pausado&&!S.fim,
  ped=cor&&S.pw>=25?clamp(.3+kmh/45*.7,0,1):0,livre=cor&&S.pw<25&&kmh>3?clamp(.35+kmh/50*.65,0,1):0;
@@ -1496,12 +1529,41 @@ const inicioEl=document.getElementById('inicio'),centralEl=document.getElementBy
 function mostraInicio(v){inicioEl.classList.toggle('fora',!v);inicioEl.querySelectorAll('button').forEach(b=>b.disabled=!v)}
 function novaDemo(intro){MODO='abertura';DESCE=true;EV=null;NPCS=[];reiniciar();S.v=11.5;INTRO.t=intro?0:INTRO.dur;INTRO.botoes=false;mostraInicio(false);
  document.getElementById('fim').hidden=true;pausaEl.hidden=true;pausado=false;ult=performance.now()}
-function bolsoInicial(modo){const o=LAB()?{agua:P.aguaQ,iso:P.isoQ,banana:P.bananaQ,gel:P.gelQ,azul:1}:
+function bolsoInicial(modo,esc){const o=esc?bolsoDe(esc):LAB()?{agua:P.aguaQ,iso:P.isoQ,banana:P.bananaQ,gel:P.gelQ,azul:1}:
  (()=>{const I=CS.inv,b=ECO.bolso;return{agua:b.agua,iso:I.iso>0?b.iso:0,banana:Math.min(I.banana,b.banana),gel:Math.min(I.gel,b.gel),azul:Math.min(I.azul,b.azul)}})();
  if(modo==='corrida')for(const k in o)if(!ECO.prova.itensCorrida.includes(k))o[k]=0;   // corrida oficial: só água, isotônico e gel
  return o}
+// 02/12: escolha da tela do bolso → itens da pedalada (goles de cada garrafa somados)
+function bolsoDe(e){const nI=e.cars.filter(c=>c==='iso').length,b=ECO.bolso;return{agua:(ECO.cars-nI)*b.agua,iso:nI*b.iso,banana:e.banana,gel:e.gel,azul:e.azul}}
+function bolsoPadrao(modo){const I=CS.inv,u=CS.bolso||{cars:['agua','agua'],banana:3,gel:3,azul:1};let iso=0;
+ const cars=(u.cars||['agua','agua']).map(c=>c==='iso'&&iso<I.iso?(iso++,'iso'):'agua'),corr=modo==='corrida';
+ return{cars,banana:corr?0:Math.min(u.banana,I.banana,ECO.bolso.banana),gel:Math.min(u.gel,I.gel,ECO.bolso.gel),azul:corr?0:Math.min(u.azul,I.azul,ECO.bolso.azul)}}
+let BD=null;
+function abreBolso(modo,op){BD={modo,op,e:bolsoPadrao(modo)};renderBolso();document.getElementById('bolsoDlg').hidden=false;somUi('abre')}
+function renderBolso(){const {e,modo}=BD,I=CS.inv,corr=modo==='corrida',nI=e.cars.filter(c=>c==='iso').length;
+ document.getElementById('bdSub').textContent=({livre:'Pedal Livre',rachao:'Rachão',corrida:PROVA&&PROVA.tipo==='etapa'?'Etapa do Tour':'Corrida'}[modo]||'')+' · o que não usar volta para o estoque';
+ document.getElementById('bdCars').innerHTML=e.cars.map((c,i)=>`<button class="bdCar ${c}" type="button" data-c="${i}"><img src="elementos/${c}_5.webp" alt="">${c==='iso'?'ISOTÔNICO':'ÁGUA'}<small>${c==='iso'?'toque: água':I.iso-nI>0?'toque: isotônico':I.iso?'sem iso sobrando':'grátis · iso na Loja'}</small></button>`).join('');
+ const L=[['banana','BANANA'],['gel','GEL'],['azul','GEL AZUL']].filter(([id])=>!(corr&&id!=='gel'));
+ document.getElementById('bdBolso').innerHTML=L.map(([id,n])=>{const mx=Math.min(I[id],ECO.bolso[id]);return`<div class="bdIt"><img src="elementos/${id}.webp" alt="">
+  <div class="bdQt"><button type="button" data-i="${id}" data-d="-1" ${e[id]<=0?'disabled':''} aria-label="menos">−</button><b>${e[id]}</b><button type="button" data-i="${id}" data-d="1" ${e[id]>=mx?'disabled':''} aria-label="mais">+</button></div>
+  <small>${n} · tem ${I[id]}</small></div>`}).join('')}
+document.getElementById('bdCars').onclick=ev=>{const b=ev.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c,e=BD.e,nI=e.cars.filter(c=>c==='iso').length;
+ if(e.cars[i]==='iso')e.cars[i]='agua';else if(CS.inv.iso-nI>0)e.cars[i]='iso';else{somUi('nao');return}somUi('tic');renderBolso()};
+document.getElementById('bdBolso').onclick=ev=>{const b=ev.target.closest('[data-i]');if(!b||b.disabled)return;const id=b.dataset.i,e=BD.e;
+ e[id]=clamp(e[id]+(+b.dataset.d),0,Math.min(CS.inv[id],ECO.bolso[id]));somUi(+b.dataset.d>0?'tic':'tac');renderBolso()};
+document.getElementById('bdVolta').onclick=()=>{document.getElementById('bolsoDlg').hidden=true;BD=null;somUi('tac')};
+document.getElementById('bdVai').onclick=()=>{if(!BD||trava('bd'))return;const {modo,op,e}=BD;document.getElementById('bolsoDlg').hidden=true;BD=null;
+ CS.bolso={cars:e.cars.slice(),banana:e.banana,gel:e.gel,azul:e.azul};csSalvar();somUi('vai');comecarJa(modo,Object.assign({},op,{bolso:e}))};
 const patAtual=()=>ECO.patentes[Math.min(CS.pat,ECO.patentes.length-1)];
+// 02/12: antes de qualquer atividade, a tela do bolso (o GM no LAB pula)
 function comecar(modo,op){if(MODO!=='abertura')return;
+ if(modo==='rachao'){const ap=op&&op.aposta||CS.aposta;if(!LAB()&&CS.moedas<ap)return}
+ if(LAB())return comecarJa(modo,op);
+ if(modo==='corrida'){const C=op&&op.etapa?campAtivo():null;PROVA=C?{km:C.km,aposta:0,tipo:'etapa',etapa:C.etapa}:{km:patAtual().km,aposta:0,tipo:'corrida'}}
+ abreBolso(modo,op)}
+function veu(a=.8,dur=.9){const v=document.getElementById('veu');v.style.transition='none';v.style.opacity=a;void v.offsetWidth;v.style.transition='opacity '+dur+'s ease-out';v.style.opacity=0}
+function mostraFim(){const el=document.getElementById('fim');if(el.hidden)somUi('fim');el.hidden=false}
+function comecarJa(modo,op){if(MODO!=='abertura')return;veu(.75,1);
  if(modo==='rachao'){const ap=op&&op.aposta||CS.aposta;if(!LAB()&&CS.moedas<ap)return;PROVA={km:op&&op.km||CS.rachaoKm||30,aposta:LAB()?0:ap,tipo:'rachao'};
   if(!LAB()){CS.moedas-=ap;csSalvar()}}   // Rachão = aposta, paga na largada
  if(modo==='corrida'){const pt=patAtual(),C=op&&op.etapa?campAtivo():null;PROVA=C?{km:C.km,aposta:0,tipo:'etapa',etapa:C.etapa}:{km:pt.km,aposta:0,tipo:'corrida'}}
@@ -1510,7 +1572,7 @@ function comecar(modo,op){if(MODO!=='abertura')return;
   vacKm:0,camKm:0,moedasRun:0,pago:false,isoAberto:false,nGel:0,efe:[],msg:null,holdT:0,segT:0});
  if(PROVA.tipo==='etapa'&&modo==='corrida'){terrenoPerfil(campSegs(campAtivo(),PROVA.etapa));S.x=0;S.x0=0;S.ganho=0}   // etapa: o mapa fixo começa aqui
  cqInicio();
- S.it=bolsoInicial(modo);S.gas=0;S.nIt=0;NPCS=[];EV=modo==='crono'?null:eventosNovo();
+ S.it=bolsoInicial(modo,op&&op.bolso);S.cap={agua:S.it.agua,iso:S.it.iso};S.isoGoles=0;S.gas=0;S.nIt=0;NPCS=[];EV=modo==='crono'?null:eventosNovo();
  if(modo==='livre'&&Math.random()<.8)livreEncontro(true);   // largada com 1–2 tranquilos já à vista
  if(modo==='corrida'&&PROVA.tipo==='etapa'){const C=campAtivo(),L=LB();NPCS=C.grade.map((g,i)=>npcNovo({nome:g.nome,tipo:g.tipo,ftp:C.forca*g.f*NPCK.corr.oficial,pace:mr(.78,.86),
   x:S.x+(i%5-2)*L*.9+(Math.floor(i/5)-1)*L*1.2,v:S.v,papel:'corrida',itens:1,azul:false,agr:g.agr,cores:g.cores,rodas:g.rodas,gi:i,lane:.1+((i*7)%5)*.08}));cqAdd('etapas');csSalvar()}
@@ -1659,8 +1721,8 @@ function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};   // saiu da Gara
     pode=CS.moedas>=it.p&&(it.id!=='reset'||usados>0);
    h.push(`<div class="card"><div class="linha">${imgItem(it.id)}<div><h3>${it.n}</h3><span class="ac">${fmt(it.p,0)} moedas</span></div></div>
     <p>${it.d}</p><div class="linha"><span>${tem}</span><button class="lp peq" data-compra="${it.id}" type="button" style="margin-left:auto" ${pode?'':'disabled'}>COMPRAR</button></div></div>`)});
-  h.push(`<div class="card larga"><p>Água: 5 goles grátis em toda pedalada. Itens comprados vão para o inventário e entram no bolso automaticamente
-   (banana até 5, gel até 3, 1 garrafa de isotônico, 1 gel azul). Só sai do inventário o que você usar.</p></div>`)}
+  h.push(`<div class="card larga"><p>2 caramanholas de 5 goles: água grátis, ou isotônico no lugar (até 2 garrafas). Antes de cada pedalada você escolhe o que levar
+   (banana até 3, gel até 3, 1 gel azul). Só sai do inventário o que você usar; o que pegar na estrada fica seu.</p></div>`)}
  else if(abaAtual==='garagem'){
   h.push(`<div class="card larga garPrev"><canvas id="garCv" width="640" height="300" aria-label="Seu ciclista"></canvas>
    <div class="garLado">${garProvaHTML()||'<p>Só visual: não muda a força. Toque numa peça para PROVAR (mesmo sem moedas); o que já é seu, toque para usar.</p>'}</div></div>`);
