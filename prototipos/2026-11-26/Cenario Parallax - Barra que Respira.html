@@ -269,7 +269,7 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
 </aside>
 
 <script>
-const VERSAO='02/12/2026 16:31 muros 12–18%';
+const VERSAO='02/12/2026 16:50 muros + painel do dono';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -1264,7 +1264,9 @@ function hud(u){
  const fT=30*u;let x=m+ph+18*u;txt(relogio(tp*P.ts),x,ty+fT*.36,fT,'#fff','left',800);
  ctx.font='italic 800 '+fT+'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';x+=ctx.measureText(relogio(tp*P.ts)).width+18*u;
  if(MODO!=='crono'){ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(x,ty-fT*.36,2*u+.5,fT*.72);x+=20*u;   // contrarrelógio: sem moedas
-  const cr=13*u+2;moedaIc(ctx,x+cr,ty,cr,S.t*8);txt(LAB()?'LAB':'+'+(S.moedasRun||0),x+cr*2+10*u,ty+fT*.3,fT*.8,'#fff','left',800)}
+  const cr=13*u+2,tm=LAB()?'LAB':'+'+(S.moedasRun||0);moedaIc(ctx,x+cr,ty,cr,S.t*8);txt(tm,x+cr*2+10*u,ty+fT*.3,fT*.8,'#fff','left',800);
+  ctx.font='italic 800 '+(fT*.8)+'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';x+=cr*2+10*u+ctx.measureText(tm).width}
+ const fimEsq=x;
  if(corr){const py=m+ph+26*u;txt(posAtual()+'º',m+4*u,py+12*u,34*u,'#f5c518','left',900);
   ctx.font='italic 900 '+(34*u)+'px system-ui,sans-serif';txt('de '+(NPCS.length+1),m+4*u+ctx.measureText(posAtual()+'º').width+8*u,py+10*u,20*u,'#fff','left',700)}
  // ── topo centro: distância (amarela) • recorde / meta; altimetria logo abaixo
@@ -1273,7 +1275,7 @@ function hud(u){
  const a1=corr||cro?fmt(km,1)+' / '+fmt(meta,0)+' km':fmt(km,1)+' km',
   a2=livre?(recL?'Recorde '+fmt(recL,1)+' km':nomeM):corr?nomeM:(rec?'Recorde '+relogio(rec):nomeM),fD=30*u;
  ctx.font='italic 800 '+fD+'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';const w1=ctx.measureText(a1).width,w3=ctx.measureText('  •  ').width,w2=ctx.measureText(a2).width;
- let xc=W/2-(w1+w3+w2)/2;txt(a1,xc,m+fD*.75,fD,'#f5c518','left',800);txt('  •  '+a2,xc+w1,m+fD*.75,fD,'#fff','left',800);
+ let xc=Math.max(W/2-(w1+w3+w2)/2,fimEsq+24*u);txt(a1,xc,m+fD*.75,fD,'#f5c518','left',800);txt('  •  '+a2,xc+w1,m+fD*.75,fD,'#fff','left',800);
  ctx.restore();
  perfil(u,m+fD+14*u,bw);
  ctx.save();ctx.shadowColor=SH;ctx.shadowBlur=8*u;ctx.shadowOffsetY=1.5*u;
@@ -1295,30 +1297,31 @@ function hud(u){
  // ── itens embaixo à esquerda (02/12, dono): cada um num retângulo pequeno; usou = preto e branco e a cor volta de cima para baixo (recarga)
  botItens=[];const lista=ITEM.filter(I=>S.it[I.id]>0);let ih=40*u+6,ig=8*u;   // 02/12: itens menores
  const itW=n=>n*(ih*.84+ig)-ig;
- // ── base central: velocímetro + velocidade grande | média | potência média | FTP (pequenos), e a barra embaixo, centralizados NA TELA
- const espaco=Math.min(W/2-(m+itW(5)+48*u),bX-br-24*u-W/2);   // meia largura livre entre os itens (+ o raio da barra) e o botão
- const meia=Math.max(60,Math.min(Math.min(W*.36,600*u),espaco)),bh=10*u+3,byB=H-m-bh-4*u,x1=W/2-meia,larg=meia*2;   // 02/12: barra ~20% mais larga
+ // 02/12 (layout do dono): barra mais comprida (mesma espessura), velocímetro maior, textos menores, tudo centralizado
+ const espaco=Math.min(W/2-(m+itW(5)+34*u),bX-br-24*u-W/2);   // meia largura livre entre os itens (+ o raio da barra) e o botão
+ const meia=Math.max(60,Math.min(Math.min(W*.4,660*u),espaco)),bh=10*u+3,byB=H-m-bh-4*u,x1=W/2-meia,larg=meia*2;
  const vMed=tp>0?(S.x-S.x0)/(tp*P.ts)*3.6:0,col=[[fmt(vMed,1)+' km/h','Vel. média'],[fmt(media,0)+' W','Pot. média'],[fmt(F,0)+' W','FTP']];
- let fv=56*u,fs=17*u,gap=14*u;const fam='system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
- const mede=()=>{const gr=fv*.5;ctx.font='italic 900 '+fv+'px '+fam;const v=ctx.measureText(fmt(kmh,0)).width;ctx.font='italic 800 '+(fv*.46)+'px '+fam;const vu=ctx.measureText(' km/h').width;
-  const cs=col.map(([a,b])=>{ctx.font='italic 800 '+fs+'px '+fam;const wa=ctx.measureText(a).width;ctx.font='600 '+(fs*.7)+'px '+fam;return Math.max(wa,ctx.measureText(b).width)});
-  return{gr,g:gr*2+10*u,v,vu,cs,tot:gr*2+10*u+v+vu+cs.reduce((s,c)=>s+c,0)+gap*2*col.length}};
- let M=mede();const maxT=larg*.94;   // 02/12 (dono): os números nunca passam da largura da barra, centralizados em cima dela
+ let fv=50*u,fs=15*u,gap=12*u;const fam='system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+ // a velocidade tem sempre o espaço de 2 dígitos: passar de 9 para 10 km/h não empurra o resto
+ const mede=()=>{const gr=fv*.95;ctx.font='italic 900 '+fv+'px '+fam;const v=Math.max(ctx.measureText('00').width,ctx.measureText(fmt(kmh,0)).width);ctx.font='italic 800 '+(fv*.46)+'px '+fam;const vu=ctx.measureText(' km/h').width;
+  const cs=col.map(([a,b])=>{ctx.font='italic 800 '+fs+'px '+fam;const wa=ctx.measureText(a).width;ctx.font='600 '+(fs*.72)+'px '+fam;return Math.max(wa,ctx.measureText(b).width)});
+  return{gr,g:gr*2+14*u,v,vu,cs,tot:gr*2+14*u+v+vu+cs.reduce((s,c)=>s+c,0)+gap*2*col.length}};
+ let M=mede();const maxT=larg*.96;   // os números nunca passam da largura da barra, centralizados em cima dela
  if(M.tot>maxT){const k=maxT/M.tot;fv*=k;fs*=k;gap*=k;M=mede()}
- const base=byB-16*u;let xx=W/2-M.tot/2;
- // velocímetro animado (o do poly antigo): arco, marcas e ponteiro com mola
+ const base=byB-14*u;let xx=W/2-M.tot/2;
+ // velocímetro animado (maior, como no layout do dono): arco grosso, marcas e ponteiro com mola
  {S.kmhV=S.kmhV==null?kmh:S.kmhV;S.kmhVv=S.kmhVv||0;const dtv=Math.min(.05,Math.max(0,S.t-(S.kmhT||S.t)));S.kmhT=S.t;
   S.kmhVv+=((kmh-S.kmhV)*90-S.kmhVv*14)*dtv;S.kmhV+=S.kmhVv*dtv;   // mola: o ponteiro passa um pouco e volta
-  const gr=M.gr,gx=xx+gr,gy=base-fv*.3,a0=Math.PI*1.08,a1=Math.PI*1.92,fr=clamp(S.kmhV/80,0,1),an=a0+(a1-a0)*fr;
-  ctx.lineCap='round';ctx.lineWidth=5*u+1;ctx.strokeStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.arc(gx,gy,gr,a0,a1);ctx.stroke();
-  ctx.strokeStyle=kmh>=55?'#ff8a3c':kmh>=40?'#f5c518':'#fff';ctx.beginPath();ctx.arc(gx,gy,gr,a0,an);ctx.stroke();
-  ctx.lineWidth=1.5*u+.5;ctx.strokeStyle='rgba(255,255,255,.7)';for(let i=0;i<=8;i++){const aa=a0+(a1-a0)*i/8;ctx.beginPath();ctx.moveTo(gx+Math.cos(aa)*gr*.62,gy+Math.sin(aa)*gr*.62);ctx.lineTo(gx+Math.cos(aa)*gr*.76,gy+Math.sin(aa)*gr*.76);ctx.stroke()}
+  const gr=M.gr,gx=xx+gr,gy=base-fv*.08,a0=Math.PI*1.1,a1=Math.PI*1.9,fr=clamp(S.kmhV/80,0,1),an=a0+(a1-a0)*fr;
+  ctx.lineCap='round';ctx.lineWidth=7*u+1;ctx.strokeStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(gx,gy,gr,a0,a1);ctx.stroke();
+  ctx.strokeStyle=kmh>=55?'#ff8a3c':'#f5c518';ctx.beginPath();ctx.arc(gx,gy,gr,a0,Math.max(a0+.001,an));ctx.stroke();
+  ctx.lineWidth=2*u+.5;ctx.strokeStyle='rgba(255,255,255,.85)';for(let i=0;i<=8;i++){const aa=a0+(a1-a0)*i/8;ctx.beginPath();ctx.moveTo(gx+Math.cos(aa)*gr*.6,gy+Math.sin(aa)*gr*.6);ctx.lineTo(gx+Math.cos(aa)*gr*.76,gy+Math.sin(aa)*gr*.76);ctx.stroke()}
   const tre=kmh>45?Math.sin(S.t*55)*.012*clamp((kmh-45)/25,0,1):0;   // rápido: o ponteiro vibra de leve
-  ctx.lineWidth=3*u+1;ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(gx,gy-3*u);ctx.lineTo(gx+Math.cos(an+tre)*gr*.8,gy-3*u+Math.sin(an+tre)*gr*.8);ctx.stroke();
-  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(gx,gy-3*u,4.5*u,0,7);ctx.fill();ctx.lineCap='butt';xx+=M.g}
- txt(fmt(kmh,0),xx,base,fv,'#fff','left',900);txt(' km/h',xx+M.v,base,fv*.46,'#fff','left',800);xx+=M.v+M.vu;
- col.forEach(([a,b],i)=>{ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(xx+gap-1*u,base-fs*1.5,1.5*u+.5,fs*1.55);xx+=gap*2;const cx=xx+M.cs[i]/2;
-  txt(a,cx,base-fs*.85,fs,'#fff','center',800);txt(b,cx,base,fs*.7,'#eef2f6','center',600,false);xx+=M.cs[i]});
+  ctx.lineWidth=4.5*u+1;ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx+Math.cos(an+tre)*gr*.82,gy+Math.sin(an+tre)*gr*.82);ctx.stroke();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(gx,gy,8*u+1,0,7);ctx.fill();ctx.lineCap='butt';xx+=M.g}
+ txt(fmt(kmh,0),xx+M.v,base,fv,'#fff','right',900);txt(' km/h',xx+M.v,base,fv*.46,'#fff','left',800);xx+=M.v+M.vu;
+ col.forEach(([a,b],i)=>{ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(xx+gap-1*u,base-fs*1.6,1.5*u+.5,fs*1.65);xx+=gap*2;const cx=xx+M.cs[i]/2;
+  txt(a,cx,base-fs*.9,fs,'#fff','center',800);txt(b,cx,base,fs*.72,'#eef2f6','center',600,false);xx+=M.cs[i]});
  // barra: SÓ DUAS CORES (dono) — amarelo = o que você tem, vermelho = o resto
  raio(x1-20*u,byB+bh/2,30*u,'#f5c518');
  const pB=barra()/100;
