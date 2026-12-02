@@ -269,11 +269,11 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
 </aside>
 
 <script>
-const VERSAO='02/12/2026 reserva v4 (peso menor, volta mais rápido)';
+const VERSAO='02/12/2026 reserva v5 (barra pesada, sem pedaço escondido)';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:0,morde:18.5,come:10.5,tauIn:.06,volta:.5,dureza:0,vazio:15,wSobe:50,wSobeAcima:120,wCai:2,wCaiAcima:1.4,   // 02/12 (tarde): números do dono (GM)
- fadH:80,fadExp:4.2,fadAcima:2,tetoVazio:85,tetoCurva:.7,tetoCheio:.85,escuro:5,vacRec:25,resOn:1,resGasto:2.7,resExp:.4,resGasto2:5.3,resExp2:1.6,resVolta:15,resVoltaMin:.4,mordeExp:2,mordeMax:1.5,sprZona:.7,sprMult:1.5,
+ fadH:80,fadExp:4.2,fadAcima:2,tetoVazio:85,tetoCurva:.7,tetoCheio:.85,escuro:5,vacRec:25,resOn:1,resGasto:2.7,resExp:.4,resGasto2:5.3,resExp2:1.6,resVolta:15,resVoltaMin:.4,mordeExp:2,mordeMax:1.5,pesoFTP:1.5,pesoExp:2,sprZona:.7,sprMult:1.5,
  sprintApos:3,sprMin:25,sprCheia:5,sprMeio:3,sprPicoMeio:60,sprCusto:50,sprVolta:.1,
  empeLiga:150,empeSai:130,levDur:.15,
  ts:40,dist:100,altEsc:220,reta:1,muro:.12,zoomV:.5,empurra:.9,tremor:.5,vento:2,
@@ -311,8 +311,10 @@ const SL=[
  ['tetoVazio','Teto com o verde vazio (% FTP)',50,100,1,'Sem verde não passa disso.'],
  ['tetoCurva','Teto pela barra (curva)',.2,4,.05,'Quanto a reserva baixa segura os watts. 0,7 (FTP 246): cheia ~1.000 W, 50% ~700, 20% ~470, 10% ~370. Bateu no teto, o % pisca.'],
  ['RESERVA (02/12): o amarelo = sua reserva acima do FTP'],
- ['mordeExp','Peso: curva pelos watts',1,5,.1,'Só com a reserva. A afundada no FTP = Mordida pela força; abaixo do FTP fica leve e acima pesa mais. 2 (com 18,5 e máximo 1,5): 70% ≈ 9%, FTP ≈ 19%, 120% ≈ 27%, 125%+ ≈ 28%.'],
- ['mordeMax','Peso: máximo (× a do FTP)',1,5,.1,'Até quantas vezes a afundada do FTP ela pode chegar.'],
+ ['pesoFTP','Peso: a barra desce apertado no FTP (%/s)',0,10,.1,'Só com a reserva. Segurando, a barra desce sempre: isso no FTP, menos abaixo e mais acima. Soltou, volta devagar (Reserva volta).'],
+ ['pesoExp','Peso: curva pelos watts',.5,4,.1,'2: 70% do FTP pesa metade; 150% pesa 2,25×.'],
+ ['mordeExp','(barra antiga) Mordida: curva pelos watts',1,5,.1,'Só com a reserva. A afundada no FTP = Mordida pela força; abaixo do FTP fica leve e acima pesa mais. 2 (com 18,5 e máximo 1,5): 70% ≈ 9%, FTP ≈ 19%, 120% ≈ 27%, 125%+ ≈ 28%.'],
+ ['mordeMax','(barra antiga) Mordida: máximo (× a do FTP)',1,5,.1,'Até quantas vezes a afundada do FTP ela pode chegar.'],
  ['resVoltaMin','Reserva volta: mínimo abaixo do FTP',0,1,.05,'Abaixo do FTP a reserva volta pelo menos essa fração da velocidade máxima (mesmo pedalando perto do FTP). 0,4 = depois de um esforço ela já começa a voltar.'],
  ['resOn','Reserva ligada (1) / barra antiga (0)',0,1,1,'0 volta à barra antiga (sprint por segurar 3 s, come segurando).'],
  ['resGasto','Reserva: gasto um pouco acima do FTP',.5,8,.1,'Parte do gasto que pesa já perto do FTP (curva abaixo). Resistência deixa a reserva maior (+6% por nível).'],
@@ -811,15 +813,14 @@ function passoReserva(dt,F,bd){
  const tw=tv+(bd.pMax-tv)*Math.pow(clamp(S.res/100/Math.max(.05,P.tetoCheio),0,1),P.tetoCurva);S.tw+=(tw-S.tw)*Math.min(1,dt*6);   // acima de tetoCheio da reserva = o pico inteiro
  S.noTeto=S.hold&&S.pw>=Math.min(S.tw,bd.pMax)-2;S.pw=Math.max(0,Math.min(S.pw,S.tw,bd.pMax));
  const r=S.pw/F;S.sprZ=S.pw>zona&&S.pw>F*1.2;if(S.sprZ)S.pico=Math.max(S.pico,S.pw);
+ if(S.hold)S.res-=P.pesoFTP*Math.pow(r,P.pesoExp)/bd.res*dt;   // 02/12 (dono): PESO real — apertado a barra desce sempre (mais com mais watts); nada escondido
  if(S.pw>F){const ac=S.pw-F,ex=Math.max(0,S.pw-zona)*(P.sprMult-1),x=ac/F,base=(P.resGasto*Math.pow(x,P.resExp)+P.resGasto2*Math.pow(x,P.resExp2))/bd.res*dt,d=base*(1+ex/ac);
   S.res-=d;                                                       // gasto: cresce com o quanto passou do FTP (curva resExp) e muito mais na zona de sprint
   if(ex>0)S.teto-=(d-base)*P.sprCusto/100*bd.folSpr}   // parte do sprint vira fadiga
- else S.res+=Math.max(P.resVoltaMin,1-r)*100/Math.max(1,P.resVolta)*bd.rec*(S.vac>.2?1+P.vacRec/100:1)*dt;   // abaixo do FTP volta pelo menos resVoltaMin da velocidade máxima (não fica esperando os watts caírem)
+ else if(!S.hold)S.res+=Math.max(P.resVoltaMin,1-r)*100/Math.max(1,P.resVolta)*bd.rec*(S.vac>.2?1+P.vacRec/100:1)*dt;   // abaixo do FTP volta pelo menos resVoltaMin da velocidade máxima (não fica esperando os watts caírem)
  S.res=clamp(S.res,0,100);
- // mordida (só sensação): apertado afunda pela força; soltou, volta
- if(S.hold){const alvo=(P.toque+P.morde*Math.min(Math.pow(r,P.mordeExp),P.mordeMax))*(.6+.4*clamp(S.res/100,0,1));S.mord+=Math.max(0,alvo-S.mord)*Math.min(1,dt/P.tauIn)}
- else S.mord*=Math.exp(-dt*bd.rec/P.volta);
- S.mord=clamp(S.mord,0,Math.min(S.teto,S.res));
+ // 02/12 (dono): sem a "mordida" que pulava e voltava (escondia a reserva de verdade): a barra mostra só o que você tem
+ S.mord=0;
  if(S.hold&&S.res<3)S.teto-=P.vazio*bd.fol*dt;   // segurando com a reserva vazia: o vermelho avança rápido até quebrar
  S.teto-=fadHora(Math.min(r,1))*bd.fol*dt*P.ts/3600;   // fadiga do tempo de PROVA (acima do FTP quem paga é a reserva; o sprint paga à parte)
  S.teto=Math.max(0,S.teto)}
