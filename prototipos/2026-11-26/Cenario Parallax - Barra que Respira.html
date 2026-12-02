@@ -269,12 +269,12 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
 </aside>
 
 <script>
-const VERSAO='02/12/2026 barra mola (aperta desce, solta volta)';
+const VERSAO='02/12/2026 barra mola v2 (subida sem torrar)';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:0,morde:18.5,come:10.5,tauIn:.06,volta:.5,dureza:0,vazio:15,wSobe:50,wSobeAcima:120,wCai:2,wCaiAcima:1.4,   // 02/12 (tarde): números do dono (GM)
  fadH:80,fadExp:4.2,fadAcima:2,tetoVazio:85,tetoCurva:.7,tetoCheio:.85,escuro:5,vacRec:25,resOn:1,resGasto:2.7,resExp:.4,resGasto2:5.3,resExp2:1.6,resVolta:15,resVoltaMin:.4,mordeExp:2,mordeMax:1.5,pesoFTP:1.5,pesoExp:2,sprZona:.7,sprMult:1.5,
- mola:1,mSobe:60,mCai:1.6,mAcel:4,mAcelApos:.6,mAperta:12,mApertaW:8,mApertaExp:2.5,mApertaCap:1.6,mVolta:13,mVoltaW:.4,mVoltaMin:.2,mTetoCheio:.5,
+ mola:1,mSobe:60,mCai:1.6,mAcel:4,mAcelApos:1.2,mAperta:14,mApertaW:3.5,mApertaExp:1.5,mApertaCap:4,mVolta:7.8,mVoltaW:.1,mVoltaMin:.2,mTetoCheio:.5,
  sprintApos:3,sprMin:25,sprCheia:5,sprMeio:3,sprPicoMeio:60,sprCusto:50,sprVolta:.1,
  empeLiga:150,empeSai:130,levDur:.15,
  ts:40,dist:100,altEsc:220,reta:1,muro:.12,zoomV:.5,empurra:.9,tremor:.5,vento:2,
@@ -316,13 +316,13 @@ const SL=[
  ['mSobe','Mola: watts sobem (% do FTP/s)',10,200,5,'Igual em qualquer faixa (sem pulo no FTP): 200, 250 ou 300 W viram questão de ritmo. 60 = ~148 W/s com FTP 246.'],
  ['mCai','Mola: watts caem, meia-vida (s)',.3,5,.1,'Soltou, os watts caem pela metade nesse tempo (igual em qualquer faixa).'],
  ['mAcel','Mola: arrancada segurando (×/s)',0,10,.5,'Segurando direto depois de "Arrancada depois de", a subida acelera isso por segundo (é o sprint). Toques do ritmo não chegam lá.'],
- ['mAcelApos','Mola: arrancada depois de (s)',.2,2,.05,'Toque mais curto que isso nunca vira sprint.'],
- ['mAperta','Mola: barra desce apertado, base (%/s)',0,30,.5,'Desce isso mesmo com poucos watts: o dedo sempre sente. Um toque de 0,4 s ≈ 3%.'],
- ['mApertaW','Mola: desce a mais pelos watts (%/s no FTP)',0,20,.5,'Somado à base: no FTP desce base + isto; acima pesa pela curva.'],
- ['mApertaExp','Mola: curva dos watts',1,4,.1,'2,5: 70% do FTP quase nada a mais, 150% ≈ 2,8× isso.'],
- ['mApertaCap','Mola: limite da curva (× FTP)',1,4,.1,'Acima disso a descida para de crescer (o sprint dura ~1 s no pico com a barra cheia).'],
+ ['mAcelApos','Mola: arrancada depois de (s)',.2,2,.05,'Toque mais curto que isso nunca vira sprint (1,2: na subida dá para segurar um pouco mais sem disparar).'],
+ ['mAperta','Mola: barra desce apertado, base (%/s)',0,30,.5,'Desce isso mesmo com poucos watts: o dedo sempre sente. Um toque de 0,4 s ≈ 5%. Com a volta, até o FTP um ritmo constante não gasta.'],
+ ['mApertaW','Mola: desce a mais acima do FTP',0,20,.5,'Somado à base só ACIMA do FTP: isto × (watts/FTP − 1)^curva. 3,5 (build do GM, ritmo): 300 W ~3 min, 335 W ~70 s, 400 W ~30 s, 460 W ~20 s, 510 W ~14 s da barra cheia até zerar.'],
+ ['mApertaExp','Mola: curva acima do FTP',.5,4,.1,'Maior = esforço muito forte pesa bem mais que um pouco acima do FTP.'],
+ ['mApertaCap','Mola: limite da curva (× FTP)',1,5,.1,'Acima disso a descida para de crescer. Sprint segurando com a barra cheia: ~5,7 s até zerar (~1 s no pico).'],
  ['mVolta','Mola: barra volta solto (%/s)',1,30,.5,'Soltou, a barra sobe isso (Recuperação acelera, vácuo também).'],
- ['mVoltaW','Mola: volta menos com watts altos',0,1,.05,'A volta perde isso × (watts/FTP) enquanto os watts ainda estão caindo.'],
+ ['mVoltaW','Mola: volta menos acima do FTP',0,1,.05,'A volta perde isso × (watts/FTP − 1) enquanto os watts ainda estão acima do FTP.'],
  ['mVoltaMin','Mola: volta mínima (fração)',0,1,.05,'Mesmo com muitos watts, volta pelo menos isso.'],
  ['mTetoCheio','Mola: barra para o pico inteiro (fração)',.2,1,.05,'Acima disso dá para chegar ao pico; abaixo o teto cai pela curva "Teto pela barra".'],
  ['RESERVA (02/12): o amarelo = sua reserva acima do FTP (só com a mola desligada)'],
@@ -817,8 +817,8 @@ function passo(dt){
 }
 // 02/12 (noite, dono): BARRA MOLA — "aperto, ela come; solto, ela volta; e fico nessa mola equilibrando".
 // Apertado a barra desce SEMPRE (base + pelos watts: mesmo 60 W o dedo sente); solto ela volta. Os watts sobem e caem do mesmo
-// jeito em qualquer faixa (sem o pulo no FTP que deixava 250–400 W impossíveis de segurar no ritmo). Saldo de um ritmo
-// constante (FTP 246, robô): 70% do FTP +1,9%/s · 90% ≈ 0 · FTP −0,8 · 120% −3 · 150% −7. Segurar direto acelera (sprint).
+// jeito em qualquer faixa (sem o pulo no FTP que deixava 250–400 W impossíveis de segurar no ritmo)..
+// (v2) até o FTP um ritmo constante não gasta; acima, da barra cheia até zerar: 300 W ~3 min, 400 W ~30 s, 500 W ~15 s (build do GM). Segurar direto > 1,2 s acelera (sprint).
 function passoMola(dt,F,bd){
  if(S.res==null)S.res=100;
  S.spr=null;S.ms=0;S.acum=0;S.mord=0;
@@ -829,9 +829,12 @@ function passoMola(dt,F,bd){
  const tw=tv+(bd.pMax-tv)*Math.pow(clamp(S.res/100/Math.max(.05,P.mTetoCheio),0,1),P.tetoCurva);S.tw+=(tw-S.tw)*Math.min(1,dt*6);
  S.noTeto=S.hold&&S.pw>=Math.min(S.tw,bd.pMax)-2;S.pw=Math.max(0,Math.min(S.pw,S.tw,bd.pMax));
  const r=S.pw/F;S.sprZ=S.pw>zona&&S.pw>F*1.2;if(S.sprZ)S.pico=Math.max(S.pico,S.pw);
- if(S.hold){const d=(P.mAperta+P.mApertaW*Math.pow(Math.min(r,P.mApertaCap),P.mApertaExp))/bd.res*dt;S.res-=d;
+ // 02/12 (noite, v2): o peso só cresce ACIMA do FTP (r−1); abaixo dele um ritmo constante não gasta nada no saldo.
+ // Resistência/Recuperação da build pesam metade aqui (com a build inteira o FTP virava "de graça").
+ const ex=Math.max(0,Math.min(r,P.mApertaCap)-1),resF=1+(bd.res-1)*.5,recF=1+(bd.rec-1)*.5;
+ if(S.hold){const d=(P.mAperta+P.mApertaW*Math.pow(ex,P.mApertaExp))/resF*dt;S.res-=d;
   if(S.pw>zona)S.teto-=d*(S.pw-zona)/Math.max(1,bd.pMax-zona)*P.sprCusto/100*bd.folSpr}   // parte do sprint vira fadiga
- else S.res+=P.mVolta*Math.max(P.mVoltaMin,1-P.mVoltaW*r)*bd.rec*(S.vac>.2?1+P.vacRec/100:1)*dt;
+ else S.res+=P.mVolta*Math.max(P.mVoltaMin,1-P.mVoltaW*Math.max(0,r-1))*recF*(S.vac>.2?1+P.vacRec/100:1)*dt;
  S.res=clamp(S.res,0,100);
  if(S.hold&&S.res<3)S.teto-=P.vazio*bd.fol*dt;   // segurando vazio: o vermelho avança rápido até quebrar
  S.teto-=fadHora(Math.min(r,1))*bd.fol*dt*P.ts/3600;   // fadiga do tempo de PROVA
