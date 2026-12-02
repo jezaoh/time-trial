@@ -269,12 +269,12 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
 </aside>
 
 <script>
-const VERSAO='02/12/2026 barra mola v2 (subida sem torrar)';
+const VERSAO='02/12/2026 barra mola v3 (dano acima do FTP)';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:0,morde:18.5,come:10.5,tauIn:.06,volta:.5,dureza:0,vazio:15,wSobe:50,wSobeAcima:120,wCai:2,wCaiAcima:1.4,   // 02/12 (tarde): números do dono (GM)
  fadH:80,fadExp:4.2,fadAcima:2,tetoVazio:85,tetoCurva:.7,tetoCheio:.85,escuro:5,vacRec:25,resOn:1,resGasto:2.7,resExp:.4,resGasto2:5.3,resExp2:1.6,resVolta:15,resVoltaMin:.4,mordeExp:2,mordeMax:1.5,pesoFTP:1.5,pesoExp:2,sprZona:.7,sprMult:1.5,
- mola:1,mSobe:60,mCai:1.6,mAcel:4,mAcelApos:1.2,mAperta:14,mApertaW:3.5,mApertaExp:1.5,mApertaCap:4,mVolta:7.8,mVoltaW:.1,mVoltaMin:.2,mTetoCheio:.5,
+ mola:1,mSobe:60,mCai:1.6,mAcel:4,mAcelApos:1.2,mAperta:14,mApertaW:3.5,mApertaExp:1.5,mApertaCap:4,mVolta:7.8,mVoltaW:.1,mVoltaMin:.2,mTetoCheio:.5,mDano:14.5,mDanoExp:1.5,mDanoCap:1.7,
  sprintApos:3,sprMin:25,sprCheia:5,sprMeio:3,sprPicoMeio:60,sprCusto:50,sprVolta:.1,
  empeLiga:150,empeSai:130,levDur:.15,
  ts:40,dist:100,altEsc:220,reta:1,muro:.12,zoomV:.5,empurra:.9,tremor:.5,vento:2,
@@ -325,6 +325,9 @@ const SL=[
  ['mVoltaW','Mola: volta menos acima do FTP',0,1,.05,'A volta perde isso × (watts/FTP − 1) enquanto os watts ainda estão acima do FTP.'],
  ['mVoltaMin','Mola: volta mínima (fração)',0,1,.05,'Mesmo com muitos watts, volta pelo menos isso.'],
  ['mTetoCheio','Mola: barra para o pico inteiro (fração)',.2,1,.05,'Acima disso dá para chegar ao pico; abaixo o teto cai pela curva "Teto pela barra".'],
+ ['mDano','Mola: DANO acima do FTP (vermelho)',0,60,.5,'O vermelho (não volta) cresce em tempo de PROVA: × (1 + isto·(watts/FTP − 1)^curva) a fadiga do FTP. 14,5 (build do GM, sem itens): 300 W ~50 min de prova, 400 W ~15 min, 500 W ~7 min até quebrar. 0 = acima do FTP cansa igual ao FTP.'],
+ ['mDanoExp','Mola: curva do dano',.5,3,.1,'Maior = um pouco acima do FTP quase não machuca e muito acima machuca muito mais.'],
+ ['mDanoCap','Mola: dano para de crescer em (× FTP)',1.2,4,.05,'Acima disso o dano não cresce mais (o sprint já paga o preço dele à parte). 1,7 ≈ 420 W com FTP 246.'],
  ['RESERVA (02/12): o amarelo = sua reserva acima do FTP (só com a mola desligada)'],
  ['pesoFTP','Peso: a barra desce apertado no FTP (%/s)',0,10,.1,'Só com a reserva. Segurando, a barra desce sempre: isso no FTP, menos abaixo e mais acima. Soltou, volta devagar (Reserva volta).'],
  ['pesoExp','Peso: curva pelos watts',.5,4,.1,'2: 70% do FTP pesa metade; 150% pesa 2,25×.'],
@@ -837,7 +840,10 @@ function passoMola(dt,F,bd){
  else S.res+=P.mVolta*Math.max(P.mVoltaMin,1-P.mVoltaW*Math.max(0,r-1))*recF*(S.vac>.2?1+P.vacRec/100:1)*dt;
  S.res=clamp(S.res,0,100);
  if(S.hold&&S.res<3)S.teto-=P.vazio*bd.fol*dt;   // segurando vazio: o vermelho avança rápido até quebrar
- S.teto-=fadHora(Math.min(r,1))*bd.fol*dt*P.ts/3600;   // fadiga do tempo de PROVA
+ // 02/12 (noite, v3, dono: "400 W por 15 km com FTP 246 seria impossível; soltei e a barra voltou inteira"): acima do FTP o
+ // VERMELHO cresce de verdade, em tempo de prova (o amarelo é fôlego da tela e volta; o vermelho é o dano e não volta).
+ const fr=r<=1?Math.pow(Math.max(0,r),P.fadExp):1+P.mDano*Math.pow(Math.min(r,P.mDanoCap)-1,P.mDanoExp);
+ S.teto-=P.fadH*fr*bd.fol*dt*P.ts/3600;   // fadiga do tempo de PROVA
  S.teto=Math.max(0,S.teto)}
 // 02/12 (dono): RESERVA — o amarelo é a reserva acima do FTP (W'), como no pedal real: abaixo do FTP não gasta e volta
 // (mais rápido quanto mais leve, e no vácuo); acima gasta pelo que passou do FTP. SPRINT = zona de watts (acima de sprZona × pico):
