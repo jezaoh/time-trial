@@ -269,11 +269,11 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
 </aside>
 
 <script>
-const VERSAO='02/12/2026 layout do dono + vácuo dá stamina';
+const VERSAO='02/12/2026 reserva acima do FTP + sprint por watts';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
-const PADRAO={ftp:246,toque:0,morde:18.5,come:10.5,tauIn:.06,volta:.5,dureza:0,vazio:15,wSobe:50,wCai:1,wCaiAcima:.6,   // 02/12 (tarde): números do dono (GM)
- fadH:80,fadExp:4.2,fadAcima:2,tetoVazio:85,tetoCurva:2.5,escuro:5,vacSeg:8,vacSta:25,vacCd:120,
+const PADRAO={ftp:246,toque:0,morde:18.5,come:10.5,tauIn:.06,volta:.5,dureza:0,vazio:15,wSobe:50,wSobeAcima:120,wCai:1,wCaiAcima:.6,   // 02/12 (tarde): números do dono (GM)
+ fadH:80,fadExp:4.2,fadAcima:2,tetoVazio:85,tetoCurva:.7,tetoCheio:.85,escuro:5,vacRec:25,resOn:1,resGasto:2.2,resExp:.4,resVolta:15,sprZona:.7,sprMult:3,
  sprintApos:3,sprMin:25,sprCheia:5,sprMeio:3,sprPicoMeio:60,sprCusto:50,sprVolta:.1,
  empeLiga:115,empeSai:100,levDur:.15,
  ts:40,dist:100,altEsc:220,reta:1,muro:.12,zoomV:.5,empurra:.9,tremor:.5,vento:2,
@@ -298,6 +298,7 @@ const SL=[
  ['volta','Velocidade da volta (s)',.05,2,.05,'Menor = volta mais rápido quando solta.'],
  ['WATTS (02/12: sem o pulo para 80% do FTP no toque)'],
  ['wSobe','Watts sobem (% do FTP por segundo)',10,200,5,'Segurando, os watts sobem a partir de onde estão. 50 = com FTP 246 sobe ~123 W por segundo.'],
+ ['wSobeAcima','Watts sobem acima do FTP (% do FTP por segundo)',10,400,5,'Só com a reserva ligada. 120 = de 250 a 1.000 W em ~2,5 s.'],
  ['wCai','Watts caem: meia-vida (s)',.2,6,.1,'Soltou, os watts caem pela metade nesse tempo (abaixo do FTP). Igual para qualquer watt: 170, 200 ou 250 W viram questão de ritmo.'],
  ['wCaiAcima','Watts caem acima do FTP: meia-vida (s)',.2,6,.1,'Acima do FTP cai mais rápido (o antigo era 0,6).'],
  ['dureza','Dureza no final',0,6,.1,'Com a barra baixa a mordida cresce e a volta demora.'],
@@ -308,11 +309,16 @@ const SL=[
  ['fadExp','Curva abaixo do FTP',1,8,.1,'Maior = pedalar leve cansa bem menos (90% do FTP ≈ 0,9^curva da fadiga do FTP).'],
  ['fadAcima','Castigo acima do FTP',0,20,.1,'Fadiga acima do FTP: ×(1 + isto·(excesso)^1,5). 5,8 = 2× o FTP torra a barra em ~11 s.'],
  ['tetoVazio','Teto com o verde vazio (% FTP)',50,100,1,'Sem verde não passa disso.'],
- ['tetoCurva','Teto pela barra (curva)',1,4,.1,'Quanto a barra baixa segura os watts. 2,5: cheia ~1.000 W, 80% ~670, 50% ~350, 25% ~250 (FTP 246). Bateu no teto, o % pisca.'],
- ['VÁCUO DÁ STAMINA (Pedal Livre, Rachão e Tour)'],
- ['vacSeg','Segundos colado na roda para carregar',2,30,1,'Carregou: o ícone acima dos itens acende. Toque nele (ou V) para usar.'],
- ['vacSta','Stamina que o vácuo devolve (%)',0,60,1,'Enche o amarelo na hora (até o vermelho).'],
- ['vacCd','Pedal Livre: recarga do vácuo (s)',10,600,10,'Nas provas é uma vez só por prova (para você e para os rivais).'],
+ ['tetoCurva','Teto pela barra (curva)',.2,4,.05,'Quanto a reserva baixa segura os watts. 0,7 (FTP 246): cheia ~1.000 W, 50% ~700, 20% ~470, 10% ~370. Bateu no teto, o % pisca.'],
+ ['RESERVA (02/12): o amarelo = sua reserva acima do FTP'],
+ ['resOn','Reserva ligada (1) / barra antiga (0)',0,1,1,'0 volta à barra antiga (sprint por segurar 3 s, come segurando).'],
+ ['resGasto','Reserva: gasto a 2× o FTP (%/s)',.5,8,.1,'Quanto a reserva cai por segundo a 2× o FTP (~500 W). Resistência deixa a reserva maior (+6% por nível).'],
+ ['resExp','Reserva: curva do gasto',.1,1.5,.05,'1 = proporcional ao que passa do FTP. Menor = ficar um pouco acima do FTP já custa (o tempo do jogo é acelerado). 0,4 (FTP 246, cheia): 270 W ~2 min, 300 W ~70 s, 400 W ~47 s, 500 W ~39 s.'],
+ ['resVolta','Reserva volta: segundos de 0 a 100% parado',3,60,1,'Pedalando abaixo do FTP volta mais devagar quanto mais perto do FTP. Recuperação acelera.'],
+ ['sprZona','Sprint começa em (fração do pico)',.4,.95,.01,'0,7 = os últimos 30% do pico. Pico = 700 + 40 W por nível de Sprint.'],
+ ['sprMult','Sprint: gasto da reserva (×)',1,6,.1,'Na zona de sprint, o que passa do início da zona gasta N vezes. Parte disso vira fadiga (Parte do sprint que vira fadiga).'],
+ ['tetoCheio','Reserva para o pico inteiro (fração)',.3,1,.05,'Com a reserva acima disso dá para chegar ao pico (1.000 W). Abaixo, o teto cai pela curva "Teto pela barra".'],
+ ['vacRec','No vácuo a reserva volta mais rápido (%)',0,100,5,'Vale para você e para os rivais.'],
  ['SPRINT'],
  ['sprintApos','Sprint liga depois de (s)',.4,3,.1,'Segurando mais que isso o sprint liga. Soltou, tem que segurar tudo de novo.'],
  ['sprMin','Sprint precisa de stamina (%)',0,80,1,'Abaixo desse tanto de amarelo (no momento em que você aperta) não sai sprint.'],
@@ -713,9 +719,9 @@ function reiniciar(){terrenoNovo();S={t:0,x:0,v:0,pw:0,hold:false,holdT:0,mord:0
 // ---------------------------------------------------------------------------------------------
 const CRR=.004,RHO=1.2,GRV=9.81,ETA=.97,KIN=6,FMAX=400;   // 27/11: antes a força usava v ≥ 2 m/s e a bike travava em 0 na subida
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function barra(){return Math.max(0,S.teto-S.mord-S.ms)}   // amarelo = teto (até o vermelho) − mordida (volta ao soltar) − gasto do sprint (volta devagar)
-const B=()=>{if(LAB())return{pMax:700+40*P.nvSprint,fol:Math.pow(.92,P.nvFolego),folSpr:1-.02*P.nvFolego,rec:1+.06*P.nvRec,massa:75-P.nvEsc+8};
- const s=MODO==='crono'?CRONO.sk:CS.sk;return{pMax:700+40*s.sprint,fol:Math.pow(.92,s.folego),folSpr:1-.02*s.folego,rec:1+.06*s.recup,massa:ECO.peso-s.escalada+8}};
+function barra(){return P.resOn>=.5?Math.max(0,Math.min(S.teto,S.res==null?100:S.res)-S.mord):Math.max(0,S.teto-S.mord-S.ms)}   // 02/12: amarelo = reserva (até o vermelho) − mordida (sensação, volta ao soltar)   // amarelo = teto (até o vermelho) − mordida (volta ao soltar) − gasto do sprint (volta devagar)
+const B=()=>{if(LAB())return{pMax:700+40*P.nvSprint,fol:Math.pow(.92,P.nvFolego),folSpr:1-.02*P.nvFolego,rec:1+.06*P.nvRec,res:1+.06*P.nvFolego,massa:75-P.nvEsc+8};
+ const s=MODO==='crono'?CRONO.sk:CS.sk;return{pMax:700+40*s.sprint,fol:Math.pow(.92,s.folego),folSpr:1-.02*s.folego,rec:1+.06*s.recup,res:1+.06*s.folego,massa:ECO.peso-s.escalada+8}};
 // fadiga por hora de PROVA em função de r = watts/FTP: abaixo do FTP r^curva; acima cresce rápido (punitivo)
 function fadHora(r){return P.fadH*(r<=1?Math.pow(Math.max(0,r),P.fadExp):1+P.fadAcima*Math.pow(r-1,1.5))}
 function alvoDe(h){const F=FTPv(),k=F/250;return F*.8+k*120*h}
@@ -729,6 +735,7 @@ function passo(dt){
  const F=FTPv(),bd=B();
  S.t+=dt;
  if(MODO==='abertura'){S.hold=false;S.pw=0}   // abertura: o ciclista desce embalado, pés parados nos pedais
+ if(P.resOn>=.5)passoReserva(dt,F,bd);else{
  // reapertou: o sprint tem que ser segurado de novo do zero (antes o tempo vinha dos watts e o "pisca" religava o sprint)
  if(S.hold&&!S.holdAnt){S.holdT=Math.min(holdPara(S.pw),P.sprintApos*.6);S.verdeIni=barra();S.segT=0}   // amarelo de antes da mordida
  if(S.hold){S.holdT+=dt;S.segT+=dt}else{S.holdT=0;S.segT=0;S.spr=null;S.sprFeito=false}   // segT = tempo segurando DESTE toque (o sprint exige sprintApos inteiro)
@@ -760,13 +767,14 @@ function passo(dt){
  if(S.hold&&!sprint&&b<3)S.teto-=P.vazio*bd.fol*dt;   // segurando com o verde vazio: o vermelho avança rápido até quebrar
  if(!sprint)S.teto-=fadHora(r)*bd.fol*dt*P.ts/3600;   // fadiga do tempo de PROVA (o sprint tem preço próprio)
  S.teto=Math.max(0,S.teto);
+ }
  // em pé: acima de empeLiga% do FTP por 0,3 s; senta abaixo de empeSai%
- const pc=r*100;S.empeT=pc>P.empeLiga?(S.empeT||0)+dt:0;
+ const r=S.pw/F,pc=r*100;S.empeT=pc>P.empeLiga?(S.empeT||0)+dt:0;
  if(!S.empe&&S.empeT>.3)S.empe=true;else if(S.empe&&pc<P.empeSai)S.empe=false;
  S.empeA=clamp((S.empeA||0)+(S.empe?dt:-dt)/Math.max(.05,P.levDur),0,1);   // 0 sentado → 1 em pé (no meio toca a animação de levantar)
  // itens: efeito aos poucos (fadiga volta para o teto; stamina enche a barra)
  S.efe=S.efe.filter(e=>{const k=Math.min(1,dt/e.seg);const qf=Math.min(e.fad,e.f0*k),qs=Math.min(e.sta,e.s0*k);
-  e.fad-=qf;e.sta-=qs;S.teto=Math.min(100,S.teto+qf);const qm=Math.min(S.ms,qs);S.ms-=qm;S.mord=Math.max(0,S.mord-(qs-qm));S.acum=Math.max(0,S.acum-(qs-qm));return e.fad>.01||e.sta>.01});
+  e.fad-=qf;e.sta-=qs;S.teto=Math.min(100,S.teto+qf);if(P.resOn>=.5){S.res=Math.min(100,(S.res||0)+qs);return e.fad>.01||e.sta>.01}const qm=Math.min(S.ms,qs);S.ms-=qm;S.mord=Math.max(0,S.mord-(qs-qm));S.acum=Math.max(0,S.acum-(qs-qm));return e.fad>.01||e.sta>.01});
  S.ms=clamp(S.ms,0,S.teto);S.mord=clamp(S.mord,0,S.teto-S.ms);
  if(S.teto<=.5&&!S.fim&&MODO!=='abertura'){quebrou();return}
  const M=bd.massa,g=rampa(S.x)/100,sn=g/Math.sqrt(1+g*g),cs=1/Math.sqrt(1+g*g),alt0=alt(S.x);
@@ -785,6 +793,31 @@ function passo(dt){
  if(MODO==='crono'&&S.x-S.x0>=PROVA.km*1000&&!S.fim)fimCrono(true);
  eventosPasso(dt);
 }
+// 02/12 (dono): RESERVA — o amarelo é a reserva acima do FTP (W'), como no pedal real: abaixo do FTP não gasta e volta
+// (mais rápido quanto mais leve, e no vácuo); acima gasta pelo que passou do FTP. SPRINT = zona de watts (acima de sprZona × pico):
+// lá o excesso gasta sprMult× e parte vira fadiga. Teto dos watts pela reserva (barra no fim = não acompanha quem está bem).
+// A mordida (toque/morde) fica só como SENSAÇÃO: afunda ao apertar e volta ao soltar, sem travar os watts.
+function passoReserva(dt,F,bd){
+ if(S.res==null)S.res=100;
+ S.holdAnt=S.hold;S.spr=null;S.ms=0;S.acum=0;
+ if(S.hold)S.pw+=(S.pw>F?P.wSobeAcima:P.wSobe)/100*F*dt;   // acima do FTP sobe mais rápido (dá para chegar ao sprint)
+ else S.pw*=Math.exp(-dt*Math.LN2/Math.max(.05,S.pw>F?P.wCaiAcima:P.wCai));
+ const tv=F*P.tetoVazio/100,zona=bd.pMax*P.sprZona;
+ const tw=tv+(bd.pMax-tv)*Math.pow(clamp(S.res/100/Math.max(.05,P.tetoCheio),0,1),P.tetoCurva);S.tw+=(tw-S.tw)*Math.min(1,dt*6);   // acima de tetoCheio da reserva = o pico inteiro
+ S.noTeto=S.hold&&S.pw>=Math.min(S.tw,bd.pMax)-2;S.pw=Math.max(0,Math.min(S.pw,S.tw,bd.pMax));
+ const r=S.pw/F;S.sprZ=S.pw>zona&&S.pw>F*1.2;if(S.sprZ)S.pico=Math.max(S.pico,S.pw);
+ if(S.pw>F){const ac=S.pw-F,ex=Math.max(0,S.pw-zona)*(P.sprMult-1),base=P.resGasto/bd.res*Math.pow(ac/F,P.resExp)*dt,d=base*(1+ex/ac);
+  S.res-=d;                                                       // gasto: cresce com o quanto passou do FTP (curva resExp) e muito mais na zona de sprint
+  if(ex>0)S.teto-=(d-base)*P.sprCusto/100*bd.folSpr}   // parte do sprint vira fadiga
+ else S.res+=(1-r)*100/Math.max(1,P.resVolta)*bd.rec*(S.vac>.2?1+P.vacRec/100:1)*dt;
+ S.res=clamp(S.res,0,100);
+ // mordida (só sensação): apertado afunda pela força; soltou, volta
+ if(S.hold){const alvo=P.toque+P.morde*Math.pow(Math.min(r,1.3),1.6);S.mord+=Math.max(0,alvo-S.mord)*Math.min(1,dt/P.tauIn)}
+ else S.mord*=Math.exp(-dt*bd.rec/P.volta);
+ S.mord=clamp(S.mord,0,Math.min(S.teto,S.res));
+ if(S.hold&&S.res<3)S.teto-=P.vazio*bd.fol*dt;   // segurando com a reserva vazia: o vermelho avança rápido até quebrar
+ S.teto-=fadHora(Math.min(r,1))*bd.fol*dt*P.ts/3600;   // fadiga do tempo de PROVA (acima do FTP quem paga é a reserva; o sprint paga à parte)
+ S.teto=Math.max(0,S.teto)}
 // velocidade de quem pedala sozinho com pw watts na rampa g (%) — ritmo do caminhão
 function vSolo(pw,g){const M=B().massa,gg=g/100,sn=gg/Math.sqrt(1+gg*gg),cs=1/Math.sqrt(1+gg*gg);let a=0,b=30;
  for(let i=0;i<30;i++){const v=(a+b)/2;(M*GRV*(CRR*cs+sn)+.5*RHO*P.cda*v*v)*v<ETA*pw?a=v:b=v}return a}
@@ -1070,8 +1103,6 @@ function npcPasso(n,dt){const dtp=dt*P.ts,g=rampa(n.x),L=LB(),corr=MODO==='racha
   if(corr&&!(quer&&f.n&&f.g<6)&&!n.quebrou){const K=NPCK.caca;let lid=-1e12;for(const o of NPCS)if(o!==n&&!o.fora&&o.fim==null&&!o.quebrou)lid=Math.max(lid,o.x);lid=Math.max(lid,S.x);
    const gap=(lid-n.x)/L;if(gap>K.min&&gap<K.max){const k=grupoEm(n.x);if(k>=3){n.puxa=k;alvo=Math.max(alvo,F*Math.min(K.teto,K.base+K.porGente*k));teto=Math.max(teto,F*K.teto)}}}
   if(n.ataque>0){n.ataque-=dtp;alvo=Math.max(alvo,F*1.3);teto=F*1.4}
-  if(corr&&!n.vacUsou){if(!n.vacPronto){n.vacT=n.vac>.2?(n.vacT||0)+dt:Math.max(0,(n.vacT||0)-dt*2);if(n.vacT>=P.vacSeg)n.vacPronto=true}
-   else if(n.ataque>0||n.res<35||S.x0+PROVA.km*1000-n.x<3000){n.vacPronto=false;n.vacUsou=true;n.res=Math.min(100,n.res+P.vacSta)}}
   if(corr){const falta=S.x0+PROVA.km*1000-n.x;
    if(falta<NPCK.corr.sprintKm*1000&&falta>0){teto=Math.min(F*3.2,(700+40*5)*n.spr)*(.4+.6*n.res/100);alvo=teto}
    else if(n.ataque<=0&&n.res>60&&Math.random()<NPCK.corr.ataqueP*dt*(g>3?2.5:1)*(falta<5000?3:1)*n.agr){n.ataque=mr(20,60);falar(n,FALA.ataque,.7,true)}
@@ -1080,7 +1111,7 @@ function npcPasso(n,dt){const dtp=dt*P.ts,g=rampa(n.x),L=LB(),corr=MODO==='racha
  n.pw+=(clamp(alvo,0,teto)-n.pw)*Math.min(1,dt*4);
  // reserva acima do FTP (W') e fadiga com a mesma curva do jogador
  // revezamento: quem puxa a caçada paga só parte do esforço acima do FTP (os outros revezam)
- let r=n.pw/n.ftp;if(n.puxa&&r>1)r=1+(r-1)/Math.sqrt(n.puxa);n.puxa=0;n.res=clamp(n.res+(r>1?-(r-1)*60:(1-r)*8)*dtp/60,0,100);if(n.res<=0)n.pw=Math.min(n.pw,n.ftp*.95);
+ let r=n.pw/n.ftp;if(n.puxa&&r>1)r=1+(r-1)/Math.sqrt(n.puxa);n.puxa=0;n.res=clamp(n.res+(r>1?-(r-1)*60:(1-r)*8*(n.vac>.2?1+P.vacRec/100:1))*dtp/60,0,100);if(n.res<=0)n.pw=Math.min(n.pw,n.ftp*.95);
  n.fad=Math.min(100,n.fad+fadHora(r)*dtp/3600);
  npcItens(n);
  if(n.azul&&n.fad>NPCK.corr.azulFad){n.azul=false;n.fad=0}
@@ -1190,20 +1221,7 @@ function eventosPasso(dt){S.vac=0;if(MODO==='abertura'||!EV||!CAMV.sk||S.fim)ret
  const f=frente(S.x,null);const vacN=vacGrupo(S.x,null,f);S.vac=Math.max(vacV,vacN);
  if(c&&c.tipo==='caminhao'&&vacV>.2&&vacV>=vacN)S.camKm+=S.v*dt*P.ts/1000;   // conquista CARONA DE CAMINHÃO
  if(S.gas>0){S.gas-=dt;S.mord=0;S.ms=Math.max(0,S.ms-30*dt)}
- vacCarga(dt);
  if((MODO==='rachao'||MODO==='corrida')&&S.x-S.x0>=PROVA.km*1000)fimCorrida(false,true)}
-// 02/12 (dono): VÁCUO DÁ STAMINA — vacSeg s colado na roda carrega 1 (guarda só 1); toque no ícone acima dos itens (ou V) para usar.
-// Pedal Livre: recarga de vacCd s; provas: uma vez só (você e os rivais). Contrarrelógio: não tem vácuo.
-const vacProva=()=>MODO==='rachao'||MODO==='corrida';
-function vacCarga(dt){if(MODO==='abertura'||MODO==='crono'||S.fim)return;
- const pode=!S.vacPronto&&(vacProva()?!S.vacUsou:S.t>=(S.vacCdFim||0));
- if(!pode){S.vacT=0;return}
- S.vacT=S.vac>.2?(S.vacT||0)+dt:Math.max(0,(S.vacT||0)-dt*2);
- if(S.vacT>=P.vacSeg){S.vacPronto=true;S.vacT=0;S.vacPisca=S.t;S.msg={t:S.t,txt:'VÁCUO CARREGADO! TOQUE NO ÍCONE'};somUi('tic');vibra(15)}}
-function usarVac(){if(MODO==='abertura'||pausado||S.fim)return;
- if(!S.vacPronto){S.cdNao=S.cdNao||{};S.cdNao.vac=S.t;somUi('nao');return}
- S.vacPronto=false;S.vacUsou=true;S.vacCdFim=S.t+P.vacCd;S.vacIni=S.t;
- S.efe.push({id:'vac',fad:0,sta:P.vacSta,f0:0,s0:P.vacSta,seg:.5});S.brilho=S.t;S.msg={t:S.t,txt:'VÁCUO: +STAMINA'};som('bonus');vibra(18)}
 function ganhaMoeda(n){S.moedasRun+=n;if(!LAB()){CS.moedas+=n;cqAdd('moedas',n);cqAdd('moedaPista',n);csSalvar()}som('moeda')}
 // ---------- desenho do mundo ----------
 function moedaIc(c,x,y,r,fr){if(ok(MOEDA)){const f=Math.floor(fr)%8;c.drawImage(MOEDA,f*96,0,96,96,x-r,y-r,2*r,2*r)}
@@ -1324,7 +1342,7 @@ function hud(u){
  ctx.lineWidth=4*u+1;ctx.strokeStyle=S.hold?'#f5c518':'rgba(255,255,255,.9)';ctx.stroke();
  raio(bX,bYr,br*.95,S.hold?'#1c2634':'#fff');
  const pwT=S.pwV==null?S.pw:S.pwV,pctA=pwT/F*100,corP=pctA>120?'#ff6a2b':pctA>=90?'#f5c518':'#fff';
- if(S.noTeto&&!S.spr)ctx.globalAlpha=.35+.65*Math.abs(Math.cos(S.t*9));   // 02/12: bateu no teto da barra = o % pisca
+ if(S.noTeto&&!S.spr&&!S.sprZ)ctx.globalAlpha=.35+.65*Math.abs(Math.cos(S.t*9));   // 02/12: bateu no teto da barra = o % pisca
  txt(fmt(pctA,0)+'%',bX,bYr-br-54*u,42*u,corP,'center',900);ctx.globalAlpha=1;
  txt(fmt(pwT,0)+' w',bX,bYr-br-16*u,30*u,'#fff','center',900);
  // ── itens embaixo à esquerda (02/12, dono): cada um num retângulo pequeno; usou = preto e branco e a cor volta de cima para baixo (recarga)
@@ -1364,7 +1382,7 @@ function hud(u){
  if(tb>=0&&tb<1){ctx.save();ctx.shadowColor='rgba(255,255,255,'+(.9*(1-tb))+')';ctx.shadowBlur=(22*u)*(1-tb*.5);rr(ctx,x1,byB,larg,bh,bh/2);ctx.fillStyle='rgba(255,255,255,'+(.5*(1-tb))+')';ctx.fill();ctx.restore()}
  ctx.save();rr(ctx,x1,byB,larg,bh,bh/2);ctx.clip();
  ctx.fillStyle='#e8453c';ctx.fillRect(x1+larg*pB,byB,larg*pB<larg?larg*(1-pB):0,bh);
- ctx.fillStyle=S.spr||S.gas>0?'#ffe066':'#f5c518';ctx.fillRect(x1,byB,larg*pB,bh);
+ ctx.fillStyle=S.spr||S.sprZ||S.gas>0?'#ffe066':'#f5c518';ctx.fillRect(x1,byB,larg*pB,bh);
  if(tb>=0&&tb<1){const cxb=x1+larg*(-.2+tb*1.4),wb=larg*.22,gb=ctx.createLinearGradient(cxb-wb,0,cxb+wb,0);
   gb.addColorStop(0,'rgba(255,255,255,0)');gb.addColorStop(.5,'rgba(255,255,255,'+(.85*(1-tb*.6))+')');gb.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gb;ctx.fillRect(x1,byB,larg,bh)}
  ctx.restore();
@@ -1392,20 +1410,6 @@ function hud(u){
   if(pronto>=0&&pronto<.4){ctx.save();ctx.shadowBlur=0;ctx.globalAlpha=1-pronto/.4;ctx.lineWidth=3*u+1;ctx.strokeStyle='#fff';rr(ctx,x-pronto*10*u,y-pronto*10*u,iw+pronto*20*u,ih+pronto*20*u,9*u+2);ctx.stroke();ctx.restore()}
   if(n>1||GARRAFA(I.id)){const t2=String(n),bw2=Math.max(fN*1.25,fN*.62*t2.length+fN*.6),bx2=x+iw-bw2*.75,by2=y+ih-fN*.85;ctx.save();ctx.shadowBlur=0;
    pilula(bx2,by2,bw2,fN*1.15,'rgba(14,20,30,.85)');txt(t2,bx2+bw2/2,by2+fN*.92,fN,'#fff','center',800,false);ctx.restore()}});
- // 02/12 (dono): ícone do VÁCUO acima dos itens — carregando (enche de baixo para cima), pronto (aceso, pulsando), recarga/usado (apagado)
- if(MODO==='livre'||MODO==='rachao'||MODO==='corrida'){const vw=iw,vh=ih,nao=S.cdNao&&S.cdNao.vac!=null?S.t-S.cdNao.vac:9,tre=nao<.35?Math.sin(nao*60)*5*u*(1-nao/.35):0;
-  const x=m+tre,y=H-m-ih-vh-10*u,pr=S.vacPronto,usado=vacProva()&&S.vacUsou,rec=!vacProva()&&!pr&&S.t<(S.vacCdFim||0),
-   carga=pr?1:usado||rec?0:clamp((S.vacT||0)/P.vacSeg,0,1),pul=pr?.5+.5*Math.sin(S.t*5):0;
-  botItens.push({id:'vac',x:x-ig/2,y:y-6*u,w:vw+ig,h:vh+12*u});
-  ctx.save();ctx.shadowBlur=pr?14*u*(.6+.4*pul):6*u;if(pr)ctx.shadowColor='rgba(143,224,255,.9)';
-  rr(ctx,x,y,vw,vh,9*u+2);ctx.fillStyle=pr?'rgba(30,70,100,.75)':'rgba(14,20,30,.55)';ctx.fill();ctx.shadowBlur=0;
-  if(carga>0&&!pr){ctx.save();rr(ctx,x,y,vw,vh,9*u+2);ctx.clip();ctx.fillStyle='rgba(143,224,255,.28)';ctx.fillRect(x,y+vh*(1-carga),vw,vh*carga);ctx.restore()}   // enchendo no vácuo
-  if(rec){const p2=clamp(1-(S.vacCdFim-S.t)/P.vacCd,0,1);ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(x+3*u,y+Math.max(2*u,vh*p2-1*u),vw-6*u,2*u+.5)}   // recarga: a barrinha desce
-  ctx.lineWidth=1.5*u+.5;ctx.strokeStyle=pr?'rgba(190,240,255,'+(.7+.3*pul)+')':'rgba(255,255,255,.3)';ctx.stroke();
-  const cor=pr?'#bff0ff':usado||rec?'rgba(255,255,255,.35)':'rgba(255,255,255,.7)',cx=x+vw/2,cy=y+vh*.42;   // desenho: 3 riscos de vento
-  ctx.strokeStyle=cor;ctx.lineCap='round';ctx.lineWidth=3*u+.5;
-  for(const[dy,l,o]of[[-.2,.5,.05],[0,.62,-.04],[.2,.42,.1]]){ctx.beginPath();ctx.moveTo(cx-vw*l/2+vw*o,cy+vh*dy);ctx.lineTo(cx+vw*l/2+vw*o,cy+vh*dy);ctx.stroke()}
-  ctx.lineCap='butt';{const tv=usado?'USADO':'VÁCUO';let fz=9*u+2;ctx.font='800 '+fz+'px system-ui,sans-serif';const wv=ctx.measureText(tv).width;if(wv>vw*.86)fz*=vw*.86/wv;txt(tv,cx,y+vh-6*u,fz,cor,'center',800,false)}ctx.restore()}
  ctx.restore();
  // vácuo: aviso em cima do ciclista
  if(S.vac>.05){const a=clamp(S.vac/.3,0,1),{bx,cw}=CAMV,y=CAMV.yc-cw*1.15;ctx.globalAlpha=.35+.65*a;
@@ -1564,7 +1568,7 @@ const rendeItem=id=>{if((MODO!=='rachao'&&MODO!=='corrida')||!['iso','banana','g
 // 02/12 (dono): RECARGA — usou, o mesmo item fica bloqueado alguns segundos (não é só visual); no HUD fica preto e branco e a cor volta de cima para baixo
 const CD_K={agua:'cdAgua',iso:'cdIso',banana:'cdBanana',gel:'cdGel',azul:'cdAzul'};
 const cdResta=id=>{const c=S.cd&&S.cd[id];return c?Math.max(0,c.fim-S.t):0};
-function usar(id){if(id==='vac')return usarVac();if(MODO==='abertura'||pausado||S.fim||!S.it[id])return;
+function usar(id){if(MODO==='abertura'||pausado||S.fim||!S.it[id])return;
  if(cdResta(id)>0){S.cdNao=S.cdNao||{};S.cdNao[id]=S.t;somUi('nao');vibra(8);return}   // bloqueado: o retângulo treme
  S.it[id]--;
  // carreira: o item sai do inventário quando é usado (o que não usou continua seu); a garrafa de iso abre no 1º gole.
@@ -1575,7 +1579,7 @@ function usar(id){if(id==='vac')return usarVac();if(MODO==='abertura'||pausado||
  S.msg={t:S.t,txt:txtm};S.brilho=S.t;som('bonus');somUi('item');vibra(18)}
 // efeito do item (usar do bolso, ou pegar na estrada com o bolso cheio = vale na hora)
 function efeitoItem(id,kR=1){let txtm='';
- if(id==='azul'){S.teto=100;S.ms=0;S.mord=0;S.acum=0;txtm='GEL AZUL: VIDA EXTRA!'}
+ if(id==='azul'){S.teto=100;S.res=100;S.ms=0;S.mord=0;S.acum=0;txtm='GEL AZUL: VIDA EXTRA!'}
  else if(id==='gel'){const k=GEL_RENDE[Math.min(S.nGel++,3)],q=(100-S.teto)*P.gelFrac/100*k*kR;S.teto=Math.min(100,S.teto+q);txtm='GEL −'+fmt(q,0)+' FADIGA'+(k<1?' (rendeu '+Math.round(k*100)+'%)':'')}
  else{const f=(id==='agua'?P.aguaFad:id==='iso'?P.isoFad:P.bananaFad)*kR,s=(id==='agua'?0:id==='iso'?P.isoSta:P.bananaSta)*kR;
   S.efe.push({id,fad:f,sta:s,f0:f,s0:s,seg:id==='agua'?P.aguaSeg:1.5});
@@ -1628,7 +1632,6 @@ addEventListener('keydown',e=>{somLiga();if(!document.getElementById('nomeDlg').
  if(!document.getElementById('fim').hidden)return;
  if(e.code==='Space'&&!pausado){e.preventDefault();teclado=true;atualizaHold()}
  for(const I of ITEM)if(e.code===I.k||e.code==='Numpad'+I.k.slice(5))usar(I.id);
- if(e.code==='KeyV')usarVac();
  if(e.code==='KeyF')telaCheia();
  if(e.code==='Escape'||e.code==='KeyP'){pausado?(!S.fim&&fechaPausa()):abrePausa()}});
 addEventListener('keyup',e=>{if(e.code==='Space'){teclado=false;atualizaHold()}});
@@ -1740,8 +1743,7 @@ function comecarJa(modo,op){if(MODO!=='abertura')return;veu(.75,1);
  if(modo==='corrida'){const pt=patAtual(),C=op&&op.etapa?campAtivo():null;PROVA=C?{km:C.km,aposta:0,tipo:'etapa',etapa:C.etapa}:{km:pt.km,aposta:0,tipo:'corrida'}}
  somLiga();MODO=modo;DESCE=false;fechaCentral();mostraInicio(false);
  Object.assign(S,{x0:S.x,t0:S.t,soma:0,ganho:0,pico:0,fim:false,teto:100,mord:0,ms:0,msV:0,acum:0,spr:null,sprFeito:false,tw:9999,
-  vacKm:0,camKm:0,moedasRun:0,pago:false,isoAberto:false,nGel:0,efe:[],msg:null,holdT:0,segT:0,cd:{},cdNao:{},brilho:-9,
-  vacT:0,vacPronto:false,vacUsou:false,vacCdFim:0,vacIni:null,noTeto:false});
+  vacKm:0,camKm:0,moedasRun:0,pago:false,isoAberto:false,nGel:0,efe:[],msg:null,holdT:0,segT:0,cd:{},cdNao:{},brilho:-9,noTeto:false,res:100,sprZ:false});
  if(PROVA.tipo==='etapa'&&modo==='corrida'){terrenoPerfil(campSegs(campAtivo(),PROVA.etapa));S.x=0;S.x0=0;S.ganho=0}   // etapa: o mapa fixo começa aqui
  if(modo==='crono'){terrenoPerfil(crSegs(PROVA.km));S.x=0;S.x0=0;S.ganho=0;S.v=30/3.6}   // contrarrelógio: mapa fixo e largada igual para todos (30 km/h)
  cqInicio();
