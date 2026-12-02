@@ -269,17 +269,17 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
 </aside>
 
 <script>
-const VERSAO='02/12/2026 contrarrelógio + itens com recarga';
+const VERSAO='02/12/2026 watts suaves + muros + dia até a tarde';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
-const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
+const PADRAO={ftp:246,toque:0,morde:1.5,come:10.5,tauIn:.06,volta:.2,dureza:0,vazio:15,wSobe:50,wCai:1,wCaiAcima:.6,   // 02/12 (tarde): números do dono (GM)
  fadH:80,fadExp:4.2,fadAcima:20,tetoVazio:85,escuro:5,
  sprintApos:3,sprMin:25,sprCheia:5,sprMeio:3,sprPicoMeio:60,sprCusto:50,sprVolta:.1,
  empeLiga:115,empeSai:100,levDur:.15,
- ts:40,dist:100,altEsc:220,reta:.75,zoomV:.57,empurra:1.8,tremor:.3,vento:2.5,
- vis:60,tam:.22,faixa:.18,larg:25,incl:1,dia:4,neblina:2,cda:.34,
+ ts:40,dist:100,altEsc:220,reta:1,muro:.12,zoomV:.5,empurra:.9,tremor:.5,vento:2,
+ vis:71,tam:.24,faixa:.19,larg:28,incl:.85,diaKm:100,neblina:2,cda:.34,
  nvSprint:8,nvFolego:6,nvRec:7,nvEsc:5,
- aguaQ:5,aguaFad:2,aguaSeg:2,isoQ:5,isoFad:5,isoSta:5,bananaQ:2,bananaFad:6,bananaSta:5,gelQ:5,gelFrac:10,
+ aguaQ:5,aguaFad:4,aguaSeg:2,isoQ:5,isoFad:6,isoSta:6,bananaQ:2,bananaFad:6,bananaSta:15,gelQ:5,gelFrac:30,
  cdAgua:3,cdIso:4,cdBanana:6,cdGel:8,cdAzul:8,
  som:1,musica:1,efeitos:.8,lab:1};   // lab: só GM (?gm=1): build e itens dos ajustes
 const P=Object.assign({},PADRAO);
@@ -296,6 +296,10 @@ const SL=[
  ['come','Come segurando (%/s)',0,30,.5,'Enquanto segura, a barra continua sendo comida.'],
  ['tauIn','Velocidade da mordida (s)',.02,.4,.01,'Menor = some mais rápido.'],
  ['volta','Velocidade da volta (s)',.05,2,.05,'Menor = volta mais rápido quando solta.'],
+ ['WATTS (02/12: sem o pulo para 80% do FTP no toque)'],
+ ['wSobe','Watts sobem (% do FTP por segundo)',10,200,5,'Segurando, os watts sobem a partir de onde estão. 50 = com FTP 246 sobe ~123 W por segundo.'],
+ ['wCai','Watts caem: meia-vida (s)',.2,6,.1,'Soltou, os watts caem pela metade nesse tempo (abaixo do FTP). Igual para qualquer watt: 170, 200 ou 250 W viram questão de ritmo.'],
+ ['wCaiAcima','Watts caem acima do FTP: meia-vida (s)',.2,6,.1,'Acima do FTP cai mais rápido (o antigo era 0,6).'],
  ['dureza','Dureza no final',0,6,.1,'Com a barra baixa a mordida cresce e a volta demora.'],
  ['vazio','Castigo de segurar vazio (/s)',0,15,.5,'Segurando com o verde zerado, o vermelho avança isso por segundo.'],
  ['escuro','Tela escurece abaixo de (%)',0,40,1,'Só quando o verde fica menor que isso da barra inteira.'],
@@ -328,7 +332,8 @@ const SL=[
  ['larg','Largura da estrada',10,90,1,'Altura da pista na tela (os dois lados sempre aparecem).'],
  ['incl','Inclinação desenhada (×)',.3,2,.05,'1 = 6% ≈ 18°, 10% ≈ 30°, 12% ≈ 35°.'],
  ['reta','Chance de reta longa (Pedal Livre)',0,1,.05,'No vale (e metade disso no topo) entra um trecho de 2–6 km quase plano. 0 = só sobe e desce.'],
- ['dia','Ciclo do dia (min reais)',0,20,.5,'Dia → pôr do sol → noite → amanhecer. 0 = sempre dia.'],
+ ['muro','Chance de subida íngreme (12–18%)',0,.6,.01,'Em cada subida, a chance de ser um muro curto e duro (300 m a 1,2 km). Pedal Livre e Rachão.'],
+ ['diaKm','Pedal Livre: um dia inteiro a cada (km)',0,300,5,'Dia → tarde → pôr do sol → noite → amanhecer → dia de novo. Nas provas a luz vai do dia (largada) à tarde (chegada). 0 = sempre dia.'],
  ['neblina','Neblina entre camadas',0,2,.1,'Névoa de profundidade nas montanhas.'],
  ['zoomV','Câmera afasta na velocidade',0,.6,.01,'Quanto a câmera abre quando está rápido.'],
  ['empurra','Empurrão da câmera',0,5,.1,'Acelerou: o ciclista avança na tela.'],
@@ -396,14 +401,18 @@ function terrenoPerfil(lista){semente=1+Math.floor(Math.random()*1e6);GR_=[0];HT
 function proxSeg(){const f=(seg.fase+1)%4,x0=seg.x0+seg.len,g0=seg.g;let len,g;
  if(PERFIL){const p=PERFIL.shift()||{len:ri(800,1500),g:ri(-1,1.5)};seg={fase:0,x0,len:p.len,g:p.g,g0};return}
  if(DESCE){seg={fase:2,x0,len:ri(1500,3000),g:-ri(3.5,5.5),g0};return}
+ let muro=false;
  if(f===0){len=ri(900,3500);g=ri(3,9.5)}
  else if(f===1){len=ri(150,700);g=ri(-.5,1.5)}
  else if(f===2){len=ri(900,3200);g=-ri(3,10)}
  else{len=ri(150,900);g=ri(-1,1)}
  if(rnd()<.2&&f===0){len=ri(400,900);g=ri(2,4)}
- // 02/12 (dono): Pedal Livre com RETAS — no vale e às vezes no topo, trechos longos quase planos (0–1,5%)
- if(MODO!=='rachao'&&MODO!=='corrida'){if(f===3&&rnd()<P.reta){len=ri(2000,6000);g=ri(-.8,1)}else if(f===1&&rnd()<P.reta*.5){len=ri(1200,3500);g=ri(-.5,1.2)}}
- seg={fase:f,x0,len,g,g0}}
+ // 02/12 (dono): de vez em quando um MURO de 12–18% (curto); a descida depois dele devolve só o que subiu
+ if(f===0&&rnd()<P.muro){len=ri(300,1200);g=ri(12,18);muro=true}
+ if(f===2&&seg.muro)len=clamp(seg.muro/(-g/100),300,3200)   // seg.muro = metros que o muro subiu
+ // 02/12 (dono): Pedal Livre com RETAS — no vale e às vezes no topo, trechos longos quase planos (0–1,5%); com a reta no máximo, 3–9 km
+ if(MODO!=='rachao'&&MODO!=='corrida'){if(f===3&&rnd()<P.reta){len=ri(2000,6000)*(.75+.75*P.reta);g=ri(-.8,1)}else if(f===1&&rnd()<P.reta*.5){len=ri(1200,3500);g=ri(-.5,1.2)}}
+ seg={fase:f,x0,len,g,g0,muro:muro?len*g/100:f===1?seg.muro:0}}
 function estende(ate){while(GR_.length*DX<ate){const x=GR_.length*DX;while(x>seg.x0+seg.len)proxSeg();
  const tr=Math.min(450,seg.len*.45),u=Math.min(1,(x-seg.x0)/tr),s=u*u*(3-2*u),g=seg.g0+(seg.g-seg.g0)*s;
  HT.push(HT[HT.length-1]+DX*(GR_[GR_.length-1]+g)/200);GR_.push(g)}}
@@ -725,8 +734,10 @@ function passo(dt){
   if(S.verdeIni>=P.sprMin){S.spr=Object.assign(sprintPlano(S.verdeIni),{t:0});S.pico=0;S.mord=Math.max(0,S.teto-S.ms-S.verdeIni)}else S.sprFeito=true}   // a mordida volta: o amarelo na tela é o combustível do sprint
  const sprint=!!S.spr;S.sprintAnt=sprint;
  if(sprint){S.pw+=(S.spr.pico-S.pw)*Math.min(1,dt*10);S.pw=Math.min(S.pw,S.spr.pico)}
- else if(S.hold){const al=alvoDe(S.holdT);S.pw+=(al-S.pw)*Math.min(1,dt*10)}
- else S.pw*=Math.exp(-dt*Math.LN2/(S.pw>F?.6:3));
+ // 02/12 (dono): watts SUAVES — apertou, sobem a partir de onde estão (sem o pulo para 80% do FTP); soltou, caem pela metade a cada wCai s.
+ // A mesma regra em qualquer faixa: segurar 170, 200 ou 250 W é questão de ritmo do dedão.
+ else if(S.hold)S.pw+=P.wSobe/100*F*dt;
+ else S.pw*=Math.exp(-dt*Math.LN2/Math.max(.05,S.pw>F?P.wCaiAcima:P.wCai));
  // fora do sprint: teto de watts pelo verde (vazio = tetoVazio% do FTP)
  const b=barra(),tv=F*P.tetoVazio/100;
  if(!sprint){const tw=tv+(bd.pMax-tv)*Math.pow(clamp(b/100,0,1),1.3);S.tw+=(tw-S.tw)*Math.min(1,dt*6);S.pw=Math.min(S.pw,S.tw,bd.pMax)}
@@ -759,6 +770,7 @@ function passo(dt){
   S.v=clamp(v+a*h*KIN,0,30);S.x+=S.v*h*P.ts}
  S.ganho+=Math.max(0,alt(S.x)-alt0);
  S.soma+=S.pw*dt;
+ S.pwV=(S.pwV||0)+(S.pw-(S.pwV||0))*Math.min(1,dt/.25);   // número da tela: acompanha suave (não pula)
  const kmh=S.v*3.6;if(dt>0){S.acc+=((kmh-S.kmhAnt)/dt-S.acc)*Math.min(1,dt/.15)}S.kmhAnt=kmh;
  // cenário: rolagem visual (independe do tempo acelerado) e pedalada
  S.roll+=S.v*P.vis*dt;
@@ -783,10 +795,15 @@ const CEU=[
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(a,b,t)=>{const A=hx(a),Bc=hx(b);return 'rgb('+A.map((v,i)=>Math.round(v+(Bc[i]-v)*t)).join(',')+')'};
 const mixRgb=(a,b,t)=>{const A=hx(a),Bc=hx(b);return A.map((v,i)=>Math.round(v+(Bc[i]-v)*t))};
-function ceuAgora(){if(P.dia<=0)return{top:CEU[0][0],hor:CEU[0][1],tint:hx(CEU[0][2]),ta:0,est:0,sol:CEU[0][5],c:CEU[0]};
- // dia dura mais que as transições
- const pesos=[.38,.14,.1,.24,.14];let f=(S.t/(P.dia*60))%1,i=0;
- while(f>pesos[i]){f-=pesos[i];i++}let t=f/pesos[i];t=t*t*(3-2*t);
+// 02/12 (dono): a luz anda com a DISTÂNCIA. Provas: largada de dia, chegada de tarde (dourada). Pedal Livre: o dia inteiro
+// (tarde → pôr do sol → noite → amanhecer → dia) a cada diaKm km. Abertura: dia.
+function ceuFase(){if(MODO==='abertura'||!S)return 0;const km=Math.max(0,(S.x-S.x0)/1000);
+ if(MODO==='livre')return P.diaKm>0?(km/P.diaKm)%1:0;
+ return .38*clamp(km/Math.max(1,PROVA.km),0,.999)}
+function ceuAgora(){
+ // dia dura mais que as transições (o trecho 0–0,38 vai do dia até a tarde dourada)
+ const pesos=[.38,.14,.1,.24,.14];let f=ceuFase(),i=0;
+ while(i<4&&f>pesos[i]){f-=pesos[i];i++}let t=Math.min(1,f/pesos[i]);t=t*t*(3-2*t);
  const a=CEU[i],b=CEU[(i+1)%5];
  return{top:mix(a[0],b[0],t),hor:mix(a[1],b[1],t),tint:mixRgb(a[2],b[2],t),ta:a[3]+(b[3]-a[3])*t,est:a[4]+(b[4]-a[4])*t,sol:a[5]+(b[5]-a[5])*t}}
 // ---------------------------------------------------------------------------------------------
@@ -1284,9 +1301,9 @@ function hud(u){
  ctx.beginPath();ctx.arc(bX,bYr,br,0,7);ctx.fillStyle=S.hold?'rgba(245,197,24,.9)':'rgba(28,38,52,.45)';ctx.fill();
  ctx.lineWidth=4*u+1;ctx.strokeStyle=S.hold?'#f5c518':'rgba(255,255,255,.9)';ctx.stroke();
  raio(bX,bYr,br*.95,S.hold?'#1c2634':'#fff');
- const pctA=S.pw/F*100,corP=pctA>120?'#ff6a2b':pctA>=90?'#f5c518':'#fff';
+ const pwT=S.pwV==null?S.pw:S.pwV,pctA=pwT/F*100,corP=pctA>120?'#ff6a2b':pctA>=90?'#f5c518':'#fff';
  txt(fmt(pctA,0)+'%',bX,bYr-br-54*u,42*u,corP,'center',900);
- txt(fmt(S.pw,0)+' w',bX,bYr-br-16*u,30*u,'#fff','center',900);
+ txt(fmt(pwT,0)+' w',bX,bYr-br-16*u,30*u,'#fff','center',900);
  // ── itens embaixo à esquerda (02/12, dono): cada um num retângulo pequeno; usou = preto e branco e a cor volta de cima para baixo (recarga)
  botItens=[];const lista=ITEM.filter(I=>S.it[I.id]>0);let ih=40*u+6,ig=8*u;   // 02/12: itens menores
  const itW=n=>n*(ih*.84+ig)-ig;
