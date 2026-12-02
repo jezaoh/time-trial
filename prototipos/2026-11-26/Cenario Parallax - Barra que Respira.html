@@ -1057,7 +1057,7 @@ function npcPasso(n,dt){const dtp=dt*P.ts,g=rampa(n.x),L=LB(),corr=MODO==='racha
  // revezamento: quem puxa a caçada paga só parte do esforço acima do FTP (os outros revezam)
  let r=n.pw/n.ftp;if(n.puxa&&r>1)r=1+(r-1)/Math.sqrt(n.puxa);n.puxa=0;n.res=clamp(n.res+(r>1?-(r-1)*60:(1-r)*8)*dtp/60,0,100);if(n.res<=0)n.pw=Math.min(n.pw,n.ftp*.95);
  n.fad=Math.min(100,n.fad+fadHora(r)*dtp/3600);
- if(n.itens>0&&n.fad>60){n.itens--;n.fad=Math.max(0,n.fad-15)}
+ npcItens(n);
  if(n.azul&&n.fad>NPCK.corr.azulFad){n.azul=false;n.fad=0}
  if(n.fad>=100&&!n.quebrou){n.quebrou=true;falar(n,FALA.quebrou,1,true)}
  if(n.quebrou&&!n.falouQ&&Math.abs(n.x-S.x)<1.5*L){n.falouQ=true;falar(n,FALA.quebrou,1,true)}   // você chegou nele: ele conta que quebrou
@@ -1073,6 +1073,18 @@ function npcPasso(n,dt){const dtp=dt*P.ts,g=rampa(n.x),L=LB(),corr=MODO==='racha
  n.empeA=clamp((n.empeA||0)+(n.empeT>.25?dt:-dt)/.2,0,1);
  const rpm=n.pw<25?0:clamp(62+38*(n.pw/n.ftp-.6),55,125);n.quadro=(n.quadro+rpm/60*NQ*dt)%NQ;
  if(corr&&n.fim==null&&n.x>=S.x0+PROVA.km*1000)n.fim=S.t-S.t0}
+// 02/12 (dono): rivais com o MESMO bolso do jogador — 2 garrafas (água + iso), banana e gel até 3, os mesmos efeitos,
+// a mesma recarga (cdAgua…) e o mesmo "rende menos" a cada uso. Rachão: bolso cheio + gel azul (doping). Tour: só água, iso e gel (como você).
+function npcBolso(rachao){return{agua:5,iso:5,banana:rachao?3:0,gel:3}}
+function npcItens(n){const b=n.bolso;if(!b||n.quebrou)return;n.cd=n.cd||{};
+ const tenta=(id,lim)=>{if(!(b[id]>0)||n.fad<=lim||(n.cd[id]||0)>S.t)return false;b[id]--;n.cd[id]=S.t+(P[CD_K[id]]||0);
+  const k=id==='agua'?1:RENDE[Math.min(n.nIt=(n.nIt||0)+1,RENDE.length)-1];
+  if(id==='agua')n.fad-=P.aguaFad;
+  else if(id==='iso'){n.fad-=P.isoFad*k;n.res+=P.isoSta*k}
+  else if(id==='banana'){n.fad-=P.bananaFad*k;n.res+=P.bananaSta*k}
+  else n.fad-=n.fad*P.gelFrac/100*GEL_RENDE[Math.min(n.nGel=(n.nGel||0)+1,4)-1]*k;
+  n.fad=Math.max(0,n.fad);n.res=Math.min(100,n.res);return true};
+ tenta('agua',8);tenta('iso',15);tenta('banana',30);tenta('gel',45)}
 // ---------- Pedal Livre: quem você encontra na estrada ----------
 function livreEncontro(inicio){const C=NPCK.livre,L=LB(),{bx,sk}=CAMV,km=(S.x-S.x0)/1000;
  const forte=!inicio&&Math.random()<.35,grupo=Math.random()<.3?2+Math.floor(Math.random()*(Math.random()<.15?6:3)):1,passeio=grupo===1&&Math.random()<C.passeio;
@@ -1089,7 +1101,7 @@ let PROVA={km:30,aposta:0,tipo:''};
 function provaGrade(forca,dope){const n=NPCK.corr.n;NPCS=[];const L=LB(),tps=Object.keys(TIPOS),nomes=NOMES.slice().sort(()=>Math.random()-.5);
  for(let i=0;i<n;i++){const tp=tps[i%tps.length],f=forca*mr(.9,1.12)*(dope?NPCK.corr.dope:NPCK.corr.oficial);
   NPCS.push(npcNovo({nome:nomes[i],tipo:tp,ftp:f,pace:mr(.78,.86),x:S.x+(i%5-2)*L*.9+(Math.floor(i/5)-1)*L*1.2,v:S.v,papel:'corrida',
-   itens:dope?NPCK.corr.itens:1,azul:dope,agr:mr(.4,1.6),lane:.1+((i*7)%5)*.08}))}}
+   bolso:npcBolso(dope),azul:dope,agr:mr(.4,1.6),lane:.1+((i*7)%5)*.08}))}}
 const posAtual=()=>1+NPCS.filter(n=>n.fim!=null||(!n.quebrou&&n.x>S.x)).length;
 // ---------- eventos (caminhão, furgão, torcedor, moedas, NPCs) ----------
 function eventosNovo(){const C=ECO.caminhao,M=ECO.moedasPista,livre=MODO==='livre',kmF=mr(2,30);
@@ -1674,7 +1686,7 @@ function comecarJa(modo,op){if(MODO!=='abertura')return;veu(.75,1);
  S.it=modo==='crono'?Object.assign({},CRONO.mapas[PROVA.km].itens):bolsoInicial(modo,op&&op.bolso);S.cap={agua:S.it.agua,iso:S.it.iso};S.isoGoles=0;S.gas=0;S.nIt=0;NPCS=[];EV=modo==='crono'?null:eventosNovo();
  if(modo==='livre'&&Math.random()<.8)livreEncontro(true);   // largada com 1–2 tranquilos já à vista
  if(modo==='corrida'&&PROVA.tipo==='etapa'){const C=campAtivo(),L=LB();NPCS=C.grade.map((g,i)=>npcNovo({nome:g.nome,tipo:g.tipo,ftp:C.forca*g.f*NPCK.corr.oficial,pace:mr(.78,.86),
-  x:S.x+(i%5-2)*L*.9+(Math.floor(i/5)-1)*L*1.2,v:S.v,papel:'corrida',itens:1,azul:false,agr:g.agr,cores:g.cores,rodas:g.rodas,gi:i,lane:.1+((i*7)%5)*.08}));cqAdd('etapas');csSalvar()}
+  x:S.x+(i%5-2)*L*.9+(Math.floor(i/5)-1)*L*1.2,v:S.v,papel:'corrida',bolso:npcBolso(false),azul:false,agr:g.agr,cores:g.cores,rodas:g.rodas,gi:i,lane:.1+((i*7)%5)*.08}));cqAdd('etapas');csSalvar()}
  else if(modo==='rachao'||modo==='corrida'){const F=FTPv(),pt=patAtual();provaGrade(Math.max(pt.forca,F),modo==='rachao')}
  ult=performance.now()}
 document.getElementById('btPedalar').onclick=()=>pedeNome(()=>comecar('livre'));
