@@ -1275,17 +1275,17 @@ function hud(u){
  txt(fmt(pctA,0)+'%',bX,bYr-br-54*u,42*u,corP,'center',900);
  txt(fmt(S.pw,0)+' w',bX,bYr-br-16*u,30*u,'#fff','center',900);
  // ── itens embaixo à esquerda (02/12, dono): cada um num retângulo pequeno; usou = preto e branco e a cor volta de cima para baixo (recarga)
- botItens=[];const lista=ITEM.filter(I=>S.it[I.id]>0);let ih=50*u+8,ig=10*u;
+ botItens=[];const lista=ITEM.filter(I=>S.it[I.id]>0);let ih=40*u+6,ig=8*u;   // 02/12: itens menores
  const itW=n=>n*(ih*.84+ig)-ig;
  // ── base central: velocímetro + velocidade grande | média | potência média | FTP (pequenos), e a barra embaixo, centralizados NA TELA
  const espaco=Math.min(W/2-(m+itW(5)+48*u),bX-br-24*u-W/2);   // meia largura livre entre os itens (+ o raio da barra) e o botão
- const meia=Math.max(60,Math.min(Math.min(W*.29,460*u),espaco)),bh=10*u+3,byB=H-m-bh-4*u,x1=W/2-meia,larg=meia*2;   // 02/12: barra ~20% mais larga
+ const meia=Math.max(60,Math.min(Math.min(W*.36,600*u),espaco)),bh=10*u+3,byB=H-m-bh-4*u,x1=W/2-meia,larg=meia*2;   // 02/12: barra ~20% mais larga
  const vMed=tp>0?(S.x-S.x0)/(tp*P.ts)*3.6:0,col=[[fmt(vMed,1)+' km/h','Vel. média'],[fmt(media,0)+' W','Pot. média'],[fmt(F,0)+' W','FTP']];
  let fv=56*u,fs=17*u,gap=14*u;const fam='system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
  const mede=()=>{const gr=fv*.5;ctx.font='italic 900 '+fv+'px '+fam;const v=ctx.measureText(fmt(kmh,0)).width;ctx.font='italic 800 '+(fv*.46)+'px '+fam;const vu=ctx.measureText(' km/h').width;
   const cs=col.map(([a,b])=>{ctx.font='italic 800 '+fs+'px '+fam;const wa=ctx.measureText(a).width;ctx.font='600 '+(fs*.7)+'px '+fam;return Math.max(wa,ctx.measureText(b).width)});
   return{gr,g:gr*2+10*u,v,vu,cs,tot:gr*2+10*u+v+vu+cs.reduce((s,c)=>s+c,0)+gap*2*col.length}};
- let M=mede();const maxT=Math.max(larg*1.15,Math.min(W-2*(m+itW(Math.min(lista.length,5))+16*u),2*(bX-br-16*u-W/2)));
+ let M=mede();const maxT=larg*.94;   // 02/12 (dono): os números nunca passam da largura da barra, centralizados em cima dela
  if(M.tot>maxT){const k=maxT/M.tot;fv*=k;fs*=k;gap*=k;M=mede()}
  const base=byB-16*u;let xx=W/2-M.tot/2;
  // velocímetro animado (o do poly antigo): arco, marcas e ponteiro com mola
@@ -1317,7 +1317,7 @@ function hud(u){
  ctx.shadowColor=SH;ctx.shadowBlur=8*u;ctx.shadowOffsetY=1.5*u;
  if(tp<4)txt('Toque ou segure em qualquer lugar da tela (ou Espaço)',W/2,H*.44,20*u,'#fff','center',700);
  // itens
- if(m+itW(lista.length)>W/2-M.tot/2-12*u){const k=clamp((W/2-M.tot/2-12*u-m)/itW(lista.length),.55,1);ih*=k;ig*=k}
+ if(m+itW(lista.length)>x1-48*u){const k=clamp((x1-48*u-m)/itW(lista.length),.55,1);ih*=k;ig*=k}
  const iw=ih*.84,fN=13*u+3;
  lista.forEach((I,i)=>{const y=H-m-ih,n=S.it[I.id],resta=cdResta(I.id),dur=(S.cd[I.id]&&S.cd[I.id].fim-S.cd[I.id].ini)||1,pr=resta>0?1-resta/dur:1;
   const nao=S.cdNao&&S.cdNao[I.id]!=null?S.t-S.cdNao[I.id]:9,tre=nao<.35?Math.sin(nao*60)*5*u*(1-nao/.35):0;   // tocou bloqueado: treme
