@@ -592,7 +592,6 @@ const CONQ=[
  ['c10','tour','REGULAR','Pódio nas 5 etapas de um Tour','d',()=>cqQ('regular')>=1,{tit:'Regular'}],
  ['c11','tour','LANTERNA VERMELHA','Termine um Tour em último na geral','f',()=>cqQ('lanterna')>=1,{tit:'Lanterna Vermelha',sec:true}],
  ['e1','est','CARONA DE CAMINHÃO','2 km no vácuo do caminhão numa pedalada','m',()=>cqVivo()&&S.camKm>=2,{tit:'Caroneiro'}],
- ['e2','est','REI DOS MACACOS','Ganhe 25 bananas do macaco','d',()=>cqQ('macaco')>=25,{tit:'Rei dos Macacos',m:0,inv:{banana:3}}],
  ['e3','est','QUERIDINHO DA TORCIDA','Pegue 20 garrafas do torcedor','m',()=>cqQ('torc')>=20,{tit:'Queridinho da Torcida'}],
  ['e4','est','CAÇADOR DE FURGÃO','Pegue 10 géis do furgão','m',()=>cqQ('furgao')>=10,{m:0,inv:{gel:2}}],
  ['e5','est','RECORDISTA','Bata o seu recorde do Pedal Livre 5 vezes','d',()=>cqQ('recLivre')>=5,{tit:'Recordista'}],
@@ -978,7 +977,6 @@ const FALA={ataque:['Bora!','Vamos embora!','Segura essa!','Quem vem?','Tchau!',
  grupo:['Vamos embora!','Reveza aí!','Bora, galera!','Tá rodando bem!','Segura o ritmo!','Nossa, tá puxado!'],
  roda:['Vou na sua roda!','Bora junto?','Puxa aí que eu vou!'],
  passou:['Boa!','Vai lá!','Bom pedal!','Tá tomando suco?','Voando, hein!'],
- titulo:['Olha o "{t}" aí!','É o famoso "{t}"!','"{t}" na área!','Respeita o "{t}"!','Chegou o "{t}"!'],
  cfg:{dur:2.6,intervalo:3.5}};
 let FALA_T=0,CAMY_=0;const FALAS_TELA=[];
 const FONTE_FALA='Poppins,system-ui,sans-serif';
@@ -986,7 +984,7 @@ try{document.fonts&&document.fonts.load('600 16px Poppins')}catch(e){}
 // n fala s (com chance p); só um balão novo a cada FALA.cfg.intervalo s e só se o ciclista estiver na tela
 function falar(n,lista,p=1,forca=false){if(!n||n.fala&&n.fala.t>0||Math.random()>p)return;if(!forca&&S.t-FALA_T<FALA.cfg.intervalo)return;
  const x=CAMV.bx+(n.x-S.x)*CAMV.sk;if(!CAMV.sk||x<CAMV.cw*.3||x>W-CAMV.cw*.3)return;
- let s=pick(lista);if((lista===FALA.passou||lista===FALA.roda||lista===FALA.grupo)&&Math.random()<.3){const t=meuTit();if(t)s=pick(FALA.titulo).replace('{t}',t.t)}   // 28/11: comentam o seu título
+ let s=pick(lista);   // 02/12 (dono): os rivais não comentam mais o seu título, só provocam
  n.fala={s,t:FALA.cfg.dur};FALA_T=S.t}
 // 28/11 (2ª): sem balão de quadrinho — texto pequeno numa pílula escura translúcida (mesmo estilo das pílulas do HUD), sobe um pouco ao aparecer
 function balaoClean(c,x,y,s,u,a=1){c.save();c.globalAlpha=a*.95;const fs=Math.round(9*u+5);c.font='600 '+fs+'px '+FONTE_FALA;
