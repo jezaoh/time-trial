@@ -249,6 +249,7 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
   <li><b>Caminhão de banana</b>: fique no vácuo até a barra encher e o macaco joga uma banana.</li>
   <li><b>Torcedor</b>: passe perto e ganhe água. <b>Furgão do raio</b>: derruba um gel, passe por cima e ele vai para os seus itens.</li>
  </ul></details>
+ <button class="lp sec peq" id="zerar" type="button">ZERAR CARREIRA</button>
  <button class="lp peq" id="opFechar" type="button">FECHAR</button>
 </div></div>
 
@@ -1602,7 +1603,11 @@ if(!(CFG.v>=2)){CFG.v=2;CFG.musica=1}   // 28/11: música de fundo no máximo po
 function cfgAplica(){P.som=CFG.som;P.musica=CFG.musica;P.efeitos=CFG.efeitos;try{localStorage.setItem('tt_poly_cfg',JSON.stringify(CFG))}catch(e){}}
 cfgAplica();
 const opEl=document.getElementById('opcoes'),cS=document.getElementById('cfgSom'),cM=document.getElementById('cfgMus'),cE=document.getElementById('cfgEf'),cV=document.getElementById('cfgVib');
-function abreOpcoes(){cS.checked=CFG.som>.5;cM.value=CFG.musica;cE.value=CFG.efeitos;cV.checked=!!CFG.vib;opEl.hidden=false}
+function abreOpcoes(){cS.checked=CFG.som>.5;cM.value=CFG.musica;cE.value=CFG.efeitos;cV.checked=!!CFG.vib;document.getElementById('zerar').hidden=MODO!=='abertura';opEl.hidden=false}
+// 02/12 (dono): ZERAR CARREIRA — volta tudo ao começo (nível, moedas, itens, Garagem, conquistas, recordes, patente, Tour). Fica só o nome e as opções de som.
+document.getElementById('zerar').onclick=()=>{if(MODO!=='abertura')return;
+ confirmar('ZERAR CARREIRA?','Você volta ao <b class="ac">nível 1</b>, sem moedas, itens, peças da Garagem, conquistas, títulos, recordes e patente. <b>Não dá para desfazer.</b>',()=>{
+  const nome=CS.nome;CS=csNovo();CS.nome=nome;csSalvar();GAR_PROVA={};TOUR_VER=null;opEl.hidden=true;if(!centralEl.hidden){abaAtual='pedalar';renderCentral()}somUi('tac')})};
 cS.onchange=()=>{CFG.som=cS.checked?1:0;cfgAplica();somLiga()};cM.oninput=()=>{CFG.musica=+cM.value;cfgAplica()};
 cE.oninput=()=>{CFG.efeitos=+cE.value;cfgAplica()};cV.onchange=()=>{CFG.vib=cV.checked?1:0;cfgAplica();vibra(20)};
 document.getElementById('opFechar').onclick=()=>{opEl.hidden=true};
