@@ -238,7 +238,7 @@ details.info summary::-webkit-details-marker{display:none}details.info[open] sum
 @keyframes tutCarga{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 #tutBox small{display:block;margin-top:8px;font:600 10px Poppins,system-ui,sans-serif;letter-spacing:.2em;color:rgba(223,230,238,.55)}
 #tutBox.dica b{margin:0;font:600 13px Poppins,system-ui,sans-serif;letter-spacing:.06em;color:#fff;text-transform:none}
-#tutPula{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));pointer-events:auto;border:0;cursor:pointer;
+#tutPula.esconde{opacity:0;pointer-events:none!important}#tutPula{transition:opacity .25s;position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));pointer-events:auto;border:0;cursor:pointer;
  background:rgba(12,18,30,.55);border:1px solid rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:rgba(255,255,255,.8);font:600 10px Poppins,system-ui,sans-serif;letter-spacing:.2em;padding:8px 14px;border-radius:999px}
 #tutDedo{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.55);border:1.5px solid rgba(255,255,255,.9);box-shadow:0 0 0 6px rgba(255,255,255,.12);pointer-events:none;transition:left .45s,top .45s}
 #tutDedo.off{display:none}#tutDedo.toca{animation:tutToca 1.1s ease-in-out infinite}#tutDedo.segura{animation:tutSegura 1.8s ease-in-out infinite}
@@ -377,7 +377,7 @@ details.info summary::-webkit-details-marker{display:none}details.info[open] sum
 </aside>
 
 <script>
-const VERSAO='06/12/2026 tutorial em sequência, vidro, gel sai do furgão';
+const VERSAO='06/12/2026 tutorial: caixas fora do HUD, altimetria, pelotão';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -1020,7 +1020,7 @@ function desenha(dt){
  pista(s,k,sk,bx,yT);
  // ciclista em cima da pista, inclinado como o trecho onde está
  const RT=P.larg*s,cw=FW*s*P.tam,dd=cw*.35/sk,yc=yT(S.x)+RT*P.faixa,ang=Math.atan2(yT(S.x+dd)-yT(S.x-dd),2*dd*sk);
- CAMV={s,sk,bx,cw,u,yc:yc+camY};
+ CAMV={s,sk,bx,cw,u,yc:yc+camY,yAt:(f=>d=>f(d)+RT*P.faixa+camY)(yT)};
  FALAS_TELA.length=0;CAMY_=camY+tremY;
  desenhaCoisas(sk,bx,yT,RT,cw);desenhaChegada(sk,bx,yT,RT,cw);
  const ord=NPCS.slice().sort((a,b)=>a.lane-b.lane);
@@ -1481,7 +1481,7 @@ function hud(u){
  if(S.msg&&S.t-S.msg.t<1.6){ctx.globalAlpha=clamp(1.6-(S.t-S.msg.t),0,1);ctx.font='italic 800 '+(22*u)+'px system-ui,sans-serif';const mw=ctx.measureText(S.msg.txt).width+36*u;pilula(W/2-mw/2,H*.5-26*u,mw,36*u,'rgba(20,30,44,.82)');txt(S.msg.txt,W/2,H*.5,22*u,'#8fe0ff','center');ctx.globalAlpha=1}
 }
 function perfil(u,py,pw){
- const ph=66*u+10,px=W/2-pw/2;
+ const ph=66*u+10,px=W/2-pw/2;HUDR.perfil={x:px,y:py,w:pw,h:ph};
  // 02/12 (dono): mais claro
  rr(ctx,px,py,pw,ph,14*u);ctx.fillStyle='rgba(78,104,132,.34)';ctx.fill();ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1;ctx.stroke();
  ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=4*u;txt('Próximos 10 km',px+14*u,py+19*u,14*u,'#fff','left',700);ctx.restore();
@@ -2200,11 +2200,13 @@ function centralSolta(sai){centralEl.classList.remove('arrasta');centralEl.class
 const tutEl=document.getElementById('tut'),tutLuz=document.getElementById('tutLuz'),tutBox=document.getElementById('tutBox'),tutDedo=document.getElementById('tutDedo');
 let TUT=null;
 const tutCongelado=()=>!!(TUT&&TUT.at&&!TUT.at.solto&&!pausado);
-function tutNpc(){if(!CAMV.sk)return null;return NPCS.find(n=>{if(n.quebrou||n.fim!=null)return false;const x=CAMV.bx+(n.x-S.x)*CAMV.sk;return x>CAMV.bx+CAMV.cw*.8&&x<W*.8})||null}
+function tutNpcs(){if(!CAMV.sk)return[];return NPCS.filter(n=>{if(!n.tut||n.quebrou||n.fim!=null)return false;const x=CAMV.bx+(n.x-S.x)*CAMV.sk;return x>CAMV.bx+CAMV.cw*.5&&x<W*.9})}
+function tutNpc(){if(!CAMV.sk)return null;return NPCS.find(n=>{if(!n.tut||n.quebrou||n.fim!=null)return false;const x=CAMV.bx+(n.x-S.x)*CAMV.sk;return x>CAMV.bx+CAMV.cw*.8&&x<W*.8})||null}
 const tutX=d=>CAMV.bx+(d-S.x)*CAMV.sk;
 const TUT_R={raio:()=>({x:botRaio.x-botRaio.r,y:botRaio.y-botRaio.r,w:botRaio.r*2,h:botRaio.r*2,circ:1}),bar:()=>HUDR.bar,rampa:()=>HUDR.rampa,pct:()=>HUDR.pct,
  item:()=>{const b=botItens.find(b=>b.id==='agua')||botItens[0];return b?{x:b.x,y:b.y,w:b.w,h:b.h}:null},
- npc:()=>{const n=tutNpc();if(!n)return null;const x=tutX(n.x),c=CAMV.cw;return{x:x-c*.55,y:CAMV.yc-c*1.02,w:c*1.1,h:c*1.08,circ:1}},
+ npc:()=>{const ns=tutNpcs();if(!ns.length)return null;const xs=ns.map(n=>tutX(n.x)),ys=ns.map(n=>CAMV.yAt?CAMV.yAt(n.x):CAMV.yc),c=CAMV.cw,a=Math.min(...xs)-c*.55,b=Math.max(...xs)+c*.55,t=Math.min(...ys)-c*1.02;return{x:a,y:t,w:b-a,h:Math.max(...ys)+c*.06-t,circ:ns.length<2}},
+ perfil:()=>HUDR.perfil,
  torc:()=>{const o=EV&&EV.torcs.find(o=>!o.ok);if(!o)return null;const x=tutX(o.d),c=CAMV.cw;return{x:x-c*.45,y:CAMV.yc-c*1.15,w:c*.9,h:c*1.15,circ:1}},
  cam:()=>{const c=EV&&EV.cam;if(!c)return null;const rx=tutX(c.d);return{x:rx-6,y:CAMV.yc-c.tw*.56,w:c.tw+12,h:c.tw*.6}}};
 // terreno do tutorial: plano até a hora da subida (aí ela é colocada logo à frente); no fim volta ao sorteio
@@ -2212,6 +2214,13 @@ function terrenoTroca(ini,lista,livre){const i=Math.max(1,Math.ceil(ini/DX));est
  if(livre){PERFIL=null;seg={fase:3,x0:i*DX,len:300,g:.5,g0:GR_[i],muro:0}}else{PERFIL=lista.slice();const p=PERFIL.shift();seg={fase:0,x0:i*DX,len:p.len,g:p.g,g0:GR_[i]}}}
 const tutFrente=()=>S.x+(W-CAMV.bx)/Math.max(CAMV.sk,1e-6)+150;   // logo depois da borda direita da tela
 const TUT_PLANO=Array.from({length:40},(_,i)=>({len:1800,g:i%2?-.3:.6}));
+function tutPelotao(){const L=LB(),cores=coresNovas(),x0=tutFrente()+30,base=FTPv()*.75;
+ for(let i=0;i<5;i++){const n=npcNovo({x:x0+i*L*1.15,v:Math.max(5,S.v*.75),ftp:base*mr(.97,1.03),pace:.62,papel:'livre',fad:mr(0,15),cores:Math.random()<.7?cores:coresNovas(),lane:.14+Math.random()*.26});n.tut=1;NPCS.push(n)}}
+{const _np=npcPasso;npcPasso=function(n,dt){_np(n,dt);if(!n.tut)return;
+ const kk=TUT&&TUT_P[TUT.i]&&TUT_P[TUT.i].k;if(kk!=='vacuo'&&kk!=='vacuo2'){n.tut=0;return}
+ const L=LB(),ult=Math.min(...NPCS.filter(q=>q.tut).map(q=>q.x)),gap=(ult-S.x)/L,
+  vt=gap>2.2?Math.max(5,S.v*.85):gap>0&&gap<1?S.v*1.04:gap<0?(gap>-5?S.v*1.08+.5:Math.max(5,S.v*.9)):S.v;   // passou do grupo sem querer: ele te alcança de novo
+ n.v+=(vt-n.v)*Math.min(1,dt*1.5)}}
 function tutCam(){if(EV.cam)return;veiculoNovo('caminhao');EV.cam.max=1}
 function tutFurgao(){if(EV.cam)return;veiculoNovo('furgao')}
 const TUT_P=[
@@ -2220,9 +2229,9 @@ const TUT_P=[
  {k:'ftp2',solto:1,quando:()=>TUT.dt>.3,tit:'Controle',txt:'Segure e solte para ficar entre <em>80% e 110%</em>.',meta:3,conta:()=>{const p=S.pw/FTPv()*100;return p>=80&&p<=110},limite:30,depois:'Perfeito. Esse é o seu ritmo.'},
  {k:'stamina',quando:()=>TUT.dt>1,alvo:TUT_R.bar,tit:'Stamina',txt:'A barra amarela é a sua <em>stamina</em>. Acima de 100% ela desce rápido; abaixo, ela volta. Equilibre para ir longe.'},
  {k:'vermelho',quando:()=>TUT.dt>.6,alvo:TUT_R.bar,tit:'Cansaço',txt:'O vermelho é o <em>cansaço</em>: cresce com o tempo e com força alta, e não volta sozinho. Encheu? Quebrou.'},
- {k:'vacuo',prep:()=>{NPCS.push(npcNovo({x:tutFrente()+30,v:Math.max(5,S.v*.7),ftp:FTPv()*.6,pace:.55,papel:'passeio',fad:0,cores:coresNovas(),lane:.2}))},
-  quando:()=>!!tutNpc()&&tutX(tutNpc().x)<W*.72,alvo:TUT_R.npc,tit:'Vácuo',txt:'Ciclista à frente. Atrás de outro ciclista o vento é menor: você <em>economiza energia</em> na mesma velocidade.'},
- {k:'vacuo2',solto:1,quando:()=>TUT.dt>.2,tit:'Pegue a roda',txt:'Encoste atrás dele até aparecer o aviso <em>VÁCUO</em>.',meta:1.2,conta:()=>S.vac>.05,limite:45,depois:'Sentiu? Menos esforço, mesma velocidade.'},
+ {k:'vacuo',prep:tutPelotao,quando:()=>{const ns=tutNpcs();return ns.length>=3&&Math.max(...ns.map(n=>tutX(n.x)))<W*.8},alvo:TUT_R.npc,tit:'Pelotão',txt:'Um <em>pelotão</em> à frente. Atrás dos outros o vento é bem menor: quanto mais gente na sua frente, mais você <em>economiza</em>.'},
+ {k:'vacuo2',solto:1,quando:()=>TUT.dt>.2,tit:'Entre no pelotão',txt:'Cole atrás do último até o aviso <em>VÁCUO</em> passar de 30%. Repare: mesma velocidade, menos força.',meta:3,conta:()=>S.vac>.3,limite:60,
+  vigia:()=>{if(!NPCS.some(n=>n.tut&&n.x>S.x)){TUT.re=(TUT.re||0)+1;if(TUT.re>90){TUT.re=0;NPCS=NPCS.filter(n=>!n.tut);tutPelotao()}}else TUT.re=0},depois:'Sentiu? Lá dentro dá para ir rápido gastando pouco.'},
  {k:'torcedor',prep:()=>{EV.torcs.push({d:tutFrente()+60,ok:false,fase:0})},quando:()=>{const r=TUT_R.torc();return!!r&&r.x<W*.66},alvo:TUT_R.torc,tit:'Torcedor',txt:'Passe perto e ele te dá <em>água</em>. Se a garrafa estiver cheia, você bebe na hora.'},
  {k:'torcedor2',solto:1,quando:()=>TUT.dt>.2,tit:'Torcedor',txt:'Passe pelo torcedor.',feito:()=>!!TUT.torcOk,limite:30},
  {k:'agua',quando:()=>TUT.dt>1.5,pula:()=>!botItens.length,alvo:TUT_R.item,dedo:'toca',tit:'Itens',txt:'Água, banana e gel tiram cansaço e devolvem stamina. <em>Toque na água</em> para dar um gole.',feito:()=>TUT.usou,depois:'Cada item tem uma recarga antes de usar de novo.'},
@@ -2234,7 +2243,9 @@ const TUT_P=[
   txt:'Ele vai derrubar um <em>gel</em> na pista. Passe por cima para pegar.'},
  {k:'furgao2',solto:1,quando:()=>TUT.dt>.1,tit:'Gel',txt:'Passe por cima do gel.',feito:()=>!!TUT.pegouGel,limite:60,
   vigia:()=>{if(!EV.cam&&!EV.energ.length&&!TUT.pegouGel){TUT.re=(TUT.re||0)+1;if(TUT.re>60){TUT.re=0;tutFurgao()}}},depois:'+1 gel. Ele tira boa parte do cansaço.'},
- {k:'subida',prep:()=>terrenoTroca(tutFrente()+300,[{len:600,g:2},{len:1600,g:6},{len:500,g:1},{len:1600,g:-5}].concat(TUT_PLANO)),quando:()=>rampa(S.x)>=3,alvo:TUT_R.rampa,tit:'Subida',
+ {k:'altimetria',prep:()=>terrenoTroca(tutFrente()+600,[{len:600,g:2},{len:1600,g:6},{len:500,g:1},{len:1600,g:-5}].concat(TUT_PLANO)),quando:()=>TUT.dt>1.2,alvo:TUT_R.perfil,tit:'Altimetria',
+  txt:'Esse é o desenho dos <em>próximos 10 km</em>. A bolinha é você. Vem aí uma <em>subida</em>: chegue nela com stamina sobrando.'},
+ {k:'subida',quando:()=>rampa(S.x)>=3,alvo:TUT_R.rampa,tit:'Subida',
   txt:'O número no canto é a <em>rampa</em>. Aqui o peso conta: dose a força para não torrar a stamina.'},
  {k:'sprint',quando:()=>TUT.dt>3&&barra()>=Math.max(P.sprMin+5,Math.min(55,S.teto*.8))&&!S.hold,alvo:TUT_R.raio,dedo:'segura',tit:'Sprint',
   txt:'Segure <em>direto por 3 s</em> com a barra cheia: explode de força. Custa caro: use para pegar uma roda ou no final. Tente agora.',feito:()=>S.hold},
@@ -2249,12 +2260,25 @@ function tutSai(){if(!TUT)return;TUT=null;tutEsconde();tutEl.hidden=true;
   terrenoTroca(tutFrente()+200,null,true)}}
 function tutCaixa(html,dica){tutBox.innerHTML=html;tutBox.classList.toggle('dica',!!dica);tutBox.classList.remove('off','novo');void tutBox.offsetWidth;tutBox.classList.add('novo')}
 function tutDica(txt,seg=2.6){tutLuz.classList.add('off');tutDedo.className='off';tutEl.classList.remove('toca');tutCaixa(`<b>${txt}</b>`,true);
- tutBox.style.left=(innerWidth/2-(tutBox.offsetWidth||300)/2)+'px';tutBox.style.top=(innerHeight*.18)+'px';TUT.hintT=seg}
-function tutPos(r,A){const W2=innerWidth,H2=innerHeight,bw=tutBox.offsetWidth||320,bh=tutBox.offsetHeight||110;
- if(A.solto||!r){tutLuz.classList.add('off');tutBox.style.left=(W2/2-bw/2)+'px';tutBox.style.top=(H2*.18)+'px';return}
+ tutPulaEl.classList.remove('esconde');tutLivre(tutBox.offsetWidth||300,tutBox.offsetHeight||60,null);TUT.hintT=seg}
+// 06/12 (dono): a caixa não pode cobrir o HUD (ficava em cima da altimetria / do %). Testa lugares e fica no que não cobre nada.
+const tutPulaEl=document.getElementById('tutPula');
+function tutLivre(bw,bh,r){const W2=innerWidth,H2=innerHeight,g=14,pf=HUDR.perfil,
+  zonas=[HUDR.perfil,HUDR.rampa,HUDR.pct,HUDR.bar,TUT_R.raio(),r&&{x:r.x-8,y:r.y-8,w:r.w+16,h:r.h+16}].concat(botItens.map(b=>({x:b.x,y:b.y,w:b.w,h:b.h}))).filter(Boolean);
+ const pb=tutPulaEl.getBoundingClientRect();if(!tutPulaEl.classList.contains('esconde'))zonas.push({x:pb.left,y:pb.top,w:pb.width,h:pb.height});
+ const cand=[],abaixoPf=pf?pf.y+pf.h+g:H2*.2;
+ if(r){const cx=r.x+r.w/2;cand.push([cx-bw/2,r.y+r.h+g+8],[cx-bw/2,r.y-bh-g-8],[r.x-bw-g-8,r.y+r.h/2-bh/2],[r.x+r.w+g+8,r.y+r.h/2-bh/2])}
+ cand.push([W2/2-bw/2,abaixoPf],[W2*.3-bw/2,abaixoPf],[W2*.7-bw/2,abaixoPf],[W2/2-bw/2,H2*.5-bh/2]);
+ const cobre=(x,y)=>zonas.reduce((s,z)=>s+Math.max(0,Math.min(x+bw,z.x+z.w)-Math.max(x,z.x))*Math.max(0,Math.min(y+bh,z.y+z.h)-Math.max(y,z.y)),0);
+ let best=null,bs=1e18;for(let[x,y]of cand){x=clamp(x,10,W2-bw-10);y=clamp(y,10,H2-bh-10);const c=cobre(x,y);if(c<bs-1){bs=c;best=[x,y]}if(c===0)break}
+ tutBox.style.left=best[0]+'px';tutBox.style.top=best[1]+'px'}
+function tutPos(r,A){const bw=tutBox.offsetWidth||320,bh=tutBox.offsetHeight||110;
+ // o PULAR some quando o destaque está embaixo dele (rampa, no canto)
+ const pb=tutPulaEl.getBoundingClientRect(),sob=!!(r&&!A.solto&&r.x<pb.right+8&&r.x+r.w>pb.left-8&&r.y<pb.bottom+8&&r.y+r.h>pb.top-8);tutPulaEl.classList.toggle('esconde',sob);
+ if(A.solto||!r){tutLuz.classList.add('off');tutLivre(bw,bh,null);return}
  const pad=8,x=r.x-pad,y=r.y-pad,w=r.w+pad*2,h=r.h+pad*2,cx=x+w/2,cy=y+h/2;tutLuz.classList.remove('off');
  Object.assign(tutLuz.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',borderRadius:r.circ?'50%':'16px'});
- tutBox.style.left=clamp(cx-bw/2,10,W2-bw-10)+'px';tutBox.style.top=clamp(cy>H2*.5?y-bh-18:y+h+18,10,H2-bh-10)+'px';
+ tutLivre(bw,bh,r);
  if(A.dedo){tutDedo.style.left=cx+'px';tutDedo.style.top=cy+'px'}}
 // passo de LEITURA = só avança no botão CONTINUAR (que libera depois de 1,2 s: tocar na tela não pula mais)
 // passo de AÇÃO = só avança fazendo a ação (se você já estava segurando, precisa soltar e fazer de novo)
