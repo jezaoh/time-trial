@@ -859,7 +859,7 @@ function passo(dt){
  if(!sprint&&S.ms>0){if(!S.msV)S.msV=S.ms/Math.max(.1,P.sprVolta);S.ms=Math.max(0,S.ms-S.msV*bd.rec*dt)}   // volta linear do gasto do sprint
  if(S.hold&&!sprint&&b<3)S.teto-=P.vazio*bd.fol*dt;   // segurando com o verde vazio: o vermelho avança rápido até quebrar
  if(!sprint)S.teto-=fadHora(r)*bd.fol*dt*P.ts/3600;   // fadiga do tempo de PROVA (o sprint tem preço próprio)
- S.teto=Math.max(0,S.teto);
+ S.teto=Math.max(TUT?35:0,S.teto);   // 06/12: no tutorial o cansaço não passa de 65% (ninguém quebra antes de aprender)
  // em pé: acima de empeLiga% do FTP por 0,3 s; senta abaixo de empeSai%
  const pc=r*100;S.empeT=pc>P.empeLiga?(S.empeT||0)+dt:0;
  if(!S.empe&&S.empeT>.3)S.empe=true;else if(S.empe&&pc<P.empeSai)S.empe=false;
