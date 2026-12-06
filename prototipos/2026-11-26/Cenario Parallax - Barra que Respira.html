@@ -2215,7 +2215,7 @@ const TUT_PLANO=Array.from({length:40},(_,i)=>({len:1800,g:i%2?-.3:.6}));
 function tutCam(){if(EV.cam)return;veiculoNovo('caminhao');EV.cam.max=1}
 function tutFurgao(){if(EV.cam)return;veiculoNovo('furgao')}
 const TUT_P=[
- {k:'segura',quando:()=>TUT.real>.8,alvo:TUT_R.raio,dedo:'segura',tit:'Pedalar',txt:'<em>Segure</em> o dedo em qualquer lugar da tela (ou Espaço). Quanto mais tempo segurando, mais força.',feito:()=>S.hold,depois:'Isso. Sente o ritmo…'},
+ {k:'segura',jaVale:1,quando:()=>TUT.real>.8,alvo:TUT_R.raio,dedo:'segura',tit:'Pedalar',txt:'<em>Segure</em> o dedo em qualquer lugar da tela (ou Espaço). Quanto mais tempo segurando, mais força.',feito:()=>S.hold,depois:'Isso. Sente o ritmo…'},
  {k:'ftp',quando:()=>TUT.dt>1.6,alvo:TUT_R.pct,tit:'Sua força',txt:'Esse número é a sua força em <em>% do FTP</em>. 100% é o máximo que você aguenta por uma hora. Passar muito disso cobra caro.'},
  {k:'ftp2',solto:1,quando:()=>TUT.dt>.3,tit:'Controle',txt:'Segure e solte para ficar entre <em>80% e 110%</em>.',meta:3,conta:()=>{const p=S.pw/FTPv()*100;return p>=80&&p<=110},limite:30,depois:'Perfeito. Esse é o seu ritmo.'},
  {k:'stamina',quando:()=>TUT.dt>1,alvo:TUT_R.bar,tit:'Stamina',txt:'A barra amarela é a sua <em>stamina</em>. Acima de 100% ela desce rápido; abaixo, ela volta. Equilibre para ir longe.'},
@@ -2258,7 +2258,7 @@ function tutPos(r,A){const W2=innerWidth,H2=innerHeight,bw=tutBox.offsetWidth||3
  if(A.dedo){tutDedo.style.left=cx+'px';tutDedo.style.top=cy+'px'}}
 // passo de LEITURA = só avança no botão CONTINUAR (que libera depois de 1,2 s: tocar na tela não pula mais)
 // passo de AÇÃO = só avança fazendo a ação (se você já estava segurando, precisa soltar e fazer de novo)
-function tutAbre(p){const modo=p.feito||p.conta?'acao':'toque';TUT.at=Object.assign({},p,{modo,soltar:S.hold&&modo==='acao'&&!p.solto,cnt:0});TUT.real=0;TUT.hintT=0;
+function tutAbre(p){const modo=p.feito||p.conta?'acao':'toque';TUT.at=Object.assign({},p,{modo,soltar:S.hold&&modo==='acao'&&!p.solto&&!p.jaVale,cnt:0});TUT.real=0;TUT.hintT=0;
  tutCaixa(`<b>${p.tit}</b>${p.txt}${p.meta?'<span class="meta"><i style="width:0"></i></span>':''}${modo==='toque'?'<div class="ok"><button type="button" disabled>CONTINUAR</button></div>':''}`);
  if(modo==='toque'){const bt=tutBox.querySelector('.ok button');setTimeout(()=>{if(TUT&&TUT.at&&TUT.at.k===p.k&&bt)bt.disabled=false},1200);bt.onclick=e=>{e.stopPropagation();if(!bt.disabled)tutFim()}}
  tutEl.classList.toggle('toca',modo==='toque');tutDedo.className=p.dedo&&modo==='acao'?p.dedo:'off';if(!p.solto){somUi('abre');vibra(10)}tutPos(p.alvo&&p.alvo(),TUT.at)}
