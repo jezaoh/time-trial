@@ -365,7 +365,288 @@ details.info summary::-webkit-details-marker{display:none}details.info[open] sum
 </aside>
 
 <script>
-const VERSAO='06/12/2026 carregando branco com logo';
+// =============================================================================================
+// IDIOMA (06/12/2026, pedido do dono): PORTUGUÊS / ENGLISH. O jogo continua em português por dentro (saves, títulos, conquistas);
+// esta camada só traduz o que vai para a TELA: textos do HTML, telas montadas na hora (observador do DOM) e o que é desenhado no
+// canvas (fillText/measureText). Escolha na 1ª visita (bandeiras; o idioma do celular vem marcado) e em SOM E OPÇÕES.
+// Salvo em localStorage 'tt_poly_lang'. Texto novo em português? Coloque a tradução em I18N (frase exata) ou I18N_P (com números).
+const LANG_NAV=/^pt/i.test(navigator.language||'')?'pt':'en';
+let LANG=(()=>{try{return localStorage.getItem('tt_poly_lang')||''}catch(e){return''}})();
+const LANG_ESCOLHIDO=!!LANG;if(!LANG)LANG=LANG_NAV;
+const EN=()=>LANG==='en';
+const LOCALE=()=>EN()?'en-US':'pt-BR';
+document.documentElement.lang=EN()?'en':'pt-BR';
+// ---------- frases exatas ----------
+const I18N={
+ // abertura, Central, botões
+ 'CARREGANDO':'LOADING','TOQUE PARA COMEÇAR':'TAP TO START','PEDALAR AGORA':'RIDE NOW','CENTRAL':'HUB','ARRASTE PARA O LADO ‹':'SWIPE ‹',
+ 'PEDALAR':'RIDE','HABILIDADES':'SKILLS','LOJA':'SHOP','GARAGEM':'GARAGE','CONQUISTAS':'ACHIEVEMENTS','HISTÓRICO':'HISTORY',
+ 'VOLTAR':'BACK','SOM E OPÇÕES':'SOUND & OPTIONS','COMPARTILHAR':'SHARE','DETALHES':'DETAILS','FECHAR DETALHES':'CLOSE DETAILS',
+ 'CONTINUAR':'CONTINUE','ENCERRAR PEDALADA':'END RIDE','REINICIAR':'RESTART','AJUSTES':'SETTINGS','VOLTAR AO INÍCIO':'BACK TO START',
+ 'TELA CHEIA':'FULL SCREEN','SAIR DA TELA CHEIA':'EXIT FULL SCREEN','TELA CHEIA (não suportado)':'FULL SCREEN (not supported)',
+ 'PAUSA':'PAUSED','CAMPEÃO!':'CHAMPION!','COMPRAR?':'BUY?','CANCELAR':'CANCEL','COMPRAR':'BUY','FECHAR':'CLOSE','OK':'OK',
+ 'O QUE VOCÊ VAI LEVAR':'WHAT ARE YOU TAKING?','CARAMANHOLAS':'BOTTLES','BOLSO':'POCKET','IR SEM NADA':'GO EMPTY',
+ 'Bolso vazio = tudo o que você pegar na estrada (banana do macaco, gel do furgão) fica no seu estoque. Bolso cheio (3) = vale na hora.':
+  'Empty pocket = everything you pick up on the road (monkey bananas, van gels) goes to your stock. Full pocket (3) = it works on the spot.',
+ 'PULAR TUTORIAL':'SKIP TUTORIAL','SEU NOME':'YOUR NAME','Aparece nas classificações. Dá para trocar depois tocando nele na Central.':
+  'Shown in the results. You can change it later by tapping it in the Hub.',
+ 'Som':'Sound','Música':'Music','Efeitos':'Effects','Vibração (celular)':'Vibration (phone)','COMO JOGAR':'HOW TO PLAY',
+ 'REVER TUTORIAL':'REPLAY TUTORIAL','ZERAR CARREIRA':'RESET CAREER','ZERAR CARREIRA?':'RESET CAREER?','VOLTAR AO PADRÃO':'BACK TO DEFAULT',
+ 'COPIAR NÚMEROS':'COPY NUMBERS','COPIADO':'COPIED','+500 moedas':'+500 coins','+1 nível':'+1 level','zerar save':'reset save',
+ 'Trocar o nome':'Change name','Seu ciclista':'Your rider','VOCÊ':'YOU','MODO':'MODE','REGRAS':'RULES','ⓘ REGRAS':'ⓘ RULES',
+ // modos
+ 'Pedal Livre':'Free Ride','PEDAL LIVRE':'FREE RIDE','Rachão':'Rachão','RACHÃO':'RACHÃO','Corrida':'Race','CORRIDA':'RACE',
+ 'Contrarrelógio':'Time Trial','CONTRARRELÓGIO':'TIME TRIAL','TOUR':'TOUR','Etapa do Tour':'Tour stage',
+ 'CONTRARRELÓGIO 50 KM':'TIME TRIAL 50 KM','CONTRARRELÓGIO 100 KM':'TIME TRIAL 100 KM',
+ 'Estrada sem fim, até quebrar.':'Endless road, until you crack.','Recorde:':'Record:','ESCOLHER O BOLSO':'CHOOSE YOUR POCKET',
+ 'Caminhão de banana, furgão do gel, torcedor com água e moedas na pista. Antes de largar você escolhe o bolso; sair sem nada = o que pegar na estrada fica no seu estoque. PEDALAR AGORA, na tela de entrada, sai direto com a última escolha.':
+  'Banana truck, gel van, fans with water and coins on the road. Before starting you choose your pocket; going empty = whatever you pick up on the road goes to your stock. RIDE NOW, on the start screen, starts right away with your last choice.',
+ 'APOSTA 5×':'BET 5×','14 rivais, doping liberado.':'14 rivals, doping allowed.',
+ 'Aposta paga na largada: 1º leva 5×, 2º 2×, 3º devolve, o resto perde. Os rivais usam itens e gel azul.':
+  'Bet paid at the start: 1st takes 5×, 2nd 2×, 3rd gets it back, everyone else loses. Rivals use items and blue gel.',
+ 'distâncias maiores: vença um Tour para subir de patente':'longer distances: win a Tour to rank up','SEM MOEDAS':'NO COINS',
+ 'CONTRA O RELÓGIO':'AGAINST THE CLOCK','Só você e o relógio.':'Just you and the clock.','Seu recorde:':'Your record:',
+ 'TOUR EM ANDAMENTO':'TOUR IN PROGRESS','Etapa':'Stage','você lidera!':'you lead!','Geral: começa na 1ª etapa':'Overall: starts at stage 1',
+ 'Geral:':'Overall:','FECHAR ETAPAS':'CLOSE STAGES','VER ETAPAS':'SEE STAGES','DESISTIR':'QUIT','INSCREVER':'SIGN UP','Inscrição':'Entry',
+ 'ETAPAS':'STAGES','chegada no alto':'summit finish','1 subida':'1 climb',
+ 'META DO DIA':'DAILY GOAL','FEITA! ✓':'DONE! ✓','Meta do dia':'Daily goal',
+ // habilidades / loja / garagem / conquistas
+ 'nível máximo':'max level','pico':'peak','FTP':'FTP','Resetar pontos':'Reset points','na LOJA (250).':'in the SHOP (250).',
+ '1 ponto para distribuir':'1 point to spend','1 ponto usado':'1 point used',
+ '2 caramanholas de 5 goles: água grátis, ou isotônico no lugar (até 2 garrafas). Antes de cada pedalada você escolhe o que levar\n   (banana até 3, gel até 3, 1 gel azul). Só sai do inventário o que você usar; o que pegar na estrada fica seu.':
+  '2 bottles of 5 sips: free water, or a sports drink instead (up to 2 bottles). Before each ride you choose what to take (up to 3 bananas, up to 3 gels, 1 blue gel). Only what you use leaves your inventory; whatever you pick up on the road is yours.',
+ 'Só visual: não muda a força. Toque numa peça para PROVAR (mesmo sem moedas); o que já é seu, toque para usar.':
+  'Cosmetic only: it doesn\'t change your power. Tap an item to TRY IT ON (even with no coins); tap what you already own to use it.',
+ 'PROVANDO':'TRYING ON','TIRAR (VOLTAR AO MEU)':'TAKE OFF (BACK TO MINE)',
+ 'Recompensa: fácil 10 · média 25 · difícil 50 · lendária 100 moedas (paga uma vez). Algumas dão título, itens ou peça exclusiva da Garagem.':
+  'Reward: easy 10 · medium 25 · hard 50 · legendary 100 coins (paid once). Some give a title, items or an exclusive Garage item.',
+ 'MEU TÍTULO':'MY TITLE','Aparece embaixo do seu nome, na classificação, no compartilhar, e os rivais comentam.':
+  'Shown under your name, in the results and when you share.','SEM TÍTULO':'NO TITLE','Conquista secreta':'Secret achievement',
+ 'medalha':'medal','CONQUISTA':'ACHIEVEMENT','título':'title','ver':'see',
+ 'Suas últimas 5 pedaladas aparecem aqui, com todos os números. Bora a primeira?':'Your last 5 rides show up here, with all the numbers. Ready for the first one?',
+ 'Toque numa para ver tudo.':'Tap one to see everything.','TOQUE PARA VER TUDO':'TAP TO SEE EVERYTHING','ÚLTIMA PEDALADA':'LAST RIDE',
+ // resultados
+ 'Distância':'Distance','Tempo':'Time','Média':'Average','Potência média':'Avg power','Subida':'Climbing','Recorde':'Record','NOVO':'NEW',
+ 'LAB do GM':'GM LAB','nada vai para a carreira':'nothing goes to your career','XP':'XP','NOVO RECORDE!':'NEW RECORD!','NOVO RECORDE':'NEW RECORD',
+ 'CHEGADA':'FINISH','PROVA ENCERRADA':'RACE ENDED','QUEBROU':'CRACKED','quebrou':'cracked','abandonou':'DNF','CORRER DE NOVO':'RACE AGAIN',
+ 'RACHÃO DE NOVO':'RACHÃO AGAIN','PEDALAR DE NOVO':'RIDE AGAIN','PATENTE NOVA':'NEW RANK','Patente nova':'New rank','VOCÊ VENCEU!':'YOU WON!',
+ 'Aposta':'Bet','Prêmio':'Prize','Saldo':'Balance','CLASSIFICAÇÃO':'RESULTS','GERAL':'OVERALL','Na etapa':'Stage result','Geral':'Overall',
+ 'Prêmio da etapa':'Stage prize','GERAL FINAL':'FINAL OVERALL','Prêmio da geral':'Overall prize','ETAPA ABANDONADA':'STAGE ABANDONED',
+ 'VENCEU A ETAPA!':'STAGE WIN!','fim do Tour':'end of the Tour','VER CORRIDAS':'SEE RACES','PRÓXIMA ETAPA':'NEXT STAGE',
+ 'No vácuo':'Drafting','Moedas na pista':'Coins on the road','Moedas da pedalada':'Ride coins','PEDALADA ENCERRADA':'RIDE ENDED',
+ 'Pegou na estrada':'Picked up on the road','NÍVEL':'LEVEL','o que não usar volta para o estoque':'whatever you don\'t use goes back to stock',
+ 'Imagem salva e texto copiado.':'Image saved and text copied.','Imagem salva.':'Image saved.','Não deu para compartilhar aqui.':'Couldn\'t share here.',
+ 'toque: água':'tap: water','toque: isotônico':'tap: sports drink','sem iso sobrando':'no spare sports drink','grátis':'free','iso na Loja':'sports drink in the Shop',
+ 'menos':'less','mais':'more',
+ // HUD (canvas)
+ 'Próximos 10 km':'Next 10 km','Vel. média':'Avg speed','Pot. média':'Avg power','Toque ou segure em qualquer lugar da tela (ou Espaço)':'Tap or hold anywhere on the screen (or Space)',
+ 'GEL AZUL: VIDA EXTRA!':'BLUE GEL: EXTRA LIFE!','BANANA DO MACACO: USOU NA HORA!':'MONKEY BANANA: EATEN ON THE SPOT!','+1 BANANA DO MACACO!':'+1 MONKEY BANANA!',
+ 'GEL DO FURGÃO: USOU NA HORA!':'VAN GEL: USED ON THE SPOT!','+1 GEL NO BOLSO!':'+1 GEL IN YOUR POCKET!','+1 GOLE DE ÁGUA':'+1 SIP OF WATER',
+ 'ÁGUA DO TORCEDOR! −FADIGA':'WATER FROM A FAN! −FATIGUE','Água! Água!':'Water! Water!','ÁGUA':'WATER','ISOTÔNICO':'SPORTS DRINK','BANANA':'BANANA','GEL':'GEL',
+ 'GEL AZUL':'BLUE GEL','LAB':'LAB',
+ // patentes, ritmo, atributos, loja
+ 'INICIANTE':'ROOKIE','INTERMEDIÁRIO':'INTERMEDIATE','ESPORTE':'SPORT','ELITE':'ELITE','SEMIPROFISSIONAL':'SEMI-PRO','ESTRELA NACIONAL':'NATIONAL STAR','NÍVEL MUNDIAL':'WORLD CLASS',
+ 'CICLOTURISTA':'TOURIST','PEDAL DE DOMINGO':'SUNDAY RIDE','RITMO DE GRUPO':'GROUP PACE','TREINO FORTE':'HARD TRAINING','PRO':'PRO',
+ 'MOTOR':'ENGINE','+4 W de FTP por ponto (cada nível do ciclista já dá +6,5 W).':'+4 W of FTP per point (each rider level already gives +6.5 W).',
+ 'RESISTÊNCIA':'ENDURANCE','Fadiga do tempo −8% por ponto (composto). No sprint, −2%.':'Fatigue over time −8% per point (compounded). In the sprint, −2%.',
+ 'RECUPERAÇÃO':'RECOVERY','A barra volta +6% mais rápido por ponto.':'The bar refills 6% faster per point.',
+ 'ESCALADA':'CLIMBING','−1 kg por ponto: sobe melhor.':'−1 kg per point: you climb better.','SPRINT':'SPRINT','+40 W de pico por ponto.':'+40 W of peak power per point.',
+ '−fadiga e +stamina. Leva até 3 por pedalada.':'−fatigue and +stamina. Take up to 3 per ride.',
+ 'Tira parte da fadiga acumulada (o 2º rende menos). Até 3 por pedalada.':'Removes part of your built-up fatigue (the 2nd works less). Up to 3 per ride.',
+ 'Garrafa de 5 goles: −fadiga e +stamina. Vai numa caramanhola (até 2); abriu, gastou.':'5-sip bottle: −fatigue and +stamina. Goes in a bottle cage (up to 2); once opened, it\'s spent.',
+ 'Zera a fadiga: vida extra. Máximo 1 por pedalada.':'Wipes out your fatigue: an extra life. Max 1 per ride.',
+ 'RESETAR PONTOS':'RESET POINTS','RESETAR PONTOS?':'RESET POINTS?','Devolve todos os pontos de habilidade para refazer a build.':'Gives back all your skill points so you can redo your build.',
+ // garagem
+ 'UNIFORME':'KIT','Camisa e bermuda.':'Jersey and shorts.','QUADRO':'FRAME','Cor da bike.':'Bike color.','RODAS':'WHEELS','Aro de carbono. Só visual.':'Carbon rims. Cosmetic only.',
+ 'PELE':'SKIN','Grátis: escolha a sua.':'Free: pick yours.','BRANCO':'WHITE','VERMELHO':'RED','AZUL':'BLUE','VERDE':'GREEN','MARINHO':'NAVY','CIANO':'CYAN',
+ 'LARANJA':'ORANGE','ROSA':'PINK','ROXO':'PURPLE','VINHO':'WINE','PRETO':'BLACK','AMARELO':'YELLOW','CAMISA AMARELA':'YELLOW JERSEY','OURO':'GOLD',
+ 'ORIGINAL':'ORIGINAL','PERFIL 40':'40 MM DEEP','PERFIL 60':'60 MM DEEP','DISCO + PERFIL 60':'DISC + 60 MM','PERFIL 60 DOURADO':'GOLDEN 60 MM',
+ // tours
+ 'TOUR SAN LUIZ':'TOUR SAN LUIZ','VUELTA DE SAN MARIA':'VUELTA DE SAN MARIA','GIRO DE ESTRADA':'GIRO DE ESTRADA',
+ 'Escalador':'Climber','ESCALADOR':'CLIMBER','Sprinter':'Sprinter','SPRINTER':'SPRINTER','Clássico':'Classics','CLÁSSICO':'CLASSICS',
+ 'Montanha: subidas longas e chegadas no alto.':'Mountains: long climbs and summit finishes.','Plana: pelotão junto e chegada no sprint.':'Flat: the bunch stays together and it ends in a sprint.',
+ 'Subidas curtas e fortes, a última perto da chegada.':'Short, steep climbs, the last one near the finish.',
+ 'Colinas de abertura':'Opening hills','Chegada no alto':'Summit finish','Etapa rainha':'Queen stage','Serra do meio':'Mid-race climb','Final na serra':'Mountain finale',
+ 'Plano total':'Totally flat','Ondulada':'Rolling','Reta longa':'Long straight','Duas lombas':'Two bumps','Grande final':'Grand finale',
+ 'Os muros':'The walls','Sobe e desce':'Up and down','Paredões':'Steep walls','Colinas':'Hills','Final explosivo':'Explosive finale',
+ // conquistas: dificuldade e categorias
+ 'MUITO FÁCIL':'VERY EASY','FÁCIL':'EASY','MÉDIA':'MEDIUM','DIFÍCIL':'HARD','LENDÁRIA':'LEGENDARY',
+ 'muito fácil':'very easy','fácil':'easy','média':'medium','difícil':'hard','lendária':'legendary',
+ 'DISTÂNCIA':'DISTANCE','VELOCIDADE E POTÊNCIA':'SPEED & POWER','SUBIDAS':'CLIMBS','VÁCUO':'DRAFTING','ESTRADA':'ROAD','STAMINA E FADIGA':'STAMINA & FATIGUE',
+ 'ALIMENTAÇÃO':'FUELING','RACHÃO E CORRIDA':'RACHÃO & RACES','TOURS':'TOURS','HÁBITO':'HABITS','GARAGEM E SOCIAL':'GARAGE & SOCIAL','MOEDAS':'COINS','COLEÇÃO':'COLLECTION',
+ // conquistas
+ 'PRIMEIRAS PEDALADAS':'FIRST PEDAL STROKES','Pedal Livre: 5 km':'Free Ride: 5 km','AQUECIMENTO CONCLUÍDO':'WARM-UP DONE','10 km numa pedalada':'10 km in one ride',
+ 'PRIMEIRO GIRO':'FIRST SPIN','30 km numa pedalada':'30 km in one ride','MEIO CENTENÁRIO':'HALF CENTURY','50 km numa pedalada':'50 km in one ride',
+ 'CENTURIÃO':'CENTURION','100 km numa pedalada':'100 km in one ride','A ESTRADA É MINHA':'THE ROAD IS MINE','150 km numa pedalada':'150 km in one ride',
+ 'QUILOMETRAGEM DE RESPEITO':'RESPECTABLE MILEAGE','Acumule 500 km':'Ride 500 km in total','DE CIDADE EM CIDADE':'TOWN TO TOWN','Acumule 1.000 km':'Ride 1,000 km in total',
+ 'LENDA DO ASFALTO':'ASPHALT LEGEND','Acumule 5.000 km':'Ride 5,000 km in total','O MUNDO É PEQUENO':'SMALL WORLD','Acumule 10.000 km':'Ride 10,000 km in total',
+ 'MAIS UMA VOLTA':'ONE MORE LAP','Complete 10 pedaladas':'Finish 10 rides','FREQUENTADOR DA ESTRADA':'ROAD REGULAR','Complete 50 pedaladas':'Finish 50 rides',
+ 'MORADOR DA RODOVIA':'HIGHWAY RESIDENT','Complete 250 pedaladas':'Finish 250 rides',
+ 'PASSOU VOANDO':'FLYING BY','Alcance 40 km/h':'Hit 40 km/h','BALA DE PRATA':'SILVER BULLET','Alcance 50 km/h':'Hit 50 km/h','SEM FREIOS':'NO BRAKES','Alcance 60 km/h':'Hit 60 km/h',
+ 'FOGUETE HUMANO':'HUMAN ROCKET','Alcance 70 km/h':'Hit 70 km/h','PÉ DE CHUMBO':'LEAD FOOT','Atinja 500 W':'Hit 500 W','EXPLOSÃO DE POTÊNCIA':'POWER BLAST','Atinja 800 W':'Hit 800 W',
+ 'MIL WATTS DE FÚRIA':'A THOUSAND WATTS OF FURY','Atinja 1.000 W':'Hit 1,000 W',
+ 'COMEÇOU A SOFRER':'THE SUFFERING BEGINS','Vença uma subida de 5%':'Conquer a 5% climb','PERNA DE ESCALADOR':'CLIMBER\'S LEGS','Vença uma subida de 8%':'Conquer an 8% climb',
+ 'PAREDÃO':'THE WALL','Vença uma subida de 10%':'Conquer a 10% climb','QUANTO MAIS SOBE...':'THE MORE YOU CLIMB...','Acumule 5.000 m de subida':'Climb 5,000 m in total',
+ '...MAIS ALTO CHEGA':'...THE HIGHER YOU GET','Acumule 20.000 m de subida':'Climb 20,000 m in total',
+ 'PEGUEI A RODA':'ON THE WHEEL','Entre no vácuo de alguém':'Draft behind someone','PASSAGEIRO VIP':'VIP PASSENGER','5 km no vácuo numa pedalada':'5 km drafting in one ride',
+ 'NA SOMBRA DOS GIGANTES':'IN THE SHADOW OF GIANTS','25 km no vácuo numa pedalada':'25 km drafting in one ride','AMIGO DO MACACO':'MONKEY\'S FRIEND',
+ 'Ganhe uma banana do macaco':'Get a banana from the monkey','NINGUÉM ME SEGURA':'CAN\'T HOLD ME BACK','Vença um Rachão sem pegar vácuo':'Win a Rachão without drafting',
+ 'NA RESERVA':'RUNNING ON FUMES','Fique com menos de 10% de stamina':'Drop below 10% stamina','ZERADO':'EMPTY TANK','Zere a stamina':'Run your stamina to zero',
+ 'GESTÃO DE ENERGIA':'ENERGY MANAGEMENT','30 km sem zerar a stamina':'30 km without emptying your stamina','MOTOR DIESEL':'DIESEL ENGINE','70 km sem zerar a stamina':'70 km without emptying your stamina',
+ 'SEM SUPLEMENTOS':'NO SUPPLEMENTS','50 km sem itens (só água)':'50 km with no items (water only)','SÓ NA RAÇA':'PURE GRIT','100 km sem itens (só água)':'100 km with no items (water only)',
+ 'HORA DO LANCHE':'SNACK TIME','Coma sua primeira banana':'Eat your first banana','BANANA É VIDA':'BANANA IS LIFE','Coma 25 bananas':'Eat 25 bananas',
+ 'REI DAS BANANAS':'BANANA KING','Coma 100 bananas':'Eat 100 bananas','HIDRATAÇÃO EM DIA':'WELL HYDRATED','Tome 25 goles de água':'Drink 25 sips of water',
+ 'SEDE INFINITA':'ENDLESS THIRST','Tome 100 goles de água':'Drink 100 sips of water','ENERGIA LÍQUIDA':'LIQUID ENERGY','Tome 25 goles de isotônico':'Drink 25 sips of sports drink',
+ 'GELZINHO SALVOU':'SAVED BY A GEL','Tome 10 géis':'Take 10 gels','FARMÁCIA AMBULANTE':'WALKING PHARMACY','Tome 100 géis':'Take 100 gels','VIDA EXTRA':'EXTRA LIFE',
+ 'Use um gel azul':'Use a blue gel','CARDÁPIO COMPLETO':'FULL MENU','Água, isotônico, banana e gel na mesma pedalada':'Water, sports drink, banana and gel in the same ride',
+ 'ESTREIA VITORIOSA':'WINNING DEBUT','Vença seu primeiro Rachão':'Win your first Rachão','TÁ GOSTANDO DE GANHAR':'GETTING USED TO WINNING','Vença 5 Rachões':'Win 5 Rachões',
+ 'COLECIONADOR DE VITÓRIAS':'WIN COLLECTOR','Vença 25 Rachões':'Win 25 Rachões','IMBATÍVEL':'UNBEATABLE','Vença 100 Rachões':'Win 100 Rachões',
+ 'PÓDIO GARANTIDO':'PODIUM REGULAR','Pódio (top 3) em 10 Rachões':'Podium (top 3) in 10 Rachões','QUASE LÁ':'SO CLOSE','Termine um Rachão em 2º':'Finish a Rachão in 2nd',
+ 'CASCA-GROSSA':'TOUGH AS NAILS','Vença 5 Rachões seguidos':'Win 5 Rachões in a row','PRIMEIRA MEDALHA':'FIRST MEDAL','Suba para a patente INTERMEDIÁRIO':'Reach the INTERMEDIATE rank',
+ 'SOBE DE PATENTE':'MOVING UP','Chegue à patente ESPORTE':'Reach the SPORT rank','Chegue à patente NÍVEL MUNDIAL':'Reach the WORLD CLASS rank',
+ 'INSCRITO':'SIGNED UP','Largue a 1ª etapa de um Tour':'Start stage 1 of a Tour','VENCEDOR DE ETAPA':'STAGE WINNER','Vença uma etapa de Tour':'Win a Tour stage',
+ 'ATÉ O FIM':'ALL THE WAY','Complete as 5 etapas de um Tour':'Finish all 5 stages of a Tour','CAMPEÃO':'CHAMPION','Vença a geral de um Tour':'Win the overall of a Tour',
+ 'REI DA MONTANHA':'KING OF THE MOUNTAINS','Campeão do Tour San Luiz':'Win the Tour San Luiz','FLECHA DO SPRINT':'SPRINT ARROW','Campeão da Vuelta de San Maria':'Win the Vuelta de San Maria',
+ 'Campeão do Giro de Estrada':'Win the Giro de Estrada','TRÍPLICE COROA':'TRIPLE CROWN','Campeão dos 3 Tours':'Win all 3 Tours',
+ 'FOTOCHART':'PHOTO FINISH','Vença por menos de 1 s':'Win by less than 1 s','VIRADA':'COMEBACK','Esteja entre os 5 últimos no km 5 e vença':'Be among the last 5 at km 5 and win',
+ 'FUGITIVO':'BREAKAWAY','Vença com mais de 30 s de vantagem':'Win by more than 30 s','APOSTADOR':'HIGH ROLLER','Ganhe uma aposta de 500 no Rachão (1º ou 2º)':'Win a 500 bet in the Rachão (1st or 2nd)',
+ 'QUEBROU E VOLTOU':'CRACKED AND CAME BACK','Zere a stamina e mesmo assim faça pódio':'Empty your stamina and still make the podium','SPRINT FINAL':'FINAL SPRINT',
+ 'Passe 3 ou mais ciclistas nos últimos 500 m':'Pass 3 or more riders in the last 500 m','DE PONTA A PONTA':'WIRE TO WIRE','Lidere a geral depois de todas as 5 etapas':'Lead the overall after every one of the 5 stages',
+ 'REGULAR':'CONSISTENT','Pódio nas 5 etapas de um Tour':'Podium in all 5 stages of a Tour','LANTERNA VERMELHA':'LANTERNE ROUGE','Termine um Tour em último na geral':'Finish a Tour dead last overall',
+ 'CARONA DE CAMINHÃO':'TRUCK RIDE','2 km no vácuo do caminhão numa pedalada':'2 km drafting the truck in one ride','QUERIDINHO DA TORCIDA':'CROWD FAVORITE',
+ 'Pegue 20 garrafas do torcedor':'Get 20 bottles from fans','CAÇADOR DE FURGÃO':'VAN HUNTER','Pegue 10 géis do furgão':'Get 10 gels from the van',
+ 'RECORDISTA':'RECORD BREAKER','Bata o seu recorde do Pedal Livre 5 vezes':'Beat your Free Ride record 5 times','MADRUGADOR':'EARLY BIRD','Pedale entre 5h e 7h da manhã':'Ride between 5 and 7 AM',
+ 'CORUJA':'NIGHT OWL','Pedale entre meia-noite e 4h':'Ride between midnight and 4 AM','Pedale em 4 domingos diferentes':'Ride on 4 different Sundays','SEM FOLGA':'NO DAYS OFF',
+ 'Pedale 7 dias seguidos':'Ride 7 days in a row','ESTILOSO':'STYLISH','Compre sua primeira peça na Garagem':'Buy your first Garage item','MONTADO':'FULLY BUILT',
+ 'Uniforme, quadro e rodas fora do original ao mesmo tempo':'Custom kit, frame and wheels at the same time','INFLUENCER':'INFLUENCER','Use o COMPARTILHAR pela 1ª vez':'Use SHARE for the first time',
+ 'PRIMEIRO TROCADO':'FIRST PENNY','Pegue uma moeda na pista':'Pick up a coin on the road','COFRINHO CHEIO':'PIGGY BANK','Ganhe 1.000 moedas pedalando':'Earn 1,000 coins riding',
+ 'MAGNATA DO PEDAL':'CYCLING TYCOON','Ganhe 10.000 moedas pedalando':'Earn 10,000 coins riding','COLECIONADOR':'COLLECTOR','25% das conquistas':'25% of the achievements',
+ 'CAÇADOR DE MEDALHAS':'MEDAL HUNTER','50% das conquistas':'50% of the achievements','COMPLETISTA':'COMPLETIONIST','Todas as outras conquistas':'Every other achievement',
+ // títulos
+ 'Intermediário':'Intermediate','Esporte':'Sport','Elite':'Elite','Semiprofissional':'Semi-Pro','Estrela Nacional':'National Star','Nível Mundial':'World Class',
+ 'Fotochart':'Photo Finish','Virada':'Comeback Kid','Fugitivo':'Breakaway','Apostador':'High Roller','Fênix':'Phoenix','Camisa Amarela':'Yellow Jersey',
+ 'Lanterna Vermelha':'Lanterne Rouge','Caroneiro':'Hitchhiker','Queridinho da Torcida':'Crowd Favorite','Recordista':'Record Breaker','Madrugador':'Early Bird','Coruja':'Night Owl',
+ 'Pedal de Domingo':'Sunday Rider','Sem Folga':'No Days Off','Bike de Vitrine':'Showroom Bike','Influencer do Pedal':'Cycling Influencer','Colecionador':'Collector',
+ 'Caçador de Medalhas':'Medal Hunter','Lenda do Time Trial':'Time Trial Legend','Centurião':'Centurion','Morador da Rodovia':'Highway Resident','Mil Watts':'Thousand Watts',
+ 'Cabrito':'Mountain Goat','Papa-Vácuo':'Wheel Sucker','Na Raça':'Pure Grit','Dono do Rachão':'Rachão Boss','Rei da Montanha':'King of the Mountains','Flecha':'The Arrow',
+ 'Tríplice Coroa':'Triple Crown','Magnata':'Tycoon','Regular':'Consistent',
+ // falas dos rivais (pela intenção)
+ 'Bora!':'Let\'s go!','Vamos embora!':'Let\'s roll!','Segura essa!':'Hold this!','Quem vem?':'Who\'s coming?','Tchau!':'See ya!','Agora é a hora!':'Now\'s the time!',
+ 'Tá puxado...':'This is tough...','Não dá...':'Can\'t hold it...','Pode ir...':'Go on...','Vai lá...':'Off you go...','Segura aí!':'Easy there!','Nossa, tá puxado!':'Man, this is hard!',
+ 'Quebrei!':'I\'m cooked!','Deu cãibra!':'Cramp!','Acabou a perna...':'No legs left...','Cadê meu gel?':'Where\'s my gel?','Vou de Uber...':'Calling an Uber...',
+ 'Foi o pastel...':'Shouldn\'t have had that pastry...','Não sinto as pernas':'Can\'t feel my legs','Quem mandou atacar...':'Why did I attack...','Me deixa aqui':'Just leave me here',
+ 'Socorro, banana!':'Help, banana!','Tô quebrado...':'I\'m wrecked...','Só mais um pouco...':'Just a bit more...','Perna de pau hoje':'Wooden legs today','Arrebentou...':'Blew up...',
+ 'Reveza aí!':'Take a pull!','Bora, galera!':'Come on, guys!','Tá rodando bem!':'Good pace!','Segura o ritmo!':'Hold the pace!','Vou na sua roda!':'I\'m on your wheel!',
+ 'Bora junto?':'Ride together?','Puxa aí que eu vou!':'You pull, I\'ll follow!','Boa!':'Nice!','Vai lá!':'Go for it!','Bom pedal!':'Good ride!','Tá tomando suco?':'What\'s in your bottle?',
+ 'Voando, hein!':'Flying, huh!',
+ // tutorial e dicas (texto puro)
+ 'Pedalar':'Ride','Sua força':'Your power','Controle':'Control','Stamina':'Stamina','Cansaço':'Fatigue','Pelotão':'Peloton','Entre no pelotão':'Get in the peloton',
+ 'Torcedor':'Fan','Itens':'Items','Caminhão de banana':'Banana truck','Caminhão':'Truck','Furgão do gel':'Gel van','Gel':'Gel','Altimetria':'Elevation','Sprint':'Sprint',
+ 'Isso. Sente o ritmo…':'That\'s it. Feel the rhythm…','Perfeito. Esse é o seu ritmo.':'Perfect. That\'s your pace.','Sentiu? Lá dentro dá para ir rápido gastando pouco.':'Feel that? In there you go fast for less effort.',
+ 'Passe pelo torcedor.':'Ride past the fan.','Cada item tem uma recarga antes de usar de novo.':'Each item has a cooldown before you can use it again.',
+ 'Cole atrás do caminhão até a barrinha encher.':'Stay right behind the truck until the little bar fills.','+1 banana no bolso. Guarde para quando precisar.':'+1 banana in your pocket. Save it for when you need it.',
+ 'Passe por cima do gel.':'Ride over the gel.','+1 gel. Ele tira boa parte do cansaço.':'+1 gel. It takes away a good chunk of fatigue.',
+ 'Não solte. O sprint entra em 3 s.':'Don\'t let go. The sprint kicks in after 3 s.','BRUUUM. Viu o quanto gasta?':'VROOOM. See how much it costs?','Pronto. Agora é com você.':'Done. Now it\'s up to you.'
+};
+// ---------- frases com números ou nomes: {0},{1}… são trechos que também passam pela tradução ----------
+const I18N_P=[
+ [/^de (\d+)$/,'of {0}'],[/^Etapa (\d+)$/,'Stage {0}'],[/^Etapa (\d+)\/(\d+)$/,'Stage {0}/{1}'],[/^(\d+) de (\d+)$/,'{0} of {1}'],
+ ['Recorde {0}','Record {0}'],['VÁCUO −{0}%','DRAFT −{0}%'],[/^🏅 (.+?)  \+(\d+)$/,'🏅 {0}  +{1}'],['🏅 {0}','🏅 {0}'],['🔒 {0}','🔒 {0}'],['{0} 🔒','{0} 🔒'],
+ ['« {0} »','« {0} »'],['Bora pedalar? {0}','Let\'s ride? {0}'],
+ ['{0} (rendeu {1}%)','{0} ({1}% effect)'],['GEL −{0} FADIGA','GEL −{0} FATIGUE'],['{0} −{1} FADIGA','{0} −{1} FATIGUE'],['+{0} STAMINA','+{0} STAMINA'],
+ ['antes {0}','before {0}'],['antes: {0}','before: {0}'],['faltou {0}','{0} short'],['{0} (encerrou)','{0} (ended)'],['{0} (encerrou: 80%)','{0} (ended: 80%)'],
+ [/^NÍVEL (\d+)!$/,'LEVEL {0}!'],[/^NÍVEL (\d+)$/,'LEVEL {0}'],[/^\+(\d+) ponto de habilidade$/,'+{0} skill point'],[/^\+(\d+) pontos de habilidade$/,'+{0} skill points'],
+ ['CONTRARRELÓGIO {0} km','TIME TRIAL {0} km'],['CONTRARRELÓGIO {0} KM','TIME TRIAL {0} KM'],['quebrou no km {0}','cracked at km {0}'],['abandonou no km {0}','abandoned at km {0}'],
+ ['RECORDE NO {0} KM','RECORD AT {0} KM'],['recebeu {0}','won {0}'],['{0} (perdeu)','{0} (lost)'],['{0} (+penalidade)','{0} (+penalty)'],
+ [/^(\d+)º LUGAR$/,'{0}º PLACE'],[/^(\d+)º lugar$/,'{0}º place'],[/^(\d+)º NA GERAL$/,'{0}º OVERALL'],[/^(\d+)º NA ETAPA$/,'{0}º IN THE STAGE'],
+ ['RACHÃO {0} km','RACHÃO {0} km'],['RACHÃO {0} KM','RACHÃO {0} KM'],['CORRIDA {0} km','RACE {0} km'],['próxima: {0}','next: {0}'],
+ ['Acabou o fôlego no km {0}','Out of gas at km {0}'],['tem {0}','you have {0}'],['Você tem {0}','You have {0}'],
+ [/^([\d.,−+]+) moedas$/,'{0} coins'],[/^\+([\d.,]+) moedas recebidas$/,'+{0} coins received'],['Pedale {0} km hoje','Ride {0} km today'],
+ ['Melhor colocação no {0} km:','Best finish at {0} km:'],['APOSTAR {0} E LARGAR','BET {0} AND START'],['LARGAR {0} KM','START {0} KM'],
+ ['Sem rivais, sem caminhão, sem torcedor. Pista sempre igual e o mesmo ciclista para todos (FTP {0} W). Itens de graça. Dá XP, não dá moedas.',
+  'No rivals, no truck, no fans. Same course every time and the same rider for everyone (FTP {0} W). Free items. Gives XP, no coins.'],
+ ['+{0} m de subida','+{0} m climbing'],['água {0} goles','water {0} sips'],['isotônico {0} goles','sports drink {0} sips'],[/^gel (\d+)$/,'gel {0}'],
+ ['+{0} do líder ({1})','+{0} behind the leader ({1})'],['CORRER ETAPA {0}','RACE STAGE {0}'],
+ ['{0} 5 etapas de {1} km, os mesmos 14 rivais; ganha quem somar menos tempo.','{0} 5 stages of {1} km, the same 14 rivals; lowest total time wins.'],
+ ['campeão leva {0} e sobe de patente','the champion takes {0} and ranks up'],['5 etapas de {0} km. A pista de cada etapa é sempre a mesma.','5 stages of {0} km. Each stage course is always the same.'],
+ [/^(\d+)\. (.+)$/,'{0}. {1}'],[/^(\d+) subidas$/,'{0} climbs'],['pico {0}%','peak {0}%'],['pico {0} W','peak {0} W'],
+ [/^(\d+) pontos para distribuir$/,'{0} points to spend'],[/^(\d+) pontos usados$/,'{0} points used'],['fadiga ×{0}','fatigue ×{0}'],['barra volta ×{0}','bar refill ×{0}'],['volta ×{0}','refill ×{0}'],
+ ['Cada nível dá 1 ponto (máximo {0} por habilidade, nível {1}). Pode guardar pontos. Mudou de ideia?','Each level gives 1 point (max {0} per skill, level {1}). You can save points. Changed your mind?'],
+ [/^(UNIFORME|QUADRO|RODAS|PELE) (.+)$/,'{1} {0}'],['FALTAM {0}','NEED {0} MORE'],['CONQUISTE {0}','UNLOCK {0}'],
+ [/^TÍTULOS QUE FALTAM \((\d+)\)$/,'TITLES TO UNLOCK ({0})'],['Chegue à patente {0}','Reach the {0} rank'],
+ [/^\+(\d+) gel azul$/,'+{0} blue gel'],[/^\+(\d+) géis azuis$/,'+{0} blue gels'],[/^\+(\d+) géis$/,'+{0} gels'],[/^\+(\d+) gel$/,'+{0} gel'],
+ [/^\+(\d+) isotônicos?$/,'+{0} sports drink'],[/^\+(\d+) bananas?$/,'+{0} banana'],['título "{0}"','title "{0}"'],['peça exclusiva: {0}','exclusive item: {0}'],
+ [/^ÚLTIMAS (\d+) PEDALADAS$/,'LAST {0} RIDES'],['hoje {0}','today {0}'],['ontem {0}','yesterday {0}'],
+ ['META DO DIA ✓ +{0}','DAILY GOAL ✓ +{0}'],['PATENTE: {0}','RANK: {0}'],['GERAL: {0}','OVERALL: {0}'],['DA ESTRADA: {0}','FROM THE ROAD: {0}'],
+ [/^🏅 (\d+) conquistas? novas?$/,'🏅 {0} new achievement(s)'],['INSCREVER NO {0}?','SIGN UP FOR {0}?'],['COMPRAR {0}?','BUY {0}?'],
+ [/^(\d+)º (.+)$/,'{0}º {1}']
+];
+// ---------- textos com HTML dentro (caixas de confirmação, dicas, tutorial, COMO JOGAR) ----------
+const I18N_HTML={
+ 'Você volta ao <b class="ac">nível 1</b>, sem moedas, itens, peças da Garagem, conquistas, títulos, recordes e patente. <b>Não dá para desfazer.</b>':
+  'You go back to <b class="ac">level 1</b>, with no coins, items, Garage items, achievements, titles, records or rank. <b>This can\'t be undone.</b>',
+ '<b>TUTORIAL</b> Ele volta na próxima pedalada livre.':'<b>TUTORIAL</b> It comes back on your next Free Ride.',
+ '<b>RACHÃO</b> Fique no top 3 para não perder a aposta. Os rivais usam itens: guarde os seus para o final.':'<b>RACHÃO</b> Finish in the top 3 so you don\'t lose your bet. Rivals use items: save yours for the end.',
+ '<b>CONTRARRELÓGIO</b> Só você e o relógio. Ritmo constante rende mais que sprint.':'<b>TIME TRIAL</b> Just you and the clock. A steady pace beats sprinting.',
+ '<b>TOUR</b> Vale o tempo somado das 5 etapas. Quebrar custa caro na geral.':'<b>TOUR</b> Total time over 5 stages counts. Cracking costs you dearly in the overall.',
+ '<b>LOJA</b> Banana e gel só saem do estoque quando você usa. O que pegar na estrada fica seu.':'<b>SHOP</b> Bananas and gels only leave your stock when you use them. Whatever you pick up on the road is yours.',
+ '<b>GARAGEM</b> Toque numa peça para provar antes de comprar.':'<b>GARAGE</b> Tap an item to try it on before buying.',
+ '<b>HABILIDADES</b> Você tem pontos! Toque no + para ficar mais forte.':'<b>SKILLS</b> You have points! Tap + to get stronger.',
+ '<b>CONQUISTAS</b> Algumas dão título e peça exclusiva na Garagem.':'<b>ACHIEVEMENTS</b> Some give a title and an exclusive Garage item.',
+ '<b>HISTÓRICO</b> Suas últimas 5 pedaladas. Toque numa para ver tudo.':'<b>HISTORY</b> Your last 5 rides. Tap one to see everything.',
+ '<em>Segure</em> o dedo em qualquer lugar da tela (ou Espaço). Quanto mais tempo segurando, mais força.':'<em>Hold</em> your finger anywhere on the screen (or Space). The longer you hold, the more power.',
+ 'Esse número é a sua força em <em>% do FTP</em>. 100% é o máximo que você aguenta por uma hora. Passar muito disso cobra caro.':'This number is your power in <em>% of FTP</em>. 100% is the most you can hold for an hour. Going way above it costs a lot.',
+ 'Segure e solte para ficar entre <em>80% e 110%</em>.':'Hold and release to stay between <em>80% and 110%</em>.',
+ 'A barra amarela é a sua <em>stamina</em>. Acima de 100% ela desce rápido; abaixo, ela volta. Equilibre para ir longe.':'The yellow bar is your <em>stamina</em>. Above 100% it drops fast; below, it comes back. Balance it to go far.',
+ 'O vermelho é o <em>cansaço</em>: cresce com o tempo e com força alta, e não volta sozinho. Encheu? Quebrou.':'The red is <em>fatigue</em>: it grows over time and with high power, and it doesn\'t come back on its own. Full? You crack.',
+ 'Um <em>pelotão</em> à frente. Atrás dos outros o vento é bem menor: quanto mais gente na sua frente, mais você <em>economiza</em>.':'A <em>peloton</em> up ahead. Behind other riders there\'s much less wind: the more riders in front of you, the more you <em>save</em>.',
+ 'Cole atrás do último até o aviso <em>VÁCUO</em> passar de 30%. Repare: mesma velocidade, menos força.':'Tuck in behind the last rider until <em>DRAFT</em> goes above 30%. Notice: same speed, less power.',
+ 'Passe perto e ele te dá <em>água</em>. Se a garrafa estiver cheia, você bebe na hora.':'Ride close and he hands you <em>water</em>. If your bottle is full, you drink it on the spot.',
+ 'Água, banana e gel tiram cansaço e devolvem stamina. <em>Toque na água</em> para dar um gole.':'Water, bananas and gels take away fatigue and give back stamina. <em>Tap the water</em> to take a sip.',
+ 'Fique colado atrás dele até a barrinha encher: o macaco joga uma <em>banana</em> pra você. E o vácuo dele é dos bons.':'Stay right behind it until the little bar fills: the monkey throws you a <em>banana</em>. And its draft is a good one.',
+ 'Ele vai derrubar um <em>gel</em> na pista. Passe por cima para pegar.':'It\'s going to drop a <em>gel</em> on the road. Ride over it to grab it.',
+ 'Esse é o desenho dos <em>próximos 10 km</em>. A bolinha é você. Vem aí uma <em>subida</em>: chegue nela com stamina sobrando.':'This is the profile of the <em>next 10 km</em>. The dot is you. A <em>climb</em> is coming: get there with stamina to spare.',
+ 'O número no canto é a <em>rampa</em>. Aqui o peso conta: dose a força para não torrar a stamina.':'The number in the corner is the <em>gradient</em>. Here weight matters: pace your power so you don\'t burn your stamina.',
+ 'Segure <em>direto por 3 s</em> com a barra cheia: explode de força. Custa caro: use para pegar uma roda ou no final. Tente agora.':'Hold <em>for 3 s straight</em> with a full bar: you explode with power. It costs a lot: use it to catch a wheel or at the finish. Try it now.',
+ // COMO JOGAR (opções)
+ '<b>Segure</b> a tela (ou Espaço) para pedalar: quanto mais tempo segurando, mais força. Soltou, a força cai.':'<b>Hold</b> the screen (or Space) to pedal: the longer you hold, the more power. Let go and the power drops.',
+ '<b>Amarelo</b> = fôlego (volta quando você solta). <b>Vermelho</b> = fadiga: não volta sozinho. Encheu de vermelho, quebrou.':'<b>Yellow</b> = stamina (comes back when you let go). <b>Red</b> = fatigue: it doesn\'t come back on its own. Full of red, you crack.',
+ 'Segurar 3 s com fôlego = <b>SPRINT</b>. Custa caro.':'Hold for 3 s with stamina = <b>SPRINT</b>. It costs a lot.',
+ '<b>Itens</b>: toque no ícone ou teclas 1–5. Compre na Loja da Central.':'<b>Items</b>: tap the icon or keys 1–5. Buy them in the Hub Shop.',
+ '<b>Vácuo</b>: atrás de outro ciclista ou do caminhão o vento é menor.':'<b>Drafting</b>: behind another rider or the truck there\'s less wind.',
+ '<b>Caminhão de banana</b>: fique no vácuo até a barra encher e o macaco joga uma banana.':'<b>Banana truck</b>: draft behind it until the bar fills and the monkey throws you a banana.',
+ '<b>Torcedor</b>: passe perto e ganhe água. <b>Furgão do raio</b>: derruba um gel, passe por cima e ele vai para os seus itens.':'<b>Fan</b>: ride close and get water. <b>Lightning van</b>: it drops a gel, ride over it and it goes to your items.',
+ 'CENTRAL DO <b>CICLISTA</b>':'RIDER <b>HUB</b>'
+};
+const I18N_HTMLP=[
+ ['Inscrição <b class="ac">{0} moedas</b>. Você tem {1}; fica com {2}. Desistir no meio devolve só 30%.','Entry fee <b class="ac">{0} coins</b>. You have {1}; you\'ll have {2} left. Quitting midway refunds only 30%.'],
+ ['Você recebe de volta só <b class="ac">{0} moedas</b> (30% da inscrição).','You only get back <b class="ac">{0} coins</b> (30% of the entry fee).'],
+ ['{0} · <b class="ac">{1} moedas</b>. Você tem {2}; fica com {3}. Já passa a usar.','{0} · <b class="ac">{1} coins</b>. You have {2}; you\'ll have {3} left. You start using it right away.'],
+ ['Custa <b class="ac">{0} moedas</b>. Você tem {1}; fica com {2}.','It costs <b class="ac">{0} coins</b>. You have {1}; you\'ll have {2} left.']
+];
+// ---------- motor ----------
+const i18nRe=s=>new RegExp('^'+s.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\\?\{(\d)\\?\}/g,'(.+?)')+'$');
+const I18N_PC=I18N_P.map(([a,b])=>[a instanceof RegExp?a:i18nRe(a),b]),I18N_HPC=I18N_HTMLP.map(([a,b])=>[i18nRe(a),b]);
+const I18N_UP={};for(const k in I18N){const u=k.toUpperCase();if(!(u in I18N)&&!(u in I18N_UP))I18N_UP[u]=I18N[k].toUpperCase()}
+const I18N_C=new Map();
+// 1º, 2º… → 1st, 2nd… (em maiúsculas se a frase estiver em maiúsculas)
+function i18nOrd(s){if(!s.includes('º'))return s;const up=/ (PLACE|OVERALL|IN THE STAGE)!?$/.test(s);   // sufixo maiúsculo só nos títulos (3RD PLACE); nas listas, 1st JEF
+ return s.replace(/(\d+)º/g,(_,n)=>{const v=+n,t=v%100,u=v%10,sf=t>10&&t<14?'th':u===1?'st':u===2?'nd':u===3?'rd':'th';return n+(up?sf.toUpperCase():sf)})}
+function tr(s){if(!EN()||s==null)return s;s=String(s);let r=I18N_C.get(s);if(r!==undefined)return r;r=i18nNucleo(s);if(I18N_C.size>8000)I18N_C.clear();I18N_C.set(s,r);return r}
+function i18nNucleo(s){const m=/^(\s*(?:[·•→]\s*)?)([\s\S]*?)(\s*(?:[·•→]\s*)?)$/.exec(s),c=m[2];if(!c||!/[A-Za-zÀ-ú]/.test(c))return c.includes('º')?i18nOrd(s):s;return m[1]+i18nFrase(c)+m[3]}
+function i18nFrase(c){let r=I18N[c];if(r==null)r=I18N_UP[c];if(r!=null)return i18nOrd(r);
+ for(const [re,en] of I18N_PC){const m=re.exec(c);if(m)return i18nOrd(en.replace(/\{(\d)\}/g,(_,i)=>tr(m[+i+1])))}
+ for(const sep of [' · ',' • ',' → ',': ']){if(c.includes(sep))return c.split(sep).map(p=>p?i18nNucleo(p):p).join(sep)}
+ const p=/^([:(«"]+\s*)([\s\S]+?)(\s*[:)»".!?]*)$/.exec(c);   // pontuação nas pontas (": nome", "Recorde:")
+ if(p&&(p[1]||p[3])){const k=p[2];const t=I18N[k]!=null||I18N_UP[k]!=null?i18nFrase(k):null;if(t!=null)return p[1]+t+p[3]}
+ return i18nOrd(c)}
+function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)return r;
+ for(const [re,en] of I18N_HPC){const m=re.exec(h);if(m)return en.replace(/\{(\d)\}/g,(_,i)=>tr(m[+i+1]))}return h}
+// canvas: tudo o que é escrito (e medido, para o layout bater) passa pela tradução
+if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
+</script>
+<script>
+const VERSAO='06/12/2026 idiomas PT/EN';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -899,7 +1180,7 @@ const oc=document.createElement('canvas');let ox=oc.getContext('2d'),W,H,DPR;
 function tam(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;
  cv.width=oc.width=W*DPR;cv.height=oc.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);ox.setTransform(DPR,0,0,DPR,0,0)}
 addEventListener('resize',tam);
-const fmt=(n,c=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c});
+const fmt=(n,c=0)=>n.toLocaleString(LOCALE(),{minimumFractionDigits:c,maximumFractionDigits:c});
 function relogio(t){const s=Math.floor(t),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return[h,m,s%60].map(v=>String(v).padStart(2,'0')).join(':')}
 function txt(s,x,y,tf,cor,al='left',peso=800,it=true){ctx.font=(it?'italic ':'')+peso+' '+tf+'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
  ctx.fillStyle=cor;ctx.textAlign=al;ctx.fillText(s,x,y)}
@@ -1600,7 +1881,7 @@ function fimPedal(aband){if(S.pago)return;S.pago=true;S.fim=true;pausado=true;de
    if(km>CS.recLivre&&km>.5){xp+=ECO.xpRec;moedas+=ECO.moedaRec;CS.recLivre=+km.toFixed(2);rec=true;cqAdd('recLivre')}}
   xp=Math.round(xp);CS.moedas+=moedas;cqAdd('moedas',moedas);up=ganharXP(xp);CS.livres++;CS.kmTotal=+(CS.kmTotal+km).toFixed(2);csSalvar();
   if(S.moedasRun)L.push(['Moedas na pista','+'+S.moedasRun]);
-  L.push(['Moedas da pedalada','+'+moedas+(aband?' (encerrou: 80%)':'')],['XP',aband?'0 (encerrou)':'+'+xp+' ×'+String(pp.m).replace('.',',')]);
+  L.push(['Moedas da pedalada','+'+moedas+(aband?' (encerrou: 80%)':'')],['XP',aband?'0 (encerrou)':'+'+xp+' ×'+String(pp.m).replace('.',EN()?'.':',')]);
   if(rec)L.push(['NOVO RECORDE','+20 XP · +20 moedas']);
   if(up)L.push(['NÍVEL '+CS.nivel+'!','+'+up+' ponto'+(up>1?'s':'')+' de habilidade']);
   L.push(...cqFim({tipo:'livre'}));
@@ -1833,7 +2114,7 @@ document.getElementById('btCentral').onclick=()=>{somLiga();pedeNome(()=>abreCen
 document.getElementById('fimDeNovo').onclick=()=>{const m=MODO==='abertura'?'livre':MODO,ap=PROVA.aposta;novaDemo(false);if(m==='corrida'&&PROVA.tipo==='etapa'&&campAtivo()){comecar('corrida',{etapa:true});return}if(m==='rachao'||m==='corrida'){abreCentral('pedalar')}else comecar(m)};
 // COMPARTILHAR O RESULTADO (28/11): imagem 1080×1350 (cena do fim + logo + nome + números) e texto com o link do jogo
 const JOGO_URL='https://jezaoh.github.io/time-trial/';
-const SHARE_OK=/^(Distância|Tempo|Média|No vácuo|Etapa \d|Na etapa|Geral|GERAL FINAL|PATENTE NOVA)/;
+const SHARE_OK=/^(Distância|Tempo|Média|No vácuo|Etapa \d|Na etapa|Geral|GERAL FINAL|PATENTE NOVA|Distance|Time|Average|Drafting|Stage \d|Stage result|Overall|FINAL OVERALL|NEW RANK)/;   // 06/12: o #fimL fica em inglês na tela
 function shareDados(){const tit=document.getElementById('fimT').textContent,sub=document.getElementById('fimS').textContent;
  const L=[...document.querySelectorAll('#fimL > div')].map(d=>[d.children[0]?.textContent||'',d.children[1]?.textContent||'']).filter(([a])=>SHARE_OK.test(a)).slice(0,6);
  return{tit,sub,L}}
@@ -1861,7 +2142,7 @@ function shareImagem(D){const W=1080,H=1350,c=document.createElement('canvas');c
 function shareAviso(t){const a=document.getElementById('fimAviso');a.textContent=t;a.hidden=false;clearTimeout(shareAviso.t);shareAviso.t=setTimeout(()=>a.hidden=true,3500)}
 async function compartilhar(){if(trava('share'))return;const D=shareDados(),tt=meuTit();
  if(!LAB()){cqAdd('share');csSalvar();cqChecar(false,true)}
- const txt=`${meuNome()}${tt?' «'+tt.t+'»':''} no Time Trial: ${D.tit}${D.sub?' · '+D.sub:''}\n`+D.L.map(([a,b])=>`${a}: ${b}`).join('\n')+`\nBora pedalar: ${JOGO_URL}`;
+ const txt=`${meuNome()}${tt?' «'+tt.t+'»':''} ${EN()?'on Time Trial':'no Time Trial'}: ${D.tit}${D.sub?' · '+D.sub:''}\n`+D.L.map(([a,b])=>`${a}: ${b}`).join('\n')+`\n${EN()?"Let's ride":'Bora pedalar'}: ${JOGO_URL}`;
  let blob=null;try{blob=await new Promise(r=>shareImagem(D).toBlob(r,'image/png'))}catch(e){}
  const file=blob?new File([blob],'time-trial-resultado.png',{type:'image/png'}):null;
  try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});return}
@@ -2309,5 +2590,60 @@ document.addEventListener('visibilitychange',()=>{
  else{if(AC&&!INTRO.espera)AC.resume();ult=performance.now()}});
 function loop(t){const dt=Math.min(.05,(t-ult)/1000);ult=t;const gelo=pausado||tutCongelado();if(!gelo){passo(dt);cqTick(dt)}desenha(gelo?0:dt);tutTick(dt);somTick();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+</script>
+<script>
+// IDIOMA (06/12/2026) — parte 2: tela (DOM), escolha com bandeiras e opção em SOM E OPÇÕES.
+// Trocar de idioma salva e recarrega a página (a carreira está salva; só aparece fora da pedalada).
+function idiomaTroca(l){try{localStorage.setItem('tt_poly_lang',l)}catch(e){}if(l!==LANG)location.reload()}
+(function(){
+ // bandeiras desenhadas (emoji de bandeira não aparece no Windows)
+ const BR='<svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="2.5" fill="#1f9e48"/><path d="M15 2.6 27 10.5 15 18.4 3 10.5z" fill="#f7d417"/><circle cx="15" cy="10.5" r="4.6" fill="#22408c"/><path d="M10.6 9.6c3-.9 6.3-.5 8.9 1.1" stroke="#fff" stroke-width=".9" fill="none"/></svg>';
+ const US='<svg viewBox="0 0 30 21" aria-hidden="true"><defs><clipPath id="usc"><rect width="30" height="21" rx="2.5"/></clipPath></defs><g clip-path="url(#usc)"><rect width="30" height="21" fill="#fff"/>'+
+  [0,2,4,6,8,10,12].map(i=>`<rect y="${i*1.615}" width="30" height="1.615" fill="#c8202f"/>`).join('')+'<rect width="13" height="11.3" fill="#26387a"/>'+
+  [[2,2],[5,2],[8,2],[11,2],[3.5,4.2],[6.5,4.2],[9.5,4.2],[2,6.4],[5,6.4],[8,6.4],[11,6.4],[3.5,8.6],[6.5,8.6],[9.5,8.6]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".55" fill="#fff"/>`).join('')+'</g></svg>';
+ const st=document.createElement('style');st.textContent=
+  '#idioma{position:fixed;inset:0;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(14vh + env(safe-area-inset-bottom,0px));box-sizing:border-box;gap:18px;background:rgba(238,243,248,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:Poppins,system-ui,sans-serif;color:#1c2634}'+
+  '#idioma[hidden]{display:none}#idioma h2{margin:0;font:600 clamp(14px,2.2vw,18px) Poppins,system-ui,sans-serif;letter-spacing:.16em;text-align:center}'+
+  '#idioma .bands{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}'+
+  '.bandeira{display:flex;align-items:center;gap:12px;padding:14px 22px;border-radius:16px;border:2px solid rgba(28,38,52,.18);background:rgba(255,255,255,.85);color:#1c2634;font:700 16px Poppins,system-ui,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 6px 20px rgba(20,30,50,.12)}'+
+  '.bandeira svg{width:42px;height:29px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.25)}.bandeira.sug{border-color:#f5c518;box-shadow:0 0 0 3px rgba(245,197,24,.35),0 6px 20px rgba(20,30,50,.15)}'+
+  '#opIdioma{display:flex;align-items:center;justify-content:space-between;gap:10px}#opIdioma span{font-weight:600}#opIdioma .bands{display:flex;gap:8px}'+
+  '#opIdioma .bandeira{padding:7px 12px;font-size:12px;gap:8px;box-shadow:none;background:#1c2634;color:#f4f6f8;border-color:#3a4658}#opIdioma .bandeira svg{width:26px;height:18px}'+
+  '#opIdioma .bandeira[aria-pressed="true"]{border-color:#f5c518}';
+ document.head.appendChild(st);
+ const bt=(l,svg,n)=>`<button class="bandeira" type="button" data-lang="${l}">${svg}${n}</button>`;
+ // 1ª visita: escolha (o idioma do celular vem destacado e já aplicado)
+ if(!LANG_ESCOLHIDO){const d=document.createElement('div');d.id='idioma';
+  d.innerHTML='<h2>IDIOMA · LANGUAGE</h2><div class="bands">'+bt('pt',BR,'PORTUGUÊS')+bt('en',US,'ENGLISH')+'</div>';
+  d.querySelector(`[data-lang="${LANG_NAV}"]`).classList.add('sug');document.body.appendChild(d);
+  d.onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;const l=b.dataset.lang;
+   if(l!==LANG){idiomaTroca(l);return}
+   try{localStorage.setItem('tt_poly_lang',l)}catch(e){}d.hidden=true;
+   const t=document.getElementById('toque');if(t&&!t.classList.contains('fora'))t.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}))}}   // a escolha já vale como o "toque para começar"
+ // SOM E OPÇÕES: linha do idioma (só fora da pedalada, porque troca recarrega a página)
+ const card=document.querySelector('#opcoes .card'),ref=card&&card.querySelector('details');
+ if(card){const r=document.createElement('div');r.id='opIdioma';r.innerHTML='<span>Idioma / Language</span><div class="bands">'+bt('pt',BR,'PT')+bt('en',US,'EN')+'</div>';
+  card.insertBefore(r,ref);r.querySelectorAll('[data-lang]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.lang===LANG);b.onclick=()=>idiomaTroca(b.dataset.lang)});
+  const _ab=abreOpcoes;abreOpcoes=function(){_ab();r.hidden=MODO!=='abertura'};
+  document.getElementById('opcoesP').onclick=abreOpcoes;document.getElementById('cOpcoes').onclick=abreOpcoes}
+ if(!EN())return;
+ // ---- inglês: troca os textos que têm HTML dentro e liga o observador da tela ----
+ for(const p of TUT_P)for(const k of ['tit','txt','depois'])if(p[k])p[k]=trHTML(tr(p[k]));
+ for(const k in DICAS)DICAS[k]=trHTML(DICAS[k]);
+ document.querySelectorAll('#opcoes li, #central h1').forEach(e=>{const h=trHTML(e.innerHTML.trim());if(h!==e.innerHTML.trim())e.innerHTML=h});
+ {const _c=confirmar;confirmar=function(t,x,f){_c(t,trHTML(x),f)}}
+ {const _d=dicaMostra;dicaMostra=function(h,ms){_d(trHTML(h),ms)}}
+ const PULA=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT']),gm=e=>e.closest&&e.closest('#painel,#build');
+ const LAST=new WeakMap();
+ const noTxt=n=>{const d=n.data;if(LAST.get(n)===d)return;const p=n.parentElement;if(!p||PULA.has(p.tagName)||gm(p)){LAST.set(n,d);return}
+  const t=tr(d);LAST.set(n,t);if(t!==d)n.data=t};
+ const anda=r=>{if(r.nodeType===3){noTxt(r);return}if(r.nodeType!==1||PULA.has(r.tagName)||gm(r))return;
+  const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())noTxt(n);
+  if(r.matches&&r.matches('[placeholder]'))r.placeholder=tr(r.placeholder);r.querySelectorAll&&r.querySelectorAll('[placeholder],[aria-label]').forEach(e=>{
+   if(e.placeholder)e.placeholder=tr(e.placeholder);const a=e.getAttribute('aria-label');if(a)e.setAttribute('aria-label',tr(a))})};
+ anda(document.body);
+ new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')noTxt(m.target);else m.addedNodes.forEach(anda)}})
+  .observe(document.body,{subtree:true,childList:true,characterData:true});
+})();
 </script>
 </body></html>
