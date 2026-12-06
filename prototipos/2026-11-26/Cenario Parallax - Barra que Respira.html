@@ -181,6 +181,8 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
 #central.desliza{transition:transform .34s cubic-bezier(.2,.9,.3,1)}
 #cv.desliza{transition:transform .34s cubic-bezier(.2,.9,.3,1)}
 .swHint{flex-basis:100%;text-align:center;font:600 11px Poppins,system-ui,sans-serif;letter-spacing:.22em;color:#fff;opacity:.8;animation:swPisca 2.4s ease-in-out infinite}
+.assina{flex-basis:100%;text-align:center;font:500 10px Poppins,system-ui,sans-serif;letter-spacing:.18em;color:#fff;opacity:.55;margin-top:-8px}
+.assina2{margin:14px 0 0;text-align:center;font-size:11px;letter-spacing:.12em;color:var(--dim)}
 @keyframes swPisca{0%,100%{opacity:.35;transform:translateX(0)}50%{opacity:.9;transform:translateX(-8px)}}
 details.info summary{list-style:none;cursor:pointer;color:var(--acc);font:italic 800 12px system-ui,sans-serif;letter-spacing:.06em;display:inline-block;padding:2px 0}
 details.info summary::-webkit-details-marker{display:none}details.info[open] summary{opacity:.6}details.info p{margin-top:4px}
@@ -265,6 +267,7 @@ details.info summary::-webkit-details-marker{display:none}details.info[open] sum
  <button class="lp" id="btPedalar" type="button">PEDALAR AGORA</button>
  <button class="lp sec" id="btCentral" type="button">CENTRAL</button>
  <span class="swHint">ARRASTE PARA O LADO ‹</span>
+ <span class="assina">um jogo de Jefferson Pires</span>
 </div>
 
 <section id="central" hidden aria-label="Central do Ciclista">
@@ -347,6 +350,7 @@ details.info summary::-webkit-details-marker{display:none}details.info[open] sum
  <button class="lp sec peq" id="opTut" type="button">REVER TUTORIAL</button>
  <button class="lp sec peq" id="zerar" type="button">ZERAR CARREIRA</button>
  <button class="lp peq" id="opFechar" type="button">FECHAR</button>
+ <p class="assina2">TIME TRIAL · JEFFERSON PIRES</p>
 </div></div>
 
 <aside id="build" hidden>
@@ -381,7 +385,7 @@ const I18N={
  // abertura, Central, botões
  'CARREGANDO':'LOADING','TOQUE PARA COMEÇAR':'TAP TO START','PEDALAR AGORA':'RIDE NOW','CENTRAL':'HUB','ARRASTE PARA O LADO ‹':'SWIPE ‹',
  'PEDALAR':'RIDE','HABILIDADES':'SKILLS','LOJA':'SHOP','GARAGEM':'GARAGE','CONQUISTAS':'ACHIEVEMENTS','HISTÓRICO':'HISTORY',
- 'VOLTAR':'BACK','SOM E OPÇÕES':'SOUND & OPTIONS','COMPARTILHAR':'SHARE','DETALHES':'DETAILS','FECHAR DETALHES':'CLOSE DETAILS',
+ 'VOLTAR':'BACK','SOM E OPÇÕES':'SOUND & OPTIONS','um jogo de Jefferson Pires':'a game by Jefferson Pires','COMPARTILHAR':'SHARE','DETALHES':'DETAILS','FECHAR DETALHES':'CLOSE DETAILS',
  'CONTINUAR':'CONTINUE','ENCERRAR PEDALADA':'END RIDE','REINICIAR':'RESTART','AJUSTES':'SETTINGS','VOLTAR AO INÍCIO':'BACK TO START',
  'TELA CHEIA':'FULL SCREEN','SAIR DA TELA CHEIA':'EXIT FULL SCREEN','TELA CHEIA (não suportado)':'FULL SCREEN (not supported)',
  'PAUSA':'PAUSED','CAMPEÃO!':'CHAMPION!','COMPRAR?':'BUY?','CANCELAR':'CANCEL','COMPRAR':'BUY','FECHAR':'CLOSE','OK':'OK',
@@ -646,7 +650,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='06/12/2026 idiomas PT/EN';
+const VERSAO='06/12/2026 assinatura Jefferson Pires';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
