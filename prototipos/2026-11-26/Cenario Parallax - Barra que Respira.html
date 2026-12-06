@@ -368,7 +368,7 @@ details.info summary::-webkit-details-marker{display:none}details.info[open] sum
 </aside>
 
 <script>
-const VERSAO='06/12/2026 menus suaves, fim limpo, histórico, tutorial';
+const VERSAO='06/12/2026 menus + caminhão até 3 bananas';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -531,7 +531,7 @@ const SAVE='tt_poly_v1';
 const ECO={xpKm:.6,xpVac:.5,xpRec:20,moedaKm:.35,moedaVac:.2,moedaRec:20,aband:.8,   // Pedal Livre (livre.js: LIV)
  ftp0:180,ftpNivel:6.5,ftpMotor:4,peso:75,maxAtr:10,nivelMax:25,                     // carreira.js: CAR
  bolso:{agua:5,iso:5,banana:3,gel:3,azul:1},cars:2,                                  // 02/12: 2 caramanholas de 5 goles (água grátis, iso = garrafa comprada); bolso até 3 de cada
- caminhao:{prim:[6,12],prox:[25,40],ritmo:1.05,vac:.5,encher:5,tempo:16},
+ caminhao:{prim:[6,12],prox:[25,40],ritmo:1.05,vac:.5,encher:5,tempo:80,longe:6,bananas:3},   // 06/12 (dono): no vácuo ele não vai embora; até 3 bananas; sai se você ficar 6 s longe
  moedasPista:{prim:[.5,1.2],prox:[6,10]},
  // Rachão (aposta) e Corrida (patente) — carreira.js antigo
  prova:{xpKm:1,xpRec:15,rachaoKm:1,xpPos:[150,100,75,45,45,45,30,30,30,30,20,20,20,20,20],pos:[50,35,25,15,15,15,10,10,10,10,6,6,6,6,6],
@@ -1230,11 +1230,11 @@ function eventosPasso(dt){S.vac=0;if(MODO==='abertura'||!EV||!CAMV.sk||S.fim)ret
    if(c.fase==='passa'){c.v=Math.max(vT,S.v+16/3.6);if(rx>bx+170*q)c.fase='segue'}
    else if(c.fase==='segue'||c.fase==='joga'){c.v=g<40*q?Math.max(vT,S.v+1.5/3.6):c.v+(vT-c.v)*Math.min(1,dt*1.5);c.t+=dt;   // não deixa passar
     c.perto=g>-420*q&&g<330*q;
-    if(c.fase==='segue'){if(c.perto)c.cheio+=dt/C.encher;else c.cheio=Math.max(0,c.cheio-dt/14);
-     if(c.cheio>=1){c.fase='joga';c.jt=0}else if(c.t>C.tempo)c.fase='vai'}
+    if(c.fase==='segue'){if(c.perto){c.cheio+=dt/C.encher;c.longe=0}else{c.cheio=Math.max(0,c.cheio-dt/14);c.longe=(c.longe||0)+dt}
+     if(c.cheio>=1){c.fase='joga';c.jt=0}else if(c.longe>C.longe||c.t>C.tempo)c.fase='vai'}   // só vai embora se você largou a roda (ou depois de 80 s)
     else{c.jt+=dt;   // o macaco só aparece agora: sobe das bananas, joga e volta
      if(c.jt>=.35&&!EV.pulo&&!c.jogou){c.jogou=true;EV.pulo={t:0};som('macaco')}
-     if(c.jt>=1.4)c.fase='vai'}}
+     if(c.jt>=1.4){c.nBan=(c.nBan||0)+1;if(c.nBan>=C.bananas)c.fase='vai';else{c.fase='segue';c.cheio=0;c.jogou=false;c.longe=0}}}}   // continuou colado: barra de novo
    else c.v+=2.5*dt;
    c.mac=clamp(c.mac+(c.fase==='joga'&&c.jt<1.1?dt*4:-dt*3),0,1);
    c.barA=clamp((c.barA||0)+(c.fase==='segue'&&c.perto?dt*5:-dt*4),0,1);   // 28/11: a barra só aparece com você na roda do caminhão
