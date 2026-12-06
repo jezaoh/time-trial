@@ -167,14 +167,107 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
  -webkit-tap-highlight-color:transparent;user-select:none}
 #toque.fora{opacity:0;pointer-events:none;animation:none;transition:opacity .4s}
 @keyframes pisca{50%{opacity:.35}}
+
+/* 06/12: UI mais suave e satisfatória — botões com mola, PEDALAR respirando, cartões entram em sequência, arrastar entre telas */
+.lp,.chip,.mais,.aba,.bt,.nomeBt{transition:transform .34s cubic-bezier(.3,1.8,.5,1),filter .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.lp:active:not(:disabled),.chip:active:not(:disabled),.mais:active:not(:disabled),.aba:active,.bt:active,.nomeBt:active{transform:scale(.92);transition-duration:.06s}
+#btPedalar:not(:disabled),#fimDeNovo,#bdVai{animation:respira 2.6s ease-in-out infinite}
+#btPedalar:active,#fimDeNovo:active,#bdVai:active{animation:none;transform:scale(.92)}
+@keyframes respira{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.05);filter:brightness(1.13)}}
+#conteudo.entra>.card{animation:cardEntra .5s cubic-bezier(.2,1.25,.4,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes cardEntra{from{opacity:0;transform:translateY(18px) scale(.97)}}
+#central.semAnim{animation:none!important}#central.arrasta{transition:none}
+#inicio,#inicio *{touch-action:none}
+#central.desliza{transition:transform .34s cubic-bezier(.2,.9,.3,1)}
+#cv.desliza{transition:transform .34s cubic-bezier(.2,.9,.3,1)}
+.swHint{flex-basis:100%;text-align:center;font:600 11px Poppins,system-ui,sans-serif;letter-spacing:.22em;color:#fff;opacity:.8;animation:swPisca 2.4s ease-in-out infinite}
+@keyframes swPisca{0%,100%{opacity:.35;transform:translateX(0)}50%{opacity:.9;transform:translateX(-8px)}}
+details.info summary{list-style:none;cursor:pointer;color:var(--acc);font:italic 800 12px system-ui,sans-serif;letter-spacing:.06em;display:inline-block;padding:2px 0}
+details.info summary::-webkit-details-marker{display:none}details.info[open] summary{opacity:.6}details.info p{margin-top:4px}
+/* 06/12: tela de fim em camadas (números grandes → ganhos contando → destaques → conquistas uma de cada vez; o resto em DETALHES) */
+#fimL{display:none}
+#fim .card{gap:12px;text-align:center;align-items:stretch}
+#fimS{margin:-4px 0 0;color:var(--dim)}
+.fvStats{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:8px}
+.fvStats div{display:flex;flex-direction:column;align-items:center;gap:2px;animation:chipPop .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i,0)*90ms + .15s)}
+.fvStats b{font:italic 900 clamp(18px,4.4vw,28px) system-ui,sans-serif;color:#fff;line-height:1.05;white-space:nowrap}
+.fvStats b.lg{font-size:clamp(15px,3.4vw,22px)}
+.fvStats span{font:600 10px Poppins,system-ui,sans-serif;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.fvStats small{font:italic 800 10px system-ui,sans-serif;color:var(--acc);letter-spacing:.04em}
+.fvGanho{display:flex;gap:22px;justify-content:center;align-items:center;font:italic 900 24px system-ui,sans-serif}
+.fvGanho span{display:flex;gap:7px;align-items:center}.fvGanho .xpN{color:#8fd3ff}.fvGanho .xpN small{font-size:14px}
+.fvNivel{display:flex;gap:10px;align-items:center;font:italic 800 13px system-ui,sans-serif;color:var(--dim)}
+.fvNivel .xp{flex:1}.fvNivel b{color:var(--fg)}.fvNivel.sobe b{color:var(--acc);animation:chipPop .5s cubic-bezier(.2,1.8,.4,1)}
+.fvChips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.fvChips:empty{display:none}
+.fvChips span{background:var(--acc);color:#1c2634;font:italic 900 12px system-ui,sans-serif;letter-spacing:.04em;padding:5px 12px;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);animation:chipPop .55s cubic-bezier(.2,1.7,.4,1) both;animation-delay:calc(var(--i,0)*120ms + 1.3s)}
+.fvChips span.farm{background:#2c5a3a;color:#fff}
+@keyframes chipPop{from{opacity:0;transform:scale(.5)}}
+.fvCq{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0}
+.fvCqCard{display:flex;gap:10px;align-items:center;text-align:left;background:rgba(255,255,255,.08);border-left:4px solid var(--c);padding:8px 14px;border-radius:8px;animation:cqIn .5s cubic-bezier(.2,1.4,.4,1) both}
+.fvCqCard i{font-style:normal;font-size:22px}.fvCqCard b{display:block;font:italic 800 14px system-ui,sans-serif;color:var(--c)}.fvCqCard span{font-size:12px;color:var(--dim)}
+.fvCqCard.sai{animation:cqOut .3s ease-in both}
+@keyframes cqIn{from{opacity:0;transform:translateY(14px) scale(.9)}}@keyframes cqOut{to{opacity:0;transform:translateY(-10px) scale(.95)}}
+.fvCqRes{border:0;background:none;cursor:pointer;color:var(--acc);font:italic 800 13px system-ui,sans-serif;letter-spacing:.04em;animation:chipPop .4s ease-out both}
+.fvRows{text-align:left}.fvRows div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid #2c3644}.fvRows div b{color:var(--acc);text-align:right}
+.fvRows h3{margin:10px 0 2px;font:italic 900 15px system-ui,sans-serif}
+#fvDet{display:none}#fvDet.on{display:block;animation:tlFade .3s ease-out both}
+#fim .linha{justify-content:center}
+/* HISTÓRICO (aba da Central) */
+.hRun{cursor:pointer}.hRun .hDet{display:none}.hRun.on .hDet{display:block}.hRun .fvStats div{animation:none}
+.hRun .hMais{color:var(--dim);font:600 10px Poppins,system-ui,sans-serif;letter-spacing:.14em;text-align:center}.hRun.on .hMais{display:none}
+.hGanho{display:flex;gap:14px;flex-wrap:wrap;font:italic 800 13px system-ui,sans-serif;color:var(--dim)}.hGanho b{color:var(--acc)}
+.meta .xp{height:8px}
+/* TUTORIAL da 1ª vez: escurece, acende o que importa e espera a ação */
+#tut{position:fixed;inset:0;z-index:20;pointer-events:none}#tut[hidden]{display:none}
+#tut.toca{pointer-events:auto;cursor:pointer}
+#tutLuz{position:absolute;border-radius:50%;box-shadow:0 0 0 200vmax rgba(4,8,16,.62);transition:left .45s cubic-bezier(.2,1,.3,1),top .45s cubic-bezier(.2,1,.3,1),width .45s,height .45s,border-radius .45s,box-shadow .45s,opacity .3s}
+#tutLuz::after{content:'';position:absolute;inset:-6px;border-radius:inherit;border:3px solid var(--acc);animation:tutAnel 1.4s ease-out infinite}
+#tutLuz.off{opacity:0}
+@keyframes tutAnel{from{transform:scale(.92);opacity:1}to{transform:scale(1.3);opacity:0}}
+#tutBox{position:absolute;box-sizing:border-box;width:min(380px,86vw);background:#fff;color:#1c2634;padding:12px 16px 10px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);
+ font:600 14px/1.4 Poppins,system-ui,sans-serif;transition:left .45s cubic-bezier(.2,1,.3,1),top .45s cubic-bezier(.2,1,.3,1),opacity .3s}
+#tutBox.off{opacity:0}#tutBox.novo{animation:tlSobe .45s cubic-bezier(.2,1.3,.4,1) both}
+#tutBox b{display:block;font:italic 900 18px system-ui,sans-serif;letter-spacing:.03em;margin-bottom:2px}
+#tutBox em{font-style:normal;color:#d9a20a;font-weight:700}
+#tutBox small{display:block;margin-top:6px;font:800 10px system-ui,sans-serif;letter-spacing:.16em;color:#8a96a3;animation:pisca 1.6s ease-in-out infinite}
+#tutPula{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));pointer-events:auto;border:0;cursor:pointer;
+ background:rgba(255,255,255,.18);color:#fff;font:800 11px system-ui,sans-serif;letter-spacing:.14em;padding:8px 14px;border-radius:999px}
+#tutDedo{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:0 0 0 6px rgba(255,255,255,.25);pointer-events:none;transition:left .45s,top .45s}
+#tutDedo.off{display:none}#tutDedo.toca{animation:tutToca 1.1s ease-in-out infinite}#tutDedo.segura{animation:tutSegura 1.8s ease-in-out infinite}
+@keyframes tutToca{0%,100%{transform:scale(1);opacity:.9}40%{transform:scale(.6);opacity:1}60%{transform:scale(.6)}}
+@keyframes tutSegura{0%{transform:scale(1);opacity:.9}25%,75%{transform:scale(.62);opacity:1;box-shadow:0 0 0 18px rgba(245,197,24,.35)}100%{transform:scale(1);opacity:.9}}
+#dica{position:fixed;left:50%;top:calc(16% + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:5;max-width:min(440px,90vw);box-sizing:border-box;background:rgba(255,255,255,.96);color:#1c2634;
+ padding:10px 18px;border-radius:16px;font:600 13px/1.4 Poppins,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;animation:tlSobe .45s cubic-bezier(.2,1.3,.4,1) both;text-align:center}
+#dica[hidden]{display:none}#dica b{font:italic 900 13px system-ui,sans-serif;letter-spacing:.06em;color:#d9a20a}
+/* CARREGANDO: ciclista pedalando enquanto as imagens chegam */
+#carga{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(#9fd3ee,#e6f3f7 70%);color:#1c2634;transition:opacity .6s}
+#carga.fora{opacity:0;pointer-events:none}
+#carga svg{width:min(220px,46vw);height:auto;overflow:visible}
+#carga .rd{transform-box:fill-box;transform-origin:center;animation:gira .7s linear infinite}
+#carga .pd{transform-box:view-box;transform-origin:96px 74px;animation:gira 1.1s linear infinite}
+#carga .tr{stroke-dasharray:14 12;animation:estrada .5s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}@keyframes estrada{to{stroke-dashoffset:26}}
+#carga b{font:italic 900 16px system-ui,sans-serif;letter-spacing:.18em}
+#carga .cBar{width:min(220px,46vw);height:6px;border-radius:3px;background:rgba(28,38,52,.15);overflow:hidden}#carga .cBar i{display:block;height:100%;width:0;background:#f5c518;transition:width .3s}
 </style></head><body>
 
 <canvas id="cv"></canvas>
+<div id="carga" role="status" aria-label="Carregando"><svg viewBox="0 0 200 110" aria-hidden="true">
+ <line class="tr" x1="0" y1="104" x2="200" y2="104" stroke="#1c2634" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+ <g class="rd"><circle cx="52" cy="76" r="26" fill="none" stroke="#1c2634" stroke-width="5"/><path d="M52 50v52M26 76h52M34 58l36 36M70 58l-36 36" stroke="#1c2634" stroke-width="1.5" opacity=".5"/></g>
+ <g class="rd"><circle cx="146" cy="76" r="26" fill="none" stroke="#1c2634" stroke-width="5"/><path d="M146 50v52M120 76h52M128 58l36 36M164 58l-36 36" stroke="#1c2634" stroke-width="1.5" opacity=".5"/></g>
+ <path d="M52 76 L96 74 L82 40 M96 74 L132 42 L146 76 M82 40 L132 42 M126 30 L132 42" fill="none" stroke="#f5c518" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M76 36h14" stroke="#1c2634" stroke-width="5" stroke-linecap="round"/><path d="M122 30h12" stroke="#1c2634" stroke-width="4" stroke-linecap="round"/>
+ <path d="M84 34 L112 16 L128 28" fill="none" stroke="#1c2634" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="118" cy="8" r="7" fill="#1c2634"/>
+ <g class="pd"><path d="M96 74 L96 60" stroke="#1c2634" stroke-width="4" stroke-linecap="round"/><path d="M96 74 L96 88" stroke="#1c2634" stroke-width="4" stroke-linecap="round"/></g>
+ </svg><b>CARREGANDO</b><div class="cBar"><i id="cargaP"></i></div></div>
 
 <div id="toque">TOQUE PARA COMEÇAR</div>
 <div id="inicio" class="fora">
  <button class="lp" id="btPedalar" type="button">PEDALAR AGORA</button>
  <button class="lp sec" id="btCentral" type="button">CENTRAL</button>
+ <span class="swHint">ARRASTE PARA O LADO ‹</span>
 </div>
 
 <section id="central" hidden aria-label="Central do Ciclista">
@@ -187,6 +280,7 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
   <button class="aba" role="tab" data-aba="loja" type="button">LOJA</button>
   <button class="aba" role="tab" data-aba="garagem" type="button">GARAGEM</button>
   <button class="aba" role="tab" data-aba="conq" type="button">CONQUISTAS</button>
+  <button class="aba" role="tab" data-aba="hist" type="button">HISTÓRICO</button>
  </nav>
  <div id="conteudo"></div>
  <footer><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="lp sec peq" id="cVoltar" type="button">VOLTAR</button>
@@ -198,10 +292,11 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
 </section>
 
 <div id="fim" hidden><div class="card">
- <h2 id="fimT">QUEBROU</h2><p id="fimS"></p><div id="fimL"></div>
- <div class="linha"><button class="lp peq" id="fimDeNovo" type="button">PEDALAR DE NOVO</button>
-  <button class="lp sec peq" id="fimCentral" type="button">CENTRAL</button>
-  <button class="lp sec peq" id="fimShare" type="button">COMPARTILHAR</button></div>
+ <h2 id="fimT">QUEBROU</h2><p id="fimS"></p><div id="fimL"></div><div id="fimV"></div>
+ <div class="linha"><button class="lp peq" id="fimDeNovo" type="button">PEDALAR DE NOVO</button></div>
+ <div class="linha"><button class="lp sec peq" id="fimCentral" type="button">CENTRAL</button>
+  <button class="lp sec peq" id="fimShare" type="button">COMPARTILHAR</button>
+  <button class="lp sec peq" id="fimDet" type="button">DETALHES</button></div>
  <p id="fimAviso" style="margin:6px 0 0;color:var(--acc);font-size:13px" hidden></p>
 </div></div>
 
@@ -230,7 +325,10 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
 <div id="bolsoDlg" hidden><div class="card"><h3>O QUE VOCÊ VAI LEVAR</h3><p class="sub" id="bdSub"></p>
  <div class="bdSec"><b>CARAMANHOLAS</b><div class="bdLinha" id="bdCars"></div></div>
  <div class="bdSec"><b>BOLSO</b><div class="bdLinha" id="bdBolso"></div></div>
- <div class="linha" style="justify-content:center"><button class="lp sec peq" id="bdVolta" type="button">VOLTAR</button><button class="lp peq" id="bdVai" type="button">PEDALAR</button></div></div></div>
+ <p class="sub" id="bdFarm" hidden>Bolso vazio = tudo o que você pegar na estrada (banana do macaco, gel do furgão) fica no seu estoque. Bolso cheio (3) = vale na hora.</p>
+ <div class="linha" style="justify-content:center"><button class="lp sec peq" id="bdVolta" type="button">VOLTAR</button><button class="lp sec peq" id="bdNada" type="button" hidden>IR SEM NADA</button><button class="lp peq" id="bdVai" type="button">PEDALAR</button></div></div></div>
+<div id="tut" hidden><div id="tutLuz"></div><div id="tutDedo" class="off"></div><div id="tutBox"></div><button id="tutPula" type="button">PULAR TUTORIAL</button></div>
+<div id="dica" hidden role="status"></div>
 <div id="nomeDlg" hidden><div class="card"><h3>SEU NOME</h3><p>Aparece nas classificações. Dá para trocar depois tocando nele na Central.</p>
  <input id="nomeIn" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SEU NOME">
  <div class="linha" style="justify-content:flex-end"><button class="lp sec peq" id="nomeNao" type="button">CANCELAR</button><button class="lp peq" id="nomeOk" type="button">OK</button></div></div></div>
@@ -249,6 +347,7 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
   <li><b>Caminhão de banana</b>: fique no vácuo até a barra encher e o macaco joga uma banana.</li>
   <li><b>Torcedor</b>: passe perto e ganhe água. <b>Furgão do raio</b>: derruba um gel, passe por cima e ele vai para os seus itens.</li>
  </ul></details>
+ <button class="lp sec peq" id="opTut" type="button">REVER TUTORIAL</button>
  <button class="lp sec peq" id="zerar" type="button">ZERAR CARREIRA</button>
  <button class="lp peq" id="opFechar" type="button">FECHAR</button>
 </div></div>
@@ -269,7 +368,7 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
 </aside>
 
 <script>
-const VERSAO='06/12/2026 câmera do dono (zoom 1,15)';
+const VERSAO='06/12/2026 menus suaves, fim limpo, histórico, tutorial';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -281,7 +380,7 @@ const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazi
  nvSprint:8,nvFolego:6,nvRec:7,nvEsc:5,
  aguaQ:5,aguaFad:2,aguaSeg:2,isoQ:5,isoFad:5,isoSta:5,bananaQ:2,bananaFad:6,bananaSta:5,gelQ:5,gelFrac:10,
  cdAgua:3,cdIso:4,cdBanana:6,cdGel:8,cdAzul:8,
- som:1,musica:1,efeitos:.8,lab:1};   // lab: só GM (?gm=1): build e itens dos ajustes
+ som:1,musica:1,efeitos:.8,eco:1,lab:1};   // lab: só GM (?gm=1): build e itens dos ajustes
 const P=Object.assign({},PADRAO);
 const SLB=[
  ['ftp','Motor: FTP (W)',120,400,1,'Sua força de 1 hora. Tudo é medido em % dela.'],
@@ -357,11 +456,12 @@ const SL=[
  ['SOM'],
  ['som','Som ligado',0,1,1,'0 = mudo.'],
  ['musica','Volume da música',0,1,.05,''],
- ['efeitos','Volume dos efeitos',0,1,.05,'Pedalada, roda livre e itens.']];
+ ['efeitos','Volume dos efeitos',0,1,.05,'Pedalada, roda livre e itens.'],
+ ['eco','Eco dos sons do menu',0,2,.05,'Quanto de eco/reverb nos sons de interface, bônus e moedas (1 = padrão).']];
 // ---------------------------------------------------------------------------------------------
 // Imagens: camadas da arte (todas 3344×941, alinhadas e emendáveis) + sprite pedalando (17 quadros 320×292)
 const IW=3344,IH=941,FW=320,FH=292,NQ=17,PE=284; // PE = linha do pneu no quadro
-const carrega=s=>{const i=new Image();i.src=encodeURI(s);return i};
+const CARGA=[];const carrega=s=>{const i=new Image();i.src=encodeURI(s);CARGA.push(i);return i};   // 06/12: CARGA = imagens para a tela de carregamento
 // fundo em parallax (f = horizontal, nev = neblina, fv = quanto desce quando você sobe); estrada e morro da frente são desenhados em código
 const CAM=[['02-montanhas-distantes',.06,.30,.03],['03-montanhas-intermediarias',.14,.20,.06],['04-colinas-distantes',.28,.10,.1],
  ['05-campo-e-arvores',.45,0,.16]].map(([n,f,nev,fv])=>({img:carrega('cenario-parallax/'+n+'.png'),f,nev,fv}));
@@ -454,10 +554,11 @@ const ATR=[{k:'motor',n:'MOTOR',d:'+4 W de FTP por ponto (cada nível do ciclist
  {k:'escalada',n:'ESCALADA',d:'−1 kg por ponto: sobe melhor.'},
  {k:'sprint',n:'SPRINT',d:'+40 W de pico por ponto.'}];
 function csNovo(){return{v:1,nivel:1,xp:0,pontos:1,moedas:0,inv:{banana:0,gel:0,iso:0,azul:0},sk:{motor:0,folego:0,recup:0,escalada:0,sprint:0},
- recLivre:0,livres:0,kmTotal:0,cq:{},conq:{},camp:null,etapas:0,gar:{tem:{},uso:{}},nome:'',pat:0,rec:{},melhorPos:{},treinos:0,corridas:0,vitorias:0,aposta:100,rachaoKm:30,titulo:'',bolso:null,crKm:50,crRec:{},crs:0,dias:{ult:'',seq:0,max:0,dom:{}}}}
+ recLivre:0,livres:0,kmTotal:0,cq:{},conq:{},camp:null,etapas:0,gar:{tem:{},uso:{}},nome:'',pat:0,rec:{},melhorPos:{},treinos:0,corridas:0,vitorias:0,aposta:100,rachaoKm:30,titulo:'',bolso:null,crKm:50,crRec:{},crs:0,dias:{ult:'',seq:0,max:0,dom:{}},hist:[],tut:0,dicas:{},meta:null}}
 // campos novos entram com o padrão de csNovo (saves antigos continuam valendo)
 function csLer(){const n=csNovo();try{const j=JSON.parse(localStorage.getItem(SAVE)||'null');
- if(j&&j.v===1){Object.assign(n,j);n.inv=Object.assign(csNovo().inv,j.inv);n.gar=Object.assign({tem:{},uso:{}},j.gar);n.cq=n.cq||{};n.conq=n.conq||{};n.sk=Object.assign(csNovo().sk,j.sk);n.rec=n.rec||{};n.melhorPos=n.melhorPos||{};n.dias=Object.assign(csNovo().dias,j.dias);n.dias.dom=n.dias.dom||{}}}catch(e){}return n}
+ if(j&&j.v===1){Object.assign(n,j);n.inv=Object.assign(csNovo().inv,j.inv);n.gar=Object.assign({tem:{},uso:{}},j.gar);n.cq=n.cq||{};n.conq=n.conq||{};n.sk=Object.assign(csNovo().sk,j.sk);n.rec=n.rec||{};n.melhorPos=n.melhorPos||{};n.dias=Object.assign(csNovo().dias,j.dias);n.dias.dom=n.dias.dom||{};n.hist=Array.isArray(j.hist)?j.hist:[];n.dicas=n.dicas||{};
+  if(j.tut==null&&(j.livres>0||j.nivel>1||j.corridas>0||j.treinos>0))n.tut=1}}catch(e){}return n}   // 06/12: quem já jogava não ganha o tutorial à força
 function csSalvar(){try{localStorage.setItem(SAVE,JSON.stringify(CS))}catch(e){}}
 let CS=csLer();
 const meuNome=()=>CS.nome||'VOCÊ';
@@ -1145,11 +1246,11 @@ function eventosPasso(dt){S.vac=0;if(MODO==='abertura'||!EV||!CAMV.sk||S.fim)ret
   if((c.fase==='vai'||c.tipo==='furgao')&&!EV.pulo&&rx>W+80)EV.cam=null}
  if(EV.pulo){EV.pulo.t+=dt;if(EV.pulo.t>=.75){EV.pulo=null;if(!LAB()){cqAdd('macaco');csSalvar()}
   if(S.it.banana>=ECO.bolso.banana){efeitoItem('banana');S.brilho=S.t;S.msg={t:S.t,txt:'BANANA DO MACACO: USOU NA HORA!'}}   // 02/12: bolso cheio = vale na hora
-  else{S.it.banana++;if(!LAB()){CS.inv.banana++;csSalvar()}S.msg={t:S.t,txt:'+1 BANANA DO MACACO!'}}som('bonus')}}
+  else{S.it.banana++;tutPegou('banana');if(!LAB()){CS.inv.banana++;csSalvar()}S.msg={t:S.t,txt:'+1 BANANA DO MACACO!'}}som('bonus')}}
  // gel do furgão: cai no asfalto; passou por cima, vai para os seus itens (como no jogo antigo)
  for(const e of EV.energ){e.t+=dt;const x=bx+(e.d-S.x)*sk;if(!e.ok&&e.t>.8&&x<bx+cw*.35&&x>bx-cw*.45){e.ok=true;if(!LAB()){cqAdd('furgao');csSalvar()}
   if(S.it.gel>=ECO.bolso.gel){efeitoItem('gel');S.brilho=S.t;S.msg={t:S.t,txt:'GEL DO FURGÃO: USOU NA HORA!'}}
-  else{S.it.gel++;if(!LAB()){CS.inv.gel++;csSalvar()}S.msg={t:S.t,txt:'+1 GEL NO BOLSO!'}}som('bonus')}}
+  else{S.it.gel++;tutPegou('gel');if(!LAB()){CS.inv.gel++;csSalvar()}S.msg={t:S.t,txt:'+1 GEL NO BOLSO!'}}som('bonus')}}
  EV.energ=EV.energ.filter(e=>!e.ok&&bx+(e.d-S.x)*sk>-60);
  // torcedor com água: garrafa com espaço = +1 gole; cheia = bebe ali mesmo
  if(S.x>=EV.proxTorc){EV.torcs.push({d:S.x+(W-bx+120*q)/sk,ok:false,fase:Math.random()*6});EV.proxTorc=S.x+mr(9,15)*(1+km/30)*1000}
@@ -1255,7 +1356,7 @@ function desenhaChegada(sk,bx,yT,RT,cw){if(MODO!=='rachao'&&MODO!=='corrida'&&MO
 // ---------------------------------------------------------------------------------------------
 // HUD (28/11, no layout do exemplo do dono): topo = pausa+relógio, km+progresso, próximos 10 km, rampa;
 // base central = painel de números + barra; direita = % e watts sobre o botão; esquerda = só os itens que você tem.
-let botPausa={x:0,y:0,w:0,h:0},botRaio={x:0,y:0,r:0},botItens=[];
+let botPausa={x:0,y:0,w:0,h:0},botRaio={x:0,y:0,r:0},botItens=[],HUDR={};   // HUDR: onde estão barra e rampa (o tutorial acende)
 function hud(u){
  // 02/12 (dono): HUD minimalista no estilo do exemplo dele — sem caixas, textos com sombra, tudo centralizado; botão do polegar como antes
  const F=FTPv(),kmh=S.v*3.6,m=22*u+10,tp=S.t-S.t0,media=tp>0?S.soma/tp:0,corr=MODO==='rachao'||MODO==='corrida',SH='rgba(0,0,0,.42)';
@@ -1287,7 +1388,7 @@ function hud(u){
  txt('+'+fmt(S.ganho,0)+' m',W-m,m+fR*.8+fR*1.35,fR,'#fff','right',800);
  ctx.font='italic 800 '+fR+'px system-ui,sans-serif';
  const mw=Math.max(ctx.measureText('+00,0%').width,ctx.measureText('+'+fmt(S.ganho,0)+' m').width);
- montanha(W-m-mw-34*u,m+fR*.5,40*u,'#fff');montanha(W-m-mw-34*u,m+fR*.5+fR*1.35,40*u,'#fff');
+ montanha(W-m-mw-34*u,m+fR*.5,40*u,'#fff');montanha(W-m-mw-34*u,m+fR*.5+fR*1.35,40*u,'#fff');HUDR.rampa={x:W-m-mw-62*u,y:m-8*u,w:mw+70*u,h:fR*2.7};
  // ── botão de força (como antes) + % e watts em cima dele
  const br=58*u+10,bX=W-m-br,bYr=H-m-br;botRaio={x:bX,y:bYr,r:br};
  ctx.beginPath();ctx.arc(bX,bYr,br,0,7);ctx.fillStyle=S.hold?'rgba(245,197,24,.9)':'rgba(28,38,52,.45)';ctx.fill();
@@ -1301,7 +1402,7 @@ function hud(u){
  const itW=n=>n*(ih*.84+ig)-ig;
  // 02/12 (layout do dono): barra mais comprida (mesma espessura), velocímetro maior, textos menores, tudo centralizado
  const espaco=Math.min(W/2-(m+itW(5)+34*u),bX-br-24*u-W/2);   // meia largura livre entre os itens (+ o raio da barra) e o botão
- const meia=Math.max(60,Math.min(Math.min(W*.4,660*u),espaco)),bh=10*u+3,byB=H-m-bh-4*u,x1=W/2-meia,larg=meia*2;
+ const meia=Math.max(60,Math.min(Math.min(W*.4,660*u),espaco)),bh=10*u+3,byB=H-m-bh-4*u,x1=W/2-meia,larg=meia*2;HUDR.bar={x:x1-54*u,y:byB-12*u,w:larg+66*u,h:bh+24*u};
  const vMed=tp>0?(S.x-S.x0)/(tp*P.ts)*3.6:0,col=[[fmt(vMed,1)+' km/h','Vel. média'],[fmt(media,0)+' W','Pot. média'],[fmt(F,0)+' W','FTP']];
  let fv=50*u,fs=15*u,gap=12*u;const fam='system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
  // a velocidade tem sempre o espaço de 2 dígitos: passar de 9 para 10 km/h não empurra o resto
@@ -1338,7 +1439,7 @@ function hud(u){
   gb.addColorStop(0,'rgba(255,255,255,0)');gb.addColorStop(.5,'rgba(255,255,255,'+(.85*(1-tb*.6))+')');gb.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gb;ctx.fillRect(x1,byB,larg,bh)}
  ctx.restore();
  ctx.shadowColor=SH;ctx.shadowBlur=8*u;ctx.shadowOffsetY=1.5*u;
- if(tp<4)txt('Toque ou segure em qualquer lugar da tela (ou Espaço)',W/2,H*.44,20*u,'#fff','center',700);
+ if(tp<4&&!TUT)txt('Toque ou segure em qualquer lugar da tela (ou Espaço)',W/2,H*.44,20*u,'#fff','center',700);
  // itens
  if(m+itW(lista.length)>x1-48*u){const k=clamp((x1-48*u-m)/itW(lista.length),.55,1);ih*=k;ig*=k}
  const iw=ih*.84,fN=13*u+3;
@@ -1546,19 +1647,35 @@ function somLiga(){if(AC){if(AC.state==='suspended')AC.resume();return}
   .then(d=>{BUF[k]=d;if(['game','menu','pedal','freewheel','caminhao'].includes(k)){const s=AC.createBufferSource();s.buffer=d;s.loop=true;const g=AC.createGain();g.gain.value=0;s.connect(g);g.connect(k==='game'||k==='menu'?gMus:gSfx);s.start();LP[k]={s,g}}}).catch(()=>{}))}
 // 02/12: sons de interface sintetizados (estilo Alto's): notas suaves de sino com eco (delay com realimentação e filtro)
 let ECO_FX=null;
-function ecoFx(){if(ECO_FX)return ECO_FX;const d=AC.createDelay(1),fb=AC.createGain(),lp=AC.createBiquadFilter(),wet=AC.createGain();
- d.delayTime.value=.19;fb.gain.value=.38;lp.type='lowpass';lp.frequency.value=2400;wet.gain.value=.42;
- d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(wet);wet.connect(gSfx);return ECO_FX=d}
+// 06/12 (dono: "mais eco, bem satisfatório"): reverb de sala grande (resposta gerada em código, sem arquivo) + eco que vai e volta entre os lados do fone
+function ecoFx(){if(ECO_FX){ECO_FX.gain.value=P.eco;return ECO_FX}const ent=AC.createGain();ent.gain.value=P.eco;
+ const sr=AC.sampleRate,len=Math.floor(sr*2.6),ir=AC.createBuffer(2,len,sr);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++){const t=i/len;d[i]=(Math.random()*2-1)*Math.pow(1-t,3)*Math.min(1,i/(sr*.015))}}
+ const rv=AC.createConvolver();rv.buffer=ir;const rvG=AC.createGain();rvG.gain.value=.5;ent.connect(rv);rv.connect(rvG);rvG.connect(gSfx);
+ const lp=AC.createBiquadFilter(),dl=AC.createDelay(1),dr=AC.createDelay(1),fb=AC.createGain(),mg=AC.createChannelMerger(2),dw=AC.createGain();
+ lp.type='lowpass';lp.frequency.value=2600;dl.delayTime.value=.23;dr.delayTime.value=.23;fb.gain.value=.45;dw.gain.value=.4;
+ ent.connect(lp);lp.connect(dl);dl.connect(mg,0,0);dl.connect(dr);dr.connect(mg,0,1);dr.connect(fb);fb.connect(dl);mg.connect(dw);dw.connect(gSfx);mg.connect(rv);
+ return ECO_FX=ent}
+// "vush" de troca de tela (ruído filtrado que sobe) e contagem musical (escala pentatônica: qualquer sequência soa bonita)
+const PENTA=[784,880,987.8,1174.7,1318.5,1568,1760,1975.5,2349.3,2637];
+function whoosh(vol=.1,dur=.42,f0=380,f1=2400){if(!AC||P.som<=.5)return;try{const t=AC.currentTime+.005,n=Math.floor(AC.sampleRate*dur),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const sN=AC.createBufferSource();sN.buffer=b;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.3;
+ bp.frequency.setValueAtTime(f0,t);bp.frequency.exponentialRampToValueAtTime(f1,t+dur*.65);const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.3);
+ g.gain.exponentialRampToValueAtTime(.0005,t+dur);sN.connect(bp);bp.connect(g);g.connect(gSfx);g.connect(ecoFx());sN.start(t);sN.stop(t+dur+.05)}catch(e){}}
+function somConta(i){if(!AC||P.som<=.5)return;try{nota(PENTA[Math.min(i,PENTA.length-1)],AC.currentTime+.01,.28,.06)}catch(e){}}
 function nota(f,t0,dur=.5,vol=.16,tipo='sine'){const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.type=tipo;o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.01;
  const g2=AC.createGain();g2.gain.value=.18;o2.connect(g2);g2.connect(g);o.connect(g);
  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.008);g.gain.exponentialRampToValueAtTime(.0005,t0+dur);
  g.connect(gSfx);g.connect(ecoFx());o.start(t0);o2.start(t0);o.stop(t0+dur+.05);o2.stop(t0+dur+.05)}
 const UI_SONS={tic:[[1318.5,0,.35,.09]],tac:[[987.8,0,.35,.08]],toc:[[1174.7,0,.3,.07]],nao:[[293.7,0,.3,.1,'triangle'],[277.2,.07,.35,.08,'triangle']],
  abre:[[784,0,.5,.1],[1174.7,.07,.6,.09]],vai:[[784,0,.5,.1],[987.8,.07,.5,.1],[1174.7,.14,.6,.1],[1568,.21,.9,.09]],
- item:[[1568,0,.5,.07],[2093,.06,.7,.06]],fim:[[587.3,0,.8,.1],[784,.12,.8,.1],[1174.7,.24,1.2,.09]]};
+ item:[[1568,0,.5,.07],[1760,.06,.7,.06]],pop:[[1174.7,0,.4,.08],[1760,.05,.6,.07]],
+ cq:[[987.8,0,.5,.08],[1318.5,.08,.5,.08],[1975.5,.16,.9,.08]],nivel:[[784,0,.6,.1],[1174.7,.1,.6,.1],[1568,.2,.6,.1],[2349.3,.3,1.2,.09]],fim:[[587.3,0,.8,.1],[784,.12,.8,.1],[1174.7,.24,1.2,.09]]};
 function somUi(k){if(!AC||P.som<=.5||!UI_SONS[k])return;try{const t=AC.currentTime+.01;for(const [f,d,du,v,tp] of UI_SONS[k])nota(f,t+d,du,v,tp)}catch(e){}}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.closest('#bolsoDlg'))somUi('toc')},true);
-function som(k){if(!AC||!BUF[k])return;const s=AC.createBufferSource();s.buffer=BUF[k];s.connect(gSfx);s.start()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.closest('#bolsoDlg'))somUi('toc');if(b)vibra(VIB.toque)},true);
+const VIB={toque:6,compra:[14,60,14],recorde:[30,70,30,70,140],nivel:[20,50,60],cq:[12,40,24]};   // 06/12: vibração com padrão (Android)
+function som(k){if(!AC||!BUF[k])return;const s=AC.createBufferSource();s.buffer=BUF[k];s.connect(gSfx);
+ if(k==='bonus'||k==='moeda'){const g=AC.createGain();g.gain.value=.45;s.connect(g);g.connect(ecoFx())}s.start()}   // 06/12: bônus e moedas com eco
 function somTick(){if(!AC)return;const t=AC.currentTime,kmh=S.v*3.6,on=P.som>.5,cor=!pausado&&!S.fim,
  ped=cor&&S.pw>=25?clamp(.3+kmh/45*.7,0,1):0,livre=cor&&S.pw<25&&kmh>3?clamp(.35+kmh/50*.65,0,1):0;
  gMus.gain.setTargetAtTime(on?P.musica*.5*(pausado?.4:1):0,t,.1);gSfx.gain.setTargetAtTime(on?P.efeitos:0,t,.08);
@@ -1579,7 +1696,8 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();somLiga();if(MODO==='ab
  dedos.add(e.pointerId);try{cv.setPointerCapture(e.pointerId)}catch(_){}atualizaHold()});
 ['pointerup','pointercancel','lostpointercapture'].forEach(n=>cv.addEventListener(n,e=>{dedos.delete(e.pointerId);atualizaHold()}));
 addEventListener('keydown',e=>{somLiga();if(!document.getElementById('nomeDlg').hidden)return;if(!opEl.hidden){if(e.code==='Escape')opEl.hidden=true;return}
- if(MODO==='abertura'){if(e.code==='Escape'&&!centralEl.hidden)fechaCentral();else if((e.code==='Enter'||e.code==='Space')&&INTRO.botoes&&centralEl.hidden){e.preventDefault();comecar('livre')}return}
+ if(MODO==='abertura'){if(e.code==='Escape'&&!centralEl.hidden)fechaCentral();
+  else if(centralEl.hidden&&INTRO.botoes&&(e.code==='ArrowLeft'||e.code==='ArrowRight'))abreCentral('pedalar');else if((e.code==='Enter'||e.code==='Space')&&INTRO.botoes&&centralEl.hidden){e.preventDefault();comecar('livre')}return}
  if(!document.getElementById('fim').hidden)return;
  if(e.code==='Space'&&!pausado){e.preventDefault();teclado=true;atualizaHold()}
  for(const I of ITEM)if(e.code===I.k||e.code==='Numpad'+I.k.slice(5))usar(I.id);
@@ -1613,7 +1731,7 @@ if(!(CFG.v>=2)){CFG.v=2;CFG.musica=1}   // 28/11: música de fundo no máximo po
 function cfgAplica(){P.som=CFG.som;P.musica=CFG.musica;P.efeitos=CFG.efeitos;try{localStorage.setItem('tt_poly_cfg',JSON.stringify(CFG))}catch(e){}}
 cfgAplica();
 const opEl=document.getElementById('opcoes'),cS=document.getElementById('cfgSom'),cM=document.getElementById('cfgMus'),cE=document.getElementById('cfgEf'),cV=document.getElementById('cfgVib');
-function abreOpcoes(){cS.checked=CFG.som>.5;cM.value=CFG.musica;cE.value=CFG.efeitos;cV.checked=!!CFG.vib;document.getElementById('zerar').hidden=MODO!=='abertura';opEl.hidden=false}
+function abreOpcoes(){cS.checked=CFG.som>.5;cM.value=CFG.musica;cE.value=CFG.efeitos;cV.checked=!!CFG.vib;document.getElementById('zerar').hidden=MODO!=='abertura';document.getElementById('opTut').hidden=LAB();opEl.hidden=false}
 // 02/12 (dono): ZERAR CARREIRA — volta tudo ao começo (nível, moedas, itens, Garagem, conquistas, recordes, patente, Tour). Fica só o nome e as opções de som.
 document.getElementById('zerar').onclick=()=>{if(MODO!=='abertura')return;
  confirmar('ZERAR CARREIRA?','Você volta ao <b class="ac">nível 1</b>, sem moedas, itens, peças da Garagem, conquistas, títulos, recordes e patente. <b>Não dá para desfazer.</b>',()=>{
@@ -1621,6 +1739,7 @@ document.getElementById('zerar').onclick=()=>{if(MODO!=='abertura')return;
 cS.onchange=()=>{CFG.som=cS.checked?1:0;cfgAplica();somLiga()};cM.oninput=()=>{CFG.musica=+cM.value;cfgAplica()};
 cE.oninput=()=>{CFG.efeitos=+cE.value;cfgAplica()};cV.onchange=()=>{CFG.vib=cV.checked?1:0;cfgAplica();vibra(20)};
 document.getElementById('opFechar').onclick=()=>{opEl.hidden=true};
+document.getElementById('opTut').onclick=()=>{CS.tut=0;csSalvar();opEl.hidden=true;if(MODO==='abertura'&&INTRO.botoes){fechaCentral(true);comecar('livre')}else dicaMostra('<b>TUTORIAL</b> Ele volta na próxima pedalada livre.')};
 document.getElementById('opcoesP').onclick=abreOpcoes;document.getElementById('cOpcoes').onclick=abreOpcoes;
 document.getElementById('continuar').onclick=fechaPausa;
 document.getElementById('abrir').onclick=()=>{painel.hidden=false};
@@ -1650,7 +1769,7 @@ btCheia.onclick=telaCheia;
 const inicioEl=document.getElementById('inicio'),centralEl=document.getElementById('central');
 function mostraInicio(v){inicioEl.classList.toggle('fora',!v);inicioEl.querySelectorAll('button').forEach(b=>b.disabled=!v)}
 function novaDemo(intro){MODO='abertura';DESCE=true;EV=null;NPCS=[];reiniciar();S.v=11.5;INTRO.t=intro?0:INTRO.dur;INTRO.botoes=false;mostraInicio(false);
- document.getElementById('fim').hidden=true;pausaEl.hidden=true;pausado=false;ult=performance.now()}
+ document.getElementById('fim').hidden=true;pausaEl.hidden=true;pausado=false;ult=performance.now();if(typeof tutSai==='function')tutSai(false);if(typeof fimPara==='function')fimPara()}
 function bolsoInicial(modo,esc){const o=esc?bolsoDe(esc):LAB()?{agua:P.aguaQ,iso:P.isoQ,banana:P.bananaQ,gel:P.gelQ,azul:1}:
  (()=>{const I=CS.inv,b=ECO.bolso;return{agua:b.agua,iso:I.iso>0?b.iso:0,banana:Math.min(I.banana,b.banana),gel:Math.min(I.gel,b.gel),azul:Math.min(I.azul,b.azul)}})();
  if(modo==='corrida')for(const k in o)if(!ECO.prova.itensCorrida.includes(k))o[k]=0;   // corrida oficial: só água, isotônico e gel
@@ -1663,6 +1782,7 @@ function bolsoPadrao(modo){const I=CS.inv,u=CS.bolso||{cars:['agua','agua'],bana
 let BD=null;
 function abreBolso(modo,op){BD={modo,op,e:bolsoPadrao(modo)};renderBolso();document.getElementById('bolsoDlg').hidden=false;somUi('abre')}
 function renderBolso(){const {e,modo}=BD,I=CS.inv,corr=modo==='corrida',nI=e.cars.filter(c=>c==='iso').length;
+ document.getElementById('bdFarm').hidden=document.getElementById('bdNada').hidden=modo!=='livre';
  document.getElementById('bdSub').textContent=({livre:'Pedal Livre',rachao:'Rachão',corrida:PROVA&&PROVA.tipo==='etapa'?'Etapa do Tour':'Corrida'}[modo]||'')+' · o que não usar volta para o estoque';
  document.getElementById('bdCars').innerHTML=e.cars.map((c,i)=>`<button class="bdCar ${c}" type="button" data-c="${i}"><img src="elementos/${c}_5.webp" alt="">${c==='iso'?'ISOTÔNICO':'ÁGUA'}<small>${c==='iso'?'toque: água':I.iso-nI>0?'toque: isotônico':I.iso?'sem iso sobrando':'grátis · iso na Loja'}</small></button>`).join('');
  const L=[['banana','BANANA'],['gel','GEL'],['azul','GEL AZUL']].filter(([id])=>!(corr&&id!=='gel'));
@@ -1674,6 +1794,9 @@ document.getElementById('bdCars').onclick=ev=>{const b=ev.target.closest('[data-
 document.getElementById('bdBolso').onclick=ev=>{const b=ev.target.closest('[data-i]');if(!b||b.disabled)return;const id=b.dataset.i,e=BD.e;
  e[id]=clamp(e[id]+(+b.dataset.d),0,Math.min(CS.inv[id],ECO.bolso[id]));somUi(+b.dataset.d>0?'tic':'tac');renderBolso()};
 document.getElementById('bdVolta').onclick=()=>{document.getElementById('bolsoDlg').hidden=true;BD=null;somUi('tac')};
+// 06/12 (dono): sair sem nada no bolso = farmar (o que pegar na estrada fica no estoque). Não troca a última escolha salva.
+document.getElementById('bdNada').onclick=()=>{if(!BD||trava('bd'))return;const {modo,op}=BD;document.getElementById('bolsoDlg').hidden=true;BD=null;somUi('vai');
+ comecarJa(modo,Object.assign({},op,{bolso:{cars:['agua','agua'],banana:0,gel:0,azul:0}}))};
 document.getElementById('bdVai').onclick=()=>{if(!BD||trava('bd'))return;const {modo,op,e}=BD;document.getElementById('bolsoDlg').hidden=true;BD=null;
  CS.bolso={cars:e.cars.slice(),banana:e.banana,gel:e.gel,azul:e.azul};csSalvar();somUi('vai');comecarJa(modo,Object.assign({},op,{bolso:e}))};
 const patAtual=()=>ECO.patentes[Math.min(CS.pat,ECO.patentes.length-1)];
@@ -1681,12 +1804,12 @@ const patAtual=()=>ECO.patentes[Math.min(CS.pat,ECO.patentes.length-1)];
 function comecar(modo,op){if(MODO!=='abertura')return;
  if(modo==='rachao'){const ap=op&&op.aposta||CS.aposta;if(!LAB()&&CS.moedas<ap)return}
  if(modo==='crono')return comecarJa('crono',{km:op&&op.km||CS.crKm||50});   // 02/12: itens de graça, sem a tela do bolso
- if(modo==='livre'&&!LAB())return comecarJa('livre',Object.assign({},op,{bolso:bolsoPadrao('livre')}));   // 02/12 (dono): Pedal Livre sai direto com a última escolha
+ if(modo==='livre'&&!LAB()&&!(op&&op.escolhe))return comecarJa('livre',Object.assign({},op,{bolso:bolsoPadrao('livre')}));   // 06/12: PEDALAR AGORA sai direto; pela Central escolhe o bolso   // 02/12 (dono): Pedal Livre sai direto com a última escolha
  if(LAB())return comecarJa(modo,op);
  if(modo==='corrida'){const C=op&&op.etapa?campAtivo():null;PROVA=C?{km:C.km,aposta:0,tipo:'etapa',etapa:C.etapa}:{km:patAtual().km,aposta:0,tipo:'corrida'}}
  abreBolso(modo,op)}
 function veu(a=.8,dur=.9){const v=document.getElementById('veu');v.style.transition='none';v.style.opacity=a;void v.offsetWidth;v.style.transition='opacity '+dur+'s ease-out';v.style.opacity=0}
-function mostraFim(){const el=document.getElementById('fim');if(el.hidden)somUi('fim');el.hidden=false}
+function mostraFim(){const el=document.getElementById('fim');tutSai(false);if(el.hidden){somUi('fim');fimMontar()}el.hidden=false}
 function comecarJa(modo,op){if(MODO!=='abertura')return;veu(.75,1);
  if(modo==='rachao'){const ap=op&&op.aposta||CS.aposta;if(!LAB()&&CS.moedas<ap)return;PROVA={km:op&&op.km||CS.rachaoKm||30,aposta:LAB()?0:ap,tipo:'rachao'};
   if(!LAB()){CS.moedas-=ap;csSalvar()}}   // Rachão = aposta, paga na largada
@@ -1694,15 +1817,19 @@ function comecarJa(modo,op){if(MODO!=='abertura')return;veu(.75,1);
  if(modo==='corrida'){const pt=patAtual(),C=op&&op.etapa?campAtivo():null;PROVA=C?{km:C.km,aposta:0,tipo:'etapa',etapa:C.etapa}:{km:pt.km,aposta:0,tipo:'corrida'}}
  somLiga();MODO=modo;DESCE=false;fechaCentral();mostraInicio(false);
  Object.assign(S,{x0:S.x,t0:S.t,soma:0,ganho:0,pico:0,fim:false,teto:100,mord:0,ms:0,msV:0,acum:0,spr:null,sprFeito:false,tw:9999,
-  vacKm:0,camKm:0,moedasRun:0,pago:false,isoAberto:false,nGel:0,efe:[],msg:null,holdT:0,segT:0,cd:{},cdNao:{},brilho:-9});
+  vacKm:0,camKm:0,moedasRun:0,pago:false,isoAberto:false,nGel:0,efe:[],msg:null,holdT:0,segT:0,cd:{},cdNao:{},brilho:-9,
+  m0:CS.moedas,xp0:CS.xp,nv0:CS.nivel,pegou:{}});   // 06/12: foto do começo (a tela de fim conta o que ganhou)
  if(PROVA.tipo==='etapa'&&modo==='corrida'){terrenoPerfil(campSegs(campAtivo(),PROVA.etapa));S.x=0;S.x0=0;S.ganho=0}   // etapa: o mapa fixo começa aqui
  if(modo==='crono'){terrenoPerfil(crSegs(PROVA.km));S.x=0;S.x0=0;S.ganho=0;S.v=30/3.6}   // contrarrelógio: mapa fixo e largada igual para todos (30 km/h)
  cqInicio();
  S.it=modo==='crono'?Object.assign({},CRONO.mapas[PROVA.km].itens):bolsoInicial(modo,op&&op.bolso);S.cap={agua:S.it.agua,iso:S.it.iso};S.isoGoles=0;S.gas=0;S.nIt=0;NPCS=[];EV=modo==='crono'?null:eventosNovo();
- if(modo==='livre'&&Math.random()<.8)livreEncontro(true);   // largada com 1–2 tranquilos já à vista
+ const tutVai=modo==='livre'&&!LAB()&&!CS.tut;
+ if(modo==='livre'&&(tutVai||Math.random()<.8))livreEncontro(true);   // largada com 1–2 tranquilos já à vista (no tutorial, sempre)
  if(modo==='corrida'&&PROVA.tipo==='etapa'){const C=campAtivo(),L=LB();NPCS=C.grade.map((g,i)=>npcNovo({nome:g.nome,tipo:g.tipo,ftp:C.forca*g.f*NPCK.corr.oficial,pace:mr(.78,.86),
   x:S.x+(i%5-2)*L*.9+(Math.floor(i/5)-1)*L*1.2,v:S.v,papel:'corrida',bolso:npcBolso(false),azul:false,agr:g.agr,cores:g.cores,rodas:g.rodas,gi:i,lane:.1+((i*7)%5)*.08}));cqAdd('etapas');csSalvar()}
  else if(modo==='rachao'||modo==='corrida'){const F=FTPv(),pt=patAtual();provaGrade(Math.max(pt.forca,F),modo==='rachao')}
+ if(tutVai)tutLiga();
+ else{const dk=modo==='corrida'&&PROVA.tipo==='etapa'?'etapa':modo;setTimeout(()=>{if(MODO===modo)dica(dk)},1400)}
  ult=performance.now()}
 document.getElementById('btPedalar').onclick=()=>pedeNome(()=>comecar('livre'));
 document.getElementById('btCentral').onclick=()=>{somLiga();pedeNome(()=>abreCentral('pedalar'))};
@@ -1753,9 +1880,10 @@ document.getElementById('fimCentral').onclick=()=>{novaDemo(false);abreCentral('
 const conteudo=document.getElementById('conteudo');let abaAtual='pedalar';
 // trava contra toque duplo: a mesma ação não repete em menos de 300 ms
 const TRAVA={},trava=k=>{const n=performance.now();if(n-(TRAVA[k]||0)<300)return true;TRAVA[k]=n;return false};
-function abreCentral(aba){if(MODO!=='abertura')return;abaAtual=aba||abaAtual;centralEl.hidden=false;mostraInicio(false);renderCentral();conteudo.scrollTop=0}
-function fechaCentral(){centralEl.hidden=true;GAR_PROVA={};if(MODO==='abertura'&&INTRO.botoes)mostraInicio(true)}
-document.getElementById('cVoltar').onclick=fechaCentral;
+let ULT_ABA=null;
+function abreCentral(aba,quieto){if(MODO!=='abertura')return;abaAtual=aba||abaAtual;ULT_ABA=null;const ab=centralEl.hidden;centralEl.hidden=false;mostraInicio(false);renderCentral();conteudo.scrollTop=0;if(ab&&!quieto)whoosh()}
+function fechaCentral(quieto){const ab=!centralEl.hidden;centralEl.hidden=true;GAR_PROVA={};if(MODO==='abertura'&&INTRO.botoes)mostraInicio(true);if(ab&&!quieto&&MODO==='abertura')whoosh(.08,.4,2200,420)}
+document.getElementById('cVoltar').onclick=()=>fechaCentral();
 // NOME DO JOGADOR (28/11): pedido na 1ª vez que toca em PEDALAR AGORA/CENTRAL; troca tocando nele na Central
 const nomeEl=document.getElementById('nomeDlg'),nomeIn=document.getElementById('nomeIn');let nomeDepois=null;
 function pedeNome(depois,forca){if(CS.nome&&!forca){depois&&depois();return}nomeDepois=depois||null;nomeIn.value=CS.nome||'';
@@ -1768,20 +1896,21 @@ nomeIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nom
 document.getElementById('cNome').onclick=()=>pedeNome(null,true);
 // ARRASTO ENTRE AS ABAS (28/11): arrastar o dedo para o lado passa a página da Central
 const abasLista=()=>[...centralEl.querySelectorAll('.aba')].filter(b=>!b.hidden).map(b=>b.dataset.aba);
-function vaiAba(dir){const L=abasLista(),i=L.indexOf(abaAtual),j=i+dir;if(j<0||j>=L.length)return false;abaAtual=L[j];renderCentral();conteudo.scrollTop=0;
+function vaiAba(dir){const L=abasLista(),i=L.indexOf(abaAtual),j=i+dir;if(j<0||j>=L.length)return false;abaAtual=L[j];renderCentral();conteudo.scrollTop=0;whoosh(.05,.3,600,1800);
  const b=centralEl.querySelector(`.aba[data-aba="${abaAtual}"]`);if(b&&b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});return true}
 {let sw=null;const solta=(x,anim)=>{conteudo.style.transition=anim?'transform .18s ease-out,opacity .18s':'none';conteudo.style.transform=x?`translateX(${x}px)`:'';conteudo.style.opacity=x?Math.max(.35,1-Math.abs(x)/500):''};
  conteudo.addEventListener('touchstart',e=>{if(e.touches.length!==1){sw=null;return}const t=e.touches[0];sw={x:t.clientX,y:t.clientY,t:performance.now(),dx:0,on:false,no:false}},{passive:true});
  conteudo.addEventListener('touchmove',e=>{if(!sw||sw.no)return;const t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
   if(!sw.on){if(Math.abs(dx)>14&&Math.abs(dx)>1.4*Math.abs(dy))sw.on=true;else if(Math.abs(dy)>12){sw.no=true;return}else return}
   e.preventDefault();const L=abasLista(),i=L.indexOf(abaAtual),borda=(dx>0&&i<=0)||(dx<0&&i>=L.length-1);
-  sw.dx=dx;solta(borda?dx*.25:dx,false)},{passive:false});
+  sw.dx=dx;if(dx>0&&i<=0){sw.sai=true;solta(0,false);centralArrasta(dx);return}sw.sai=false;centralArrasta(0);solta(borda?dx*.25:dx,false)},{passive:false});
  const fim=()=>{if(!sw)return;const s=sw;sw=null;if(!s.on)return;const W=conteudo.clientWidth||360,v=Math.abs(s.dx)/Math.max(1,performance.now()-s.t);
+  if(s.sai){centralSolta(s.dx>W*.25||(v>.5&&s.dx>40));return}   // 06/12: 1ª aba + arrastar para a direita = volta para a entrada
   const dir=s.dx<0?1:-1;if((Math.abs(s.dx)>W*.22||(v>.5&&Math.abs(s.dx)>40))&&abasLista().indexOf(abaAtual)+dir>=0&&abasLista().indexOf(abaAtual)+dir<abasLista().length){
    solta(-dir*W*.6,true);setTimeout(()=>{vaiAba(dir);solta(dir*W*.4,false);requestAnimationFrame(()=>requestAnimationFrame(()=>solta(0,true)))},170)}
   else solta(0,true)};
  conteudo.addEventListener('touchend',fim);conteudo.addEventListener('touchcancel',fim)}
-centralEl.querySelectorAll('.aba').forEach(b=>b.onclick=()=>{abaAtual=b.dataset.aba;renderCentral();conteudo.scrollTop=0});
+centralEl.querySelectorAll('.aba').forEach(b=>b.onclick=()=>{if(abaAtual===b.dataset.aba)return;abaAtual=b.dataset.aba;renderCentral();conteudo.scrollTop=0;whoosh(.05,.3,600,1800)});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const imgItem=id=>id==='reset'?'':`<img src="elementos/${GARRAFA(id)?id+'_5':id}.webp" alt="">`;
 function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};   // saiu da Garagem: tira o que estava provando
@@ -1792,14 +1921,18 @@ function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};   // saiu da Gara
   b.innerHTML=b.textContent.replace(/\d+$/,'').trim()+(b.dataset.aba==='habil'&&CS.pontos>0?`<span class="bol">${CS.pontos}</span>`:'')});
  const h=[];
  if(abaAtual==='pedalar'){const b=bolsoInicial();
-  h.push(`<div class="card"><span class="selo">MODO</span><h3>PEDAL LIVRE</h3><p>Estrada sem fim, até quebrar. Caminhão de banana, moedas na pista.</p>
+  if(!LAB()){const M=metaHoje(),pr=clamp(M.feito/M.km,0,1);
+   h.push(`<div class="card larga meta"><div class="linha"><span class="selo">META DO DIA</span><b>${M.ok?'FEITA! ✓':'Pedale '+M.km+' km hoje'}</b>
+    <span style="margin-left:auto" class="ac">${M.ok?'+'+META_PREMIO+' moedas recebidas':fmt(Math.min(M.feito,M.km),1)+' / '+M.km+' km · +'+META_PREMIO+' moedas'}</span></div>
+    <div class="xp"><i style="width:${pr*100}%"></i></div></div>`)}
+  h.push(`<div class="card"><span class="selo">MODO</span><h3>PEDAL LIVRE</h3><p>Estrada sem fim, até quebrar.</p>
    <p>Recorde: <span class="ac">${CS.recLivre?fmt(CS.recLivre,1)+' km':'—'}</span></p>
-   <p>No bolso: água ${b.agua} goles · iso ${b.iso?b.iso+' goles':'—'} · banana ${b.banana} · gel ${b.gel} · gel azul ${b.azul}</p>
-   <button class="lp peq" data-modo="livre" type="button">PEDALAR</button></div>`);
+   ${info('Caminhão de banana, furgão do gel, torcedor com água e moedas na pista. Antes de largar você escolhe o bolso; sair sem nada = o que pegar na estrada fica no seu estoque. PEDALAR AGORA, na tela de entrada, sai direto com a última escolha.')}
+   <button class="lp peq" data-modo="livre" data-escolhe="1" type="button">ESCOLHER O BOLSO</button></div>`);
   const A=ECO.prova.aposta.op;if(!A.includes(CS.aposta))CS.aposta=A[0];const libK=k=>LAB()||CS.pat>=ECO.prova.libera[k];if(!libK(CS.rachaoKm))CS.rachaoKm=30;
   const pt=patAtual(),semG=!LAB()&&CS.moedas<CS.aposta;
-  h.push(`<div class="card"><span class="selo">MODO · APOSTA</span><h3>RACHÃO</h3><p>14 rivais. Aposta paga na largada: 1º leva 5×, 2º 2×, 3º devolve, o resto perde.
-   Doping liberado: os rivais usam itens e gel azul.</p>
+  h.push(`<div class="card"><span class="selo">MODO · APOSTA 5×</span><h3>RACHÃO</h3><p>14 rivais, doping liberado.</p>
+   ${info('Aposta paga na largada: 1º leva 5×, 2º 2×, 3º devolve, o resto perde. Os rivais usam itens e gel azul.')}
    <div class="linha">${ECO.prova.km.map(k=>`<button class="chip" data-rkm="${k}" type="button" ${libK(k)?'':'disabled'} aria-pressed="${CS.rachaoKm===k}">${k} km</button>`).join('')}</div>
    <div class="linha">${A.map(a=>`<button class="chip" data-ap="${a}" type="button" aria-pressed="${CS.aposta===a}"><i class="moeda"></i>${a}</button>`).join('')}</div>
    <p>Melhor colocação no ${CS.rachaoKm} km: <span class="ac">${CS.melhorPos[CS.rachaoKm]?CS.melhorPos[CS.rachaoKm]+'º':'—'}</span>${ECO.prova.km.some(k=>!libK(k))?' · distâncias maiores: vença um Tour para subir de patente':''}</p>
@@ -1808,8 +1941,8 @@ function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};   // saiu da Gara
   {if(!CRONO.mapas[CS.crKm])CS.crKm=50;const mp=CRONO.mapas[CS.crKm],it=mp.itens,
     itTxt=[it.agua&&`água ${it.agua} goles`,it.iso&&`isotônico ${it.iso} goles`,it.gel&&`gel ${it.gel}`].filter(Boolean).join(' · ');
    const sub=k=>{let h2=0;for(const q of crSegs(k)){if(q.g>0)h2+=q.len*q.g/100}return Math.round(h2/10)*10};
-   h.push(`<div class="card"><span class="selo">MODO · CONTRA O RELÓGIO</span><h3>CONTRARRELÓGIO</h3><p>Sozinho e sem ajuda: sem rivais, sem caminhão, sem torcedor.
-    Pista sempre igual e o mesmo ciclista para todos (FTP ${CRONO.ftp} W). Itens de graça. Dá XP, não dá moedas.</p>
+   h.push(`<div class="card"><span class="selo">MODO · CONTRA O RELÓGIO</span><h3>CONTRARRELÓGIO</h3><p>Só você e o relógio.</p>
+    ${info(`Sem rivais, sem caminhão, sem torcedor. Pista sempre igual e o mesmo ciclista para todos (FTP ${CRONO.ftp} W). Itens de graça. Dá XP, não dá moedas.`)}
     <div class="linha">${Object.keys(CRONO.mapas).map(k=>`<button class="chip" data-crkm="${k}" type="button" aria-pressed="${CS.crKm==k}">${k} km</button>`).join('')}</div>
     <p>${CS.crKm} km · +${fmt(sub(CS.crKm),0)} m de subida · ${itTxt}</p>
     <p>Seu recorde: <span class="ac">${crRec(CS.crKm)?relogio(crRec(CS.crKm)):'—'}</span></p>
@@ -1861,6 +1994,7 @@ function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};   // saiu da Gara
    h.push(`<div class="card${C.k==='uniforme'?' larga':''}"><div class="linha"><h3>${C.n}</h3><span style="color:var(--dim)">${C.d}</span></div><div class="linha">${C.op.map(o=>{
     const tem=garTem(C.k,o[0]),cor=C.k==='rodas'?'':`<i class="sw" style="background:${o[2]||(C.k==='pele'?'#e2ad7e':'#f4f6f8')}"></i>`;
     return `<button class="chip gar${pv===o[0]?' prova':''}" data-gar="${C.k}:${o[0]}" type="button" aria-pressed="${!pv&&u===o[0]}">${cor}${o[1]?esc(o[1]):''}${tem?'':o[4]?' 🔒':` <i class="moeda"></i>${fmt(o[3],0)}`}</button>`}).join('')}</div></div>`)})}
+ else if(abaAtual==='hist')h.push(...histHTML());
  else{CS.conq=CS.conq||{};const tot=CONQ.filter(c=>CS.conq[c.id]).length;
   h.push(`<div class="card larga"><div class="linha"><h3>CONQUISTAS</h3><span class="ac">${tot} de ${CONQ.length}</span></div>
    <div class="xp"><i style="width:${tot/CONQ.length*100}%"></i></div><p>Recompensa: fácil 10 · média 25 · difícil 50 · lendária 100 moedas (paga uma vez). Algumas dão título, itens ou peça exclusiva da Garagem.</p></div>`);
@@ -1872,8 +2006,11 @@ function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};   // saiu da Gara
   CQ_CAT.forEach(([k,n])=>{const L=CONQ.filter(c=>c.cat===k);
    h.push(`<div class="card larga"><div class="linha"><h3>${n}</h3><span style="color:var(--dim)">${L.filter(c=>CS.conq[c.id]).length}/${L.length}</span></div><div class="cqs">${L.map(c=>{const ok=CS.conq[c.id],D=CQ_DIF[c.dif];
     const esc2=c.sec&&!ok,rt=cqRecTxt(c);return `<div class="cq${ok?' ok':''}"><i style="--c:${D.c}">${ok?'★':esc2?'?':''}</i><div><b>${esc2?'???':c.n}</b><span>${esc2?'Conquista secreta':c.d} · ${D.n.toLowerCase()}${esc2?'':rt?' · '+rt:''}</span></div></div>`}).join('')}</div></div>`)})}
+ const nova=abaAtual!==ULT_ABA;ULT_ABA=abaAtual;conteudo.classList.toggle('entra',nova);
  conteudo.innerHTML=h.join('');
- conteudo.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{if(trava('m'))return;comecar(b.dataset.modo)});
+ if(nova){[...conteudo.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,8)));if(abaAtual!=='pedalar'&&(abaAtual!=='habil'||CS.pontos>0))setTimeout(()=>dica(abaAtual),350)}
+ conteudo.querySelectorAll('.hRun').forEach(c=>c.onclick=()=>{c.classList.toggle('on');somUi(c.classList.contains('on')?'abre':'tac')});
+ conteudo.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{if(trava('m'))return;comecar(b.dataset.modo,b.dataset.escolhe?{escolhe:true}:undefined)});
  conteudo.querySelectorAll('[data-crkm]').forEach(b=>b.onclick=()=>{CS.crKm=+b.dataset.crkm;csSalvar();const st=conteudo.scrollTop;renderCentral();conteudo.scrollTop=st});
  conteudo.querySelectorAll('[data-rkm]').forEach(b=>b.onclick=()=>{CS.rachaoKm=+b.dataset.rkm;csSalvar();renderCentral()});
  conteudo.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{CS.aposta=+b.dataset.ap;csSalvar();renderCentral()});
@@ -1900,7 +2037,7 @@ function garEscolhe(cat,id){const o=garOp(cat,id);if(!o||trava('g'+cat+id))retur
 function garCompra(cat,id){const o=garOp(cat,id);if(!o||o[4]||garTem(cat,id)||trava('c'+cat+id))return;
  if(CS.moedas<o[3]&&!LAB())return;const C=GAR.find(c=>c.k===cat);
   confirmar('COMPRAR '+(o[1]||C.n)+'?',`${C.n} · <b class="ac">${fmt(o[3],0)} moedas</b>. Você tem ${fmt(CS.moedas,0)}; fica com ${fmt(CS.moedas-o[3],0)}. Já passa a usar.`,
-   ()=>{if(garTem(cat,id)||CS.moedas<o[3])return;CS.moedas-=o[3];CS.gar.tem[cat+':'+id]=1;som('moeda');CS.gar.uso[cat]=id;delete GAR_PROVA[cat];csSalvar();cqChecar(false,true);renderCentral()})}
+   ()=>{if(garTem(cat,id)||CS.moedas<o[3])return;CS.moedas-=o[3];CS.gar.tem[cat+':'+id]=1;som('moeda');vibra(VIB.compra);CS.gar.uso[cat]=id;delete GAR_PROVA[cat];csSalvar();cqChecar(false,true);renderCentral()})}
 // prévia: o seu ciclista parado com as peças escolhidas. 28/11: quadro 6 (pé em cima; no quadro 0 a coroa preta cobria o pé)
 const GAR_Q=6;
 function garPrevia(){const c=document.getElementById('garCv');if(!c)return;const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
@@ -1928,10 +2065,183 @@ function comprar(id){const it=ECO.loja.find(x=>x.id===id);if(!it||CS.moedas<it.p
 function comprarJa(id){const it=ECO.loja.find(x=>x.id===id);if(!it||CS.moedas<it.p||trava('c'+id))return;
  if(id==='reset'){let u=0;for(const k in CS.sk){u+=CS.sk[k];CS.sk[k]=0}if(!u)return;CS.pontos+=u}
  else CS.inv[id]=(CS.inv[id]||0)+1;
- CS.moedas-=it.p;csSalvar();som('moeda');renderCentral()}
+ CS.moedas-=it.p;csSalvar();som('moeda');vibra(VIB.compra);renderCentral()}
 document.getElementById('gmMoedas').onclick=()=>{if(!GM)return;CS.moedas+=500;csSalvar();renderCentral()};
 document.getElementById('gmNivel').onclick=()=>{if(!GM)return;ganharXP(xpNec(CS.nivel)-CS.xp);csSalvar();renderCentral()};
 document.getElementById('gmZera').onclick=()=>{if(GM&&confirm('Zerar a carreira (moedas, itens, nível, habilidades)?')){CS=csNovo();csSalvar();renderCentral()}};
+// =============================================================================================
+// 06/12 — MENUS (pedido do dono: "tudo satisfatório"): tela de fim em camadas, HISTÓRICO das últimas 5, META DO DIA,
+// dicas de 1ª vez, TUTORIAL da 1ª pedalada, arrastar entre a entrada e a Central, tela de carregamento
+const info=t=>`<details class="info"><summary>ⓘ REGRAS</summary><p>${t}</p></details>`;
+function tutPegou(k){S.pegou=S.pegou||{};S.pegou[k]=(S.pegou[k]||0)+1}   // o que entrou no bolso vindo da estrada (o "farm")
+// ---------- META DO DIA: km em qualquer modo (menos o Contrarrelógio, que não dá moedas); a meta muda todo dia
+const META_PREMIO=50;
+function metaHoje(){const d=new Date(),k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+ if(!CS.meta||CS.meta.dia!==k){let h=7;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;CS.meta={dia:k,km:[15,20,25,30][h%4],feito:0,ok:false}}return CS.meta}
+// ---------- TELA DE FIM: 3 números grandes → moedas e XP contando (barra de nível enchendo) → destaques → conquistas uma de cada vez.
+// A lista completa (a de antes) continua em #fimL, escondida: é dela que saem o COMPARTILHAR e o DETALHES.
+const FIM_STAT=/^(Distância|Tempo|Média|Na etapa|Geral)$/;
+let FIM_T=[],FIM_RAF=0;
+function fimPara(){FIM_T.forEach(clearTimeout);FIM_T=[];if(FIM_RAF)cancelAnimationFrame(FIM_RAF);FIM_RAF=0}
+const xpTot=(nv,xp)=>{let t=xp;for(let n=1;n<nv;n++)t+=xpNec(n);return t};
+function detAbre(forca){const d=document.getElementById('fvDet'),b=document.getElementById('fimDet');if(!d)return;const on=forca||!d.classList.contains('on');
+ d.classList.toggle('on',on);b.textContent=on?'FECHAR DETALHES':'DETALHES';if(on)setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'nearest'}),60)}
+document.getElementById('fimDet').onclick=()=>detAbre();
+function fimMontar(){fimPara();
+ const box=document.getElementById('fimV'),fl=document.getElementById('fimL'),lab=LAB(),titTxt=document.getElementById('fimT').textContent;
+ const rows=[...fl.children].map(d=>d.tagName==='H3'?{h:d.textContent}:{a:(d.children[0]&&d.children[0].textContent)||'',b:(d.children[1]&&d.children[1].textContent)||''});
+ const km=Math.max(0,(S.x-S.x0)/1000),corr=MODO==='rachao'||MODO==='corrida',chips=[],extra=[];
+ if(!lab&&MODO!=='crono'&&km>.05){const M=metaHoje();
+  if(!M.ok){M.feito=+(M.feito+(corr?Math.min(km,PROVA.km):km)).toFixed(2);
+   if(M.feito>=M.km){M.ok=true;CS.moedas+=META_PREMIO;chips.push('META DO DIA ✓ +'+META_PREMIO);extra.push(['Meta do dia','+'+META_PREMIO+' moedas'])}
+   else extra.push(['Meta do dia',fmt(M.feito,1)+' / '+M.km+' km'])}csSalvar()}
+ for(const r of rows){if(r.h)continue;const a=r.a;
+  if(/^NÍVEL \d+!$/.test(a))chips.push(a);
+  else if(a==='PATENTE NOVA')chips.push('PATENTE: '+r.b);
+  else if((a==='NOVO RECORDE'||/^RECORDE NO/.test(a)||(a==='Recorde'&&/^NOVO/.test(r.b)))&&!/RECORDE/.test(titTxt))chips.push('NOVO RECORDE');
+  else if(a==='GERAL FINAL')chips.push('GERAL: '+r.b)}
+ const peg=Object.entries(S.pegou||{}).filter(([,n])=>n>0).map(([k,n])=>'+'+n+' '+(k==='banana'?'banana':'gel'));
+ if(peg.length&&!lab){chips.push({farm:'DA ESTRADA: '+peg.join(' · ')});extra.push(['Pegou na estrada',peg.join(' · ')])}
+ const st=rows.filter(r=>!r.h&&FIM_STAT.test(r.a)).slice(0,3).map(r=>{const[p,...q]=r.b.split(' · ');return{a:r.a,b:p,s:q.join(' · ')}});
+ const nv0=S.nv0||CS.nivel,xp0=S.xp0==null?CS.xp:S.xp0;
+ let dM=lab||S.m0==null?0:CS.moedas-S.m0;if(MODO==='rachao'&&!lab)dM-=PROVA.aposta||0;   // Rachão: o saldo da aposta (pode ser negativo)
+ const dX=lab?0:Math.max(0,xpTot(CS.nivel,CS.xp)-xpTot(nv0,xp0));
+ const cqs=rows.filter(r=>!r.h&&r.a.startsWith('CONQUISTA: ')).map(r=>{const n=r.a.slice(11),c=CONQ.find(x=>x.n===n);return{n,d:r.b,c:c?CQ_DIF[c.dif].c:'#f5c518'}});
+ box.innerHTML=(st.length?`<div class="fvStats" style="--n:${st.length}">${st.map((x,i)=>`<div style="--i:${i}"><b${x.b.length>9?' class="lg"':''}>${esc(x.b)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}<span>${esc(x.a)}</span></div>`).join('')}</div>`:'')+
+  (lab?'<p class="ac">LAB do GM: nada vai para a carreira</p>':`<div class="fvGanho"><span><i class="moeda"></i><b id="fvM">${dM<0?'−':'+'}0</b></span><span class="xpN"><b id="fvX">+0</b><small>XP</small></span></div>
+   <div class="fvNivel" id="fvNv"><span>NÍVEL <b id="fvNvN">${nv0}</b></span><div class="xp"><i id="fvXpB" style="width:${nv0>=ECO.nivelMax?100:clamp(xp0/xpNec(nv0)*100,0,100)}%"></i></div></div>`)+
+  `<div class="fvChips">${chips.map((c,i)=>`<span style="--i:${i}"${c.farm?' class="farm"':''}>${esc(c.farm||c)}</span>`).join('')}</div><div class="fvCq" id="fvCq"></div>
+  <div class="fvRows" id="fvDet">${fl.innerHTML}${extra.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`;
+ document.getElementById('fimDet').textContent='DETALHES';
+ box.querySelectorAll('#fvDet > div').forEach(d=>{if(d.children[0]&&d.children[0].textContent==='Saldo'&&d.children[1])d.children[1].textContent=fmt(CS.moedas,0)+' moedas'});
+ // contagem: moedas e XP sobem com notas da escala; a barra de nível enche e "estoura" se subir de nível
+ if(!lab&&(dM||dX)){const eM=document.getElementById('fvM'),eX=document.getElementById('fvX'),bar=document.getElementById('fvXpB'),nvB=document.getElementById('fvNv'),nvN=document.getElementById('fvNvN');
+  const xi=xpTot(nv0,xp0),D=1150;let t0=0,pa=-1;
+  const tick=now=>{if(!t0)t0=now;const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);
+   eM.textContent=(dM<0?'−':'+')+fmt(Math.round(Math.abs(dM)*e),0);eX.textContent='+'+fmt(Math.round(dX*e),0);
+   let tot=xi+dX*e,n=1;while(n<ECO.nivelMax&&tot>=xpNec(n)){tot-=xpNec(n);n++}
+   bar.style.width=(n>=ECO.nivelMax?100:clamp(tot/xpNec(n)*100,0,100))+'%';
+   if(+nvN.textContent!==n){nvN.textContent=n;nvB.classList.remove('sobe');void nvB.offsetWidth;nvB.classList.add('sobe');somUi('nivel');vibra(VIB.nivel)}
+   const p=Math.floor(e*10);if(p>pa){pa=p;somConta(p)}
+   FIM_RAF=k<1?requestAnimationFrame(tick):0};
+  FIM_T.push(setTimeout(()=>{FIM_RAF=requestAnimationFrame(tick)},450))}
+ chips.forEach((c,i)=>FIM_T.push(setTimeout(()=>somUi('pop'),1300+i*120)));
+ if(/RECORDE|VENCEU|CAMPEÃO/.test(titTxt)||chips.includes('NOVO RECORDE'))FIM_T.push(setTimeout(()=>vibra(VIB.recorde),500));
+ // conquistas: um cartão de cada vez, com som; no fim vira uma linha "🏅 N conquistas · ver"
+ const cqB=document.getElementById('fvCq');let at=1700+chips.length*120;
+ cqs.slice(0,3).forEach(c=>{FIM_T.push(setTimeout(()=>{cqB.innerHTML=`<div class="fvCqCard" style="--c:${c.c}"><i>🏅</i><div><b>${esc(c.n)}</b><span>${esc(c.d)}</span></div></div>`;somUi('cq');vibra(VIB.cq)},at));
+  at+=1900;FIM_T.push(setTimeout(()=>{const k=cqB.firstChild;if(k&&k.classList)k.classList.add('sai')},at-320))});
+ if(cqs.length)FIM_T.push(setTimeout(()=>{cqB.innerHTML=`<button class="fvCqRes" type="button">🏅 ${cqs.length} conquista${cqs.length>1?'s':''} nova${cqs.length>1?'s':''} · ver</button>`;cqB.firstChild.onclick=()=>detAbre(true)},at));
+ // HISTÓRICO: guarda as últimas 5 (tudo em texto)
+ if(!lab){const nomeM={livre:'PEDAL LIVRE',rachao:'RACHÃO '+PROVA.km+' KM',corrida:PROVA.tipo==='etapa'?'TOUR':'CORRIDA',crono:'CONTRARRELÓGIO '+PROVA.km+' KM'}[MODO]||String(MODO).toUpperCase();
+  CS.hist=[{t:Date.now(),m:nomeM,tit:titTxt,sub:document.getElementById('fimS').textContent,st:st.map(x=>[x.a,x.b,x.s]),moe:dM,xp:Math.round(dX),cq:cqs.map(c=>c.n),
+   r:rows.map(r=>r.h?['§',r.h]:[r.a,r.b]).filter(r=>r[0]!=='Saldo').concat(extra)}].concat(CS.hist||[]).slice(0,5);csSalvar()}}
+// ---------- HISTÓRICO (aba da Central)
+function quando(t){const d=new Date(t),h=new Date(),p2=n=>String(n).padStart(2,'0'),hm=p2(d.getHours())+':'+p2(d.getMinutes());
+ if(d.toDateString()===h.toDateString())return'hoje '+hm;const o=new Date(h);o.setDate(o.getDate()-1);if(d.toDateString()===o.toDateString())return'ontem '+hm;
+ return p2(d.getDate())+'/'+p2(d.getMonth()+1)+' '+hm}
+function histHTML(){const L=CS.hist||[];
+ if(!L.length)return[`<div class="card larga"><h3>HISTÓRICO</h3><p>Suas últimas 5 pedaladas aparecem aqui, com todos os números. Bora a primeira?</p><button class="lp peq" data-modo="livre" type="button">PEDALAR</button></div>`];
+ return[`<div class="card larga"><h3>ÚLTIMAS ${L.length} PEDALADA${L.length>1?'S':''}</h3><p>Toque numa para ver tudo.</p></div>`].concat(L.map(r=>`<div class="card larga hRun">
+  <div class="linha"><span class="selo">${esc(r.m)}</span><span style="margin-left:auto;color:var(--dim)">${quando(r.t)}</span></div>
+  <h3>${esc(r.tit)}</h3>${r.sub?`<p>${esc(r.sub)}</p>`:''}
+  ${r.st&&r.st.length?`<div class="fvStats" style="--n:${r.st.length}">${r.st.map(([a,b,s2])=>`<div><b${b.length>9?' class="lg"':''}>${esc(b)}</b>${s2?`<small>${esc(s2)}</small>`:''}<span>${esc(a)}</span></div>`).join('')}</div>`:''}
+  <div class="hGanho"><span><i class="moeda" style="width:14px;height:14px;vertical-align:-2px"></i> <b>${(r.moe||0)<0?'−':'+'}${fmt(Math.abs(r.moe||0),0)}</b></span><span><b>+${fmt(r.xp||0,0)}</b> XP</span>${r.cq&&r.cq.length?`<span>🏅 <b>${r.cq.length}</b></span>`:''}</div>
+  <div class="hDet fvRows">${(r.r||[]).map(([a,b])=>a==='§'?`<h3>${esc(b)}</h3>`:`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
+  <span class="hMais">TOQUE PARA VER TUDO</span></div>`))}
+// ---------- DICAS DE 1ª VEZ (sem pausar; uma vez cada)
+const DICAS={rachao:'<b>RACHÃO</b> Fique no top 3 para não perder a aposta. Os rivais usam itens: guarde os seus para o final.',
+ crono:'<b>CONTRARRELÓGIO</b> Só você e o relógio. Ritmo constante rende mais que sprint.',
+ etapa:'<b>TOUR</b> Vale o tempo somado das 5 etapas. Quebrar custa caro na geral.',
+ loja:'<b>LOJA</b> Banana e gel só saem do estoque quando você usa. O que pegar na estrada fica seu.',
+ garagem:'<b>GARAGEM</b> Toque numa peça para provar antes de comprar.',
+ habil:'<b>HABILIDADES</b> Você tem pontos! Toque no + para ficar mais forte.',
+ conq:'<b>CONQUISTAS</b> Algumas dão título e peça exclusiva na Garagem.',
+ hist:'<b>HISTÓRICO</b> Suas últimas 5 pedaladas. Toque numa para ver tudo.'};
+let dicaT=0;
+function dicaMostra(h,ms=5200){const el=document.getElementById('dica');el.innerHTML=h;el.hidden=false;el.style.pointerEvents=MODO==='abertura'?'auto':'none';
+ el.style.animation='none';void el.offsetWidth;el.style.animation='';somUi('pop');clearTimeout(dicaT);dicaT=setTimeout(()=>el.hidden=true,ms)}
+document.getElementById('dica').onclick=()=>{document.getElementById('dica').hidden=true};
+function dica(k){if(LAB()||!DICAS[k])return;CS.dicas=CS.dicas||{};if(CS.dicas[k])return;CS.dicas[k]=1;csSalvar();dicaMostra(DICAS[k])}
+// ---------- ARRASTAR: entrada ⇄ Central. A Central entra por cima acompanhando o dedo; o cenário anda um pouco (parallax)
+function cenaDesloca(x,anim){cv.classList.toggle('desliza',!!anim);cv.style.transform=x?`translateX(${(x*.05).toFixed(1)}px) scale(1.06)`:'';if(anim)setTimeout(()=>cv.classList.remove('desliza'),360)}
+function centralArrasta(dx){centralEl.classList.add('arrasta','semAnim');centralEl.classList.remove('desliza');centralEl.style.transform=dx?`translateX(${dx}px)`:'';cenaDesloca(dx?-(innerWidth-dx):0)}
+function centralSolta(sai){centralEl.classList.remove('arrasta');centralEl.classList.add('desliza');centralEl.style.transform=sai?`translateX(${innerWidth}px)`:'';cenaDesloca(0,true);
+ if(sai)whoosh(.08,.4,2200,420);setTimeout(()=>{centralEl.classList.remove('desliza');centralEl.style.transform='';if(sai)fechaCentral(true)},340)}
+{const _fc=fechaCentral;fechaCentral=function(q){_fc(q);centralEl.classList.remove('semAnim','arrasta','desliza');centralEl.style.transform=''}}
+{let a=null,engole=false;
+ const pode=()=>MODO==='abertura'&&INTRO.botoes&&!INTRO.espera&&centralEl.hidden&&nomeEl.hidden&&opEl.hidden&&cfEl.hidden&&document.getElementById('bolsoDlg').hidden&&document.getElementById('fim').hidden;
+ document.addEventListener('pointerdown',e=>{a=null;if(!pode()||e.button>0)return;if(e.target.closest&&e.target.closest('#toque,#carga'))return;
+  a={x:e.clientX,y:e.clientY,t:performance.now(),dx:0,on:false,id:e.pointerId}},true);
+ document.addEventListener('pointermove',e=>{if(!a||e.pointerId!==a.id)return;const dx=e.clientX-a.x,dy=e.clientY-a.y;
+  if(!a.on){if(dx<-14&&Math.abs(dx)>1.4*Math.abs(dy)){a.on=true;abreCentral('pedalar',true);centralArrasta(innerWidth)}else if(Math.abs(dy)>16||dx>24){a=null;return}else return}
+  a.dx=Math.min(0,dx);centralArrasta(innerWidth+a.dx)},true);
+ const fim=e=>{if(!a||(e&&e.pointerId!==a.id))return;const s=a;a=null;if(!s.on)return;engole=true;setTimeout(()=>engole=false,80);
+  const v=Math.abs(s.dx)/Math.max(1,performance.now()-s.t),abre=-s.dx>innerWidth*.25||(v>.45&&-s.dx>40);
+  centralEl.classList.remove('arrasta');centralEl.classList.add('desliza');centralEl.style.transform=abre?'':`translateX(${innerWidth}px)`;cenaDesloca(0,true);
+  if(abre)whoosh();setTimeout(()=>{centralEl.classList.remove('desliza');centralEl.style.transform='';if(!abre)fechaCentral(true)},340)};
+ document.addEventListener('pointerup',fim,true);document.addEventListener('pointercancel',fim,true);
+ document.addEventListener('click',e=>{if(engole){e.preventDefault();e.stopPropagation();engole=false}},true)}
+// ---------- CARREGANDO: barra pelas imagens; some quando tudo chegou (ou 20 s, para não travar ninguém)
+{const el=document.getElementById('carga'),bar=document.getElementById('cargaP'),t0=performance.now();
+ const vai=()=>{const n=CARGA.length,c=CARGA.filter(i=>i.complete).length,fr=n?c/n:1;bar.style.width=(fr*100).toFixed(0)+'%';
+  if(fr>=1||performance.now()-t0>20000){setTimeout(()=>{el.classList.add('fora');setTimeout(()=>el.remove(),700)},250);return}setTimeout(vai,120)};vai()}
+// ---------- TUTORIAL da 1ª vez (dentro do 1º Pedal Livre). Escurece, acende o que importa e CONGELA até você fazer a ação.
+// Núcleo em ordem (segurar → soltar → vermelho → item); depois, quando aparecem: vácuo, caminhão, subida, sprint. PULAR marca como visto.
+const tutEl=document.getElementById('tut'),tutLuz=document.getElementById('tutLuz'),tutBox=document.getElementById('tutBox'),tutDedo=document.getElementById('tutDedo');
+let TUT=null;
+const tutCongelado=()=>!!(TUT&&TUT.at&&!TUT.at.solto);
+function tutNpc(){if(!CAMV.sk)return null;return NPCS.find(n=>{if(n.quebrou||n.fim!=null)return false;const x=CAMV.bx+(n.x-S.x)*CAMV.sk;return x>CAMV.bx+CAMV.cw*.8&&x<W-CAMV.cw*.6})||null}
+const TUT_R={raio:()=>({x:botRaio.x-botRaio.r,y:botRaio.y-botRaio.r,w:botRaio.r*2,h:botRaio.r*2,circ:1}),bar:()=>HUDR.bar,rampa:()=>HUDR.rampa,
+ item:()=>{const b=botItens.find(b=>b.id==='agua')||botItens[0];return b?{x:b.x,y:b.y,w:b.w,h:b.h}:null},
+ npc:()=>{const n=tutNpc();if(!n)return null;const x=CAMV.bx+(n.x-S.x)*CAMV.sk,c=CAMV.cw;return{x:x-c*.55,y:CAMV.yc-c*1.02,w:c*1.1,h:c*1.08,circ:1}},
+ cam:()=>{const c=EV&&EV.cam;if(!c)return null;const rx=CAMV.bx+(c.d-S.x)*CAMV.sk;return{x:rx-6,y:CAMV.yc-c.tw*.56,w:c.tw+12,h:c.tw*.6}}};
+const TUT_P=[
+ {k:'segura',core:1,quando:()=>TUT.real>.8,alvo:TUT_R.raio,dedo:'segura',tit:'BORA PEDALAR!',txt:'<em>SEGURE</em> o dedo em qualquer lugar da tela (ou Espaço) para pedalar. Quanto mais tempo segurando, mais força.',feito:()=>S.hold,depois:'Isso! Sente o ritmo…'},
+ {k:'solta',core:1,quando:()=>S.holdT>1.1||TUT.dt>6,alvo:TUT_R.bar,tit:'SEU FÔLEGO',txt:'A barra <em>AMARELA</em> desce enquanto você segura. <em>SOLTE</em> o dedo e ela volta. Pedalar é segurar e soltar no ritmo.',feito:()=>!S.hold,toqueSe:()=>!S.hold,depois:'Boa! Segura e solta, segura e solta.'},
+ {k:'vermelho',core:1,quando:()=>TUT.dt>5,alvo:TUT_R.bar,tit:'O VERMELHO',txt:'É o <em>cansaço</em>: cresce com o tempo e com força alta, e não volta sozinho. Encheu de vermelho? <em>QUEBROU</em>.',toque:1},
+ {k:'item',core:1,quando:()=>TUT.dt>1.2,pula:()=>!botItens.length,alvo:TUT_R.item,dedo:'toca',tit:'ITENS',txt:'Água, banana e gel tiram cansaço e devolvem fôlego. <em>TOQUE NA ÁGUA</em> para dar um gole.',feito:()=>TUT.usou,depois:'Glub glub! Cada item tem uma recarga antes de usar de novo.'},
+ {k:'caminhao',quando:()=>{const c=EV&&EV.cam;if(!c||c.tipo!=='caminhao'||(c.fase!=='segue'&&c.fase!=='joga'))return false;return CAMV.bx+(c.d-S.x)*CAMV.sk<W*.75},alvo:TUT_R.cam,tit:'CAMINHÃO DE BANANA! 🐒',
+  txt:'Fica colado atrás dele até a barrinha encher: o macaco joga uma <em>banana</em> pra você. E o vácuo dele é dos bons.',toque:1},
+ {k:'vacuo',quando:()=>!!tutNpc(),alvo:TUT_R.npc,tit:'VÁCUO',txt:'Ciclista na frente! Cola na roda dele: atrás de alguém o vento é menor e você <em>gasta menos</em> na mesma velocidade.',toque:1},
+ {k:'subida',quando:()=>rampa(S.x)>=3,alvo:TUT_R.rampa,tit:'SUBIDA!',txt:'O número no canto é a <em>rampa</em>. Aqui o peso conta: dose a força para não torrar a barra.',toque:1},
+ {k:'sprint',quando:()=>TUT.dt>8&&barra()>=55&&!S.hold&&(TUT.feito.caminhao||TUT.km>2.5),alvo:TUT_R.raio,dedo:'segura',tit:'SPRINT',
+  txt:'Segure <em>DIRETO por 3 s</em> com a barra cheia: explode de força! Custa caro: use para pegar uma roda ou no final. Tenta agora!',feito:()=>S.hold},
+ {k:'sprint2',prio:1,solto:1,quando:()=>!!TUT.feito.sprint,tit:'SEGURA… SEGURA…',txt:'Não solta! O sprint entra em 3 s.',feito:()=>!!S.spr||TUT.real>14,depois:'BRUUUM! 🔥 Viu o tanto que gasta?'}];
+{const _u=usar;usar=function(id){const a=S.it&&S.it[id];_u(id);if(TUT&&S.it&&S.it[id]!==a)TUT.usou=true}}
+function tutLiga(){TUT={at:null,feito:{},real:0,dt:0,km:0,usou:false,hintT:0,tUlt:S.t,fim:false};tutEl.hidden=false;tutEsconde();
+ if(EV)EV.proxCam=1e12}   // o caminhão espera o básico do tutorial (aí vem logo, ver tutTick)
+function tutEsconde(){tutLuz.classList.add('off');tutBox.classList.add('off');tutDedo.className='off';tutEl.classList.remove('toca')}
+function tutSai(){if(!TUT)return;TUT=null;tutEsconde();tutEl.hidden=true}
+function tutCaixa(html){tutBox.innerHTML=html;tutBox.classList.remove('off','novo');void tutBox.offsetWidth;tutBox.classList.add('novo')}
+function tutDica(txt,seg=2.6){tutLuz.classList.add('off');tutDedo.className='off';tutEl.classList.remove('toca');tutCaixa(`<b>${txt}</b>`);
+ tutBox.style.left=(innerWidth/2-(tutBox.offsetWidth||300)/2)+'px';tutBox.style.top=(innerHeight*.2)+'px';TUT.hintT=seg}
+function tutPos(r,A){const W2=innerWidth,H2=innerHeight,bw=tutBox.offsetWidth||320,bh=tutBox.offsetHeight||110;
+ if(A.solto||!r){tutLuz.classList.add('off');tutBox.style.left=(W2/2-bw/2)+'px';tutBox.style.top=(H2*.2)+'px';return}
+ const pad=8,x=r.x-pad,y=r.y-pad,w=r.w+pad*2,h=r.h+pad*2,cx=x+w/2,cy=y+h/2;tutLuz.classList.remove('off');
+ Object.assign(tutLuz.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',borderRadius:r.circ?'50%':'16px'});
+ tutBox.style.left=clamp(cx-bw/2,10,W2-bw-10)+'px';tutBox.style.top=clamp(cy>H2*.5?y-bh-18:y+h+18,10,H2-bh-10)+'px';
+ if(A.dedo){tutDedo.style.left=cx+'px';tutDedo.style.top=cy+'px'}}
+function tutAbre(p){const modo=p.toque||(p.toqueSe&&p.toqueSe())?'toque':'acao';TUT.at=Object.assign({},p,{modo});TUT.real=0;TUT.hintT=0;
+ tutCaixa(`<b>${p.tit}</b>${p.txt}${modo==='toque'?'<small>TOQUE PARA CONTINUAR</small>':''}`);
+ tutEl.classList.toggle('toca',modo==='toque');tutDedo.className=p.dedo&&modo==='acao'?p.dedo:'off';somUi('abre');vibra(10);tutPos(p.alvo&&p.alvo(),TUT.at)}
+function tutFim(){const A=TUT&&TUT.at;if(!A)return;TUT.feito[A.k]=1;TUT.at=null;TUT.tUlt=S.t;TUT.real=0;somUi('tic');if(A.depois)tutDica(A.depois);else tutEsconde()}
+tutEl.addEventListener('click',e=>{if(e.target.id==='tutPula')return;if(TUT&&TUT.at&&TUT.at.modo==='toque')tutFim()});
+document.getElementById('tutPula').onclick=()=>{CS.tut=1;csSalvar();tutSai()};
+function tutTick(dt){if(!TUT)return;if(MODO!=='livre'||S.fim)return;
+ TUT.real+=dt;TUT.dt=S.t-TUT.tUlt;TUT.km=(S.x-S.x0)/1000;
+ if(TUT.hintT>0){TUT.hintT-=dt;if(TUT.hintT<=0&&!TUT.at){tutEsconde();if(TUT.fim){tutSai();return}}}
+ if(pausado||TUT.fim)return;
+ const A=TUT.at;
+ if(A){tutPos(A.alvo&&A.alvo(),A);if(A.modo==='acao'&&TUT.real>.35&&A.feito&&A.feito())tutFim();return}
+ let prox=TUT_P.find(p=>p.prio&&!TUT.feito[p.k]&&p.quando())||null;
+ if(!prox){const core=TUT_P.find(p=>p.core&&!TUT.feito[p.k]);
+  if(core){if(core.pula&&core.pula())TUT.feito[core.k]=1;else if(core.quando())prox=core}
+  else if(!TUT.camOk){TUT.camOk=true;if(EV&&!EV.cam)EV.proxCam=S.x+250}   // básico feito: o caminhão chega já
+  else if(TUT.dt>2&&TUT.hintT<=.5){prox=TUT_P.find(p=>!p.core&&!p.prio&&!TUT.feito[p.k]&&p.quando())||null;
+   const resta=TUT_P.filter(p=>!TUT.feito[p.k]);
+   if(!prox&&(!resta.length||(TUT.km>9&&!(TUT.feito.sprint&&!TUT.feito.sprint2)))){CS.tut=1;csSalvar();TUT.fim=true;tutDica('PRONTO! Agora é com você. Quebrou? Volta mais forte. 💪',4);return}}}
+ if(prox)tutAbre(prox)}
 let ult=performance.now();
 tam();novaDemo(true);montaPainel();cqChecar(true);
 // 28/11: 1º toque = tela cheia + deitado + som, e só então a câmera desce (a entrada completa)
@@ -1945,7 +2255,7 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){if(AC&&AC.state==='running')AC.suspend();
   if(MODO!=='abertura'&&!S.fim&&!pausado){dedos.clear();teclado=false;atualizaHold();abrePausa('PAUSA')}}
  else{if(AC&&!INTRO.espera)AC.resume();ult=performance.now()}});
-function loop(t){const dt=Math.min(.05,(t-ult)/1000);ult=t;if(!pausado){passo(dt);cqTick(dt)}desenha(pausado?0:dt);somTick();requestAnimationFrame(loop)}
+function loop(t){const dt=Math.min(.05,(t-ult)/1000);ult=t;const gelo=pausado||tutCongelado();if(!gelo){passo(dt);cqTick(dt)}desenha(gelo?0:dt);tutTick(dt);somTick();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 </script>
 </body></html>
