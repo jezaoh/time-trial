@@ -2236,7 +2236,7 @@ const TUT_P=[
   vigia:()=>{if(!EV.cam&&!EV.energ.length&&!TUT.pegouGel){TUT.re=(TUT.re||0)+1;if(TUT.re>60){TUT.re=0;tutFurgao()}}},depois:'+1 gel. Ele tira boa parte do cansaço.'},
  {k:'subida',prep:()=>terrenoTroca(tutFrente()+300,[{len:600,g:2},{len:1600,g:6},{len:500,g:1},{len:1600,g:-5}].concat(TUT_PLANO)),quando:()=>rampa(S.x)>=3,alvo:TUT_R.rampa,tit:'Subida',
   txt:'O número no canto é a <em>rampa</em>. Aqui o peso conta: dose a força para não torrar a stamina.'},
- {k:'sprint',quando:()=>TUT.dt>3&&barra()>=55&&!S.hold,alvo:TUT_R.raio,dedo:'segura',tit:'Sprint',
+ {k:'sprint',quando:()=>TUT.dt>3&&barra()>=Math.max(P.sprMin+5,Math.min(55,S.teto*.8))&&!S.hold,alvo:TUT_R.raio,dedo:'segura',tit:'Sprint',
   txt:'Segure <em>direto por 3 s</em> com a barra cheia: explode de força. Custa caro: use para pegar uma roda ou no final. Tente agora.',feito:()=>S.hold},
  {k:'sprint2',solto:1,quando:()=>true,tit:'Sprint',txt:'Não solte. O sprint entra em 3 s.',feito:()=>!!S.spr,limite:16,depois:'BRUUUM. Viu o quanto gasta?'}];
 {const _u=usar;usar=function(id){const a=S.it&&S.it[id];_u(id);if(TUT&&S.it&&S.it[id]!==a)TUT.usou=true}}
