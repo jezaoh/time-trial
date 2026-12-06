@@ -149,9 +149,9 @@ if __name__ == '__main__':
         for t in ts: render(t).save(f'previa_{t:05.2f}.jpg', quality=88)
         sys.exit()
     total = CENAS[-1]['t1']; n = int(total * FPS)
-    musica = f'{GAME}/sons/game.mp3'
+    musica = f'{GAME}/sons/menu.mp3'
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                           '-ss', '0', '-i', musica, '-filter_complex', f'[1:a]atrim=0:{total},afade=t=in:d=0.3,afade=t=out:st={total - 1.6}:d=1.6[a]',
+                           '-ss', '0', '-i', musica, '-filter_complex', f'[1:a]atrim=0:{total},afade=t=in:d=0.2,afade=t=out:st={total - 1.6}:d=1.6[a]',
                            '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
                            '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', saida], stdin=subprocess.PIPE)
     for i in range(n):
