@@ -109,6 +109,10 @@ def main():
     marca = '<meta charset="utf-8">'
     assert html.count(marca) >= 1, 'não achei o <meta charset> do poly'
     html = html.replace(marca, marca + TRAVA, 1)
+    # COMPARTILHAR: no itch o link do texto e da imagem é a página do itch (o GitHub Pages continua com o dele)
+    url_gh = "const JOGO_URL='https://jezaoh.github.io/time-trial/';"
+    assert html.count(url_gh) == 1, 'não achei o JOGO_URL do poly'
+    html = html.replace(url_gh, f"const JOGO_URL='{LINK}';")
     lista = ARQS
     saida = pathlib.Path(a.saida)
     saida.parent.mkdir(parents=True, exist_ok=True)
