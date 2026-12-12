@@ -646,7 +646,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='12/12/2026 teste 4: peso acima do FTP';
+const VERSAO='12/12/2026 teste 5: peso real (barra = tempo de dedo)';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -656,7 +656,7 @@ const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazi
  ts:40,dist:100,altEsc:220,reta:1,muro:.12,zoomV:.39,empurra:1.8,tremor:.3,vento:2.5,
  vis:60,zoom:1.15,tam:.22,faixa:.18,larg:25,incl:1,dia:4,neblina:2,cda:.34,
  nvSprint:8,nvFolego:6,nvRec:7,nvEsc:5,
- aguaQ:5,aguaFad:2,aguaSeg:2,isoQ:5,isoFad:5,isoSta:5,bananaQ:2,bananaFad:6,bananaSta:5,gelQ:5,gelFrac:10,folAgua:3,folIso:6,folBanana:6,folGel:8,folMord:.5,folVolta:2,gelTeto:15,tqLiga:1,tqSobe:90,tqEmbala:.6,tqMeia:3,tqExp:.5,tqSoAperto:1,tqAperto:.28,tqPeso:1.5,tqPesoLivre:.35,tqPesoRampa:.8,resp:1,tqPara:2.5,tqSolto:.8,tqFadMax:10,
+ aguaQ:5,aguaFad:2,aguaSeg:2,isoQ:5,isoFad:5,isoSta:5,bananaQ:2,bananaFad:6,bananaSta:5,gelQ:5,gelFrac:10,folAgua:3,folIso:6,folBanana:6,folGel:8,folMord:.5,folVolta:2,gelTeto:15,tqLiga:1,tqSobe:90,tqEmbala:.6,tqMeia:3,tqExp:.5,tqSoAperto:1,tqAperto:.28,tqPeso:1.5,tqPesoLivre:.35,tqPesoRampa:.8,resp:1,prLiga:1,prSobe:50,prD:7.5,prExp:1.3,prMax:28,prRec:7.5,prMeio:.7,prRes:3,prLivre:1,prRampa:1,tqPara:2.5,tqSolto:.8,tqFadMax:10,
  cdAgua:3,cdIso:4,cdBanana:6,cdGel:8,cdAzul:8,
  som:1,musica:1,efeitos:.8,eco:1,lab:1};   // lab: só GM (?gm=1): build e itens dos ajustes
 const P=Object.assign({},PADRAO);
@@ -735,6 +735,17 @@ const SL=[
  ['tqPesoLivre','Gás vence o peso depois de (s)',0,2,.05,'Segurando mais que isso o peso vai sumindo (o sprint chega no teto).'],
  ['tqPesoRampa','…em quanto tempo some (s)',.1,3,.1,''],
  ['resp','Respiração acima do FTP',0,2,.1,'Volume da respiração ofegante (0 = desliga).'],
+ ['PESO REAL (12/12, teste 5: barra = tempo de dedo × força)'],
+ ['prLiga','Peso real ligado',0,1,1,'1 = sem mordida: segurando a barra desce sem parar (mais rápido quanto maior o %), soltou ela para e volta devagar; o % sobe com resistência. 0 = barra com mordida (teste 4).'],
+ ['prSobe','Subida dos watts (% FTP/s)',5,150,1,'Subida segurando com o peso real (o embalo e a resistência agem em cima disso).'],
+ ['prD','Barra: gasto segurando no FTP (%/s)',1,30,.5,'Quanto a barra desce por segundo de dedo a 100% do FTP.'],
+ ['prExp','Barra: curva do gasto',.3,3,.05,'Maior = watts altos gastam muito mais que baixos.'],
+ ['prMax','Barra: gasto máximo (%/s)',5,60,1,'No talo (sprint) não gasta mais que isso.'],
+ ['prRec','Barra: volta solto (%/s)',.5,30,.5,'Quanto a barra volta por segundo com o dedo fora.'],
+ ['prMeio','Resistência: metade em (% FTP/100)',.2,2,.05,'Nesse % a subida dos watts já está pela metade. Menor = pesa mais cedo.'],
+ ['prRes','Resistência: curva',.5,6,.1,'Maior = leve até perto do meio e pesado logo depois.'],
+ ['prLivre','Gás vence a resistência depois de (s)',.2,3,.05,'Segurando mais que isso a resistência vai sumindo (sprint).'],
+ ['prRampa','…em quanto tempo some (s)',.1,3,.1,''],
  ['tqSoAperto','Só gasta com o dedo no botão',0,1,1,'1 = soltou, o vermelho não cresce (mesmo com os watts ainda caindo). 0 = gasta pelos watts o tempo todo.'],
  ['tqAperto','Parte do tempo apertado no FTP',.05,1,.01,'Compensa o gasto só no aperto: apertado, o vermelho cresce ÷ (isto × %FTP). 0,28 ≈ o mesmo gasto total do jeito antigo num ritmo de toques.'],
  ['tqPara','Parou de tocar depois de (s)',.5,6,.1,'Sem nenhum toque por esse tempo = parou de pedalar.'],
@@ -1119,7 +1130,8 @@ function holdPara(pw){if(pw<=alvoDe(0))return 0;let a=0,b=12;for(let i=0;i<30;i+
 function sprintPlano(teto){const bd=B(),F=FTPv(),c=clamp((teto-50)/50,0,1),q=clamp((teto-P.sprMin)/Math.max(1,50-P.sprMin),0,1);
  const fr=teto>=50?P.sprPicoMeio/100+(1-P.sprPicoMeio/100)*c:P.sprPicoMeio/100*(.65+.35*q);
  return{dur:P.sprMeio+(P.sprCheia-P.sprMeio)*c,pico:F+(bd.pMax-F)*fr,custo:P.sprCusto*teto/100*bd.folSpr}}
-const TQ=()=>P.tqLiga>.5&&!TUT;   // 12/12: controle novo (o tutorial continua com o antigo)
+const TQ=()=>P.tqLiga>.5&&!TUT;
+const PR=()=>TQ()&&P.prLiga>.5;   // 12/12 teste 5: peso real   // 12/12: controle novo (o tutorial continua com o antigo)
 function passo(dt){
  const F=FTPv(),bd=B();
  S.t+=dt;
@@ -1137,8 +1149,8 @@ function passo(dt){
  const sprint=!!S.spr;S.sprintAnt=sprint;
  if(sprint){S.pw+=(S.spr.pico-S.pw)*Math.min(1,dt*10);S.pw=Math.min(S.pw,S.spr.pico)}
  else if(TQ()){   // 12/12: segurar = gás (embala quanto mais segura); soltou = os watts escapam, mais rápido quanto maior o % do FTP; parou de tocar = cai
-  if(S.hold){const rq=S.pw/F,pe=rq>1?Math.pow(rq,-P.tqPeso):1,lv=clamp((S.holdT-P.tqPesoLivre)/Math.max(.05,P.tqPesoRampa),0,1);   // 12/12 teste 4: acima do FTP o toque pesa (marcha pesada); segurando, o gás vence o peso
-   S.pw+=F*P.tqSobe/100*(1+P.tqEmbala*S.holdT)*(pe+(1-pe)*lv)*dt}
+  if(S.hold){const rq=S.pw/F,pr=PR(),pe=pr?1/(1+Math.pow(Math.max(0,rq)/P.prMeio,P.prRes)):rq>1?Math.pow(rq,-P.tqPeso):1,lv=pr?clamp((S.holdT-P.prLivre)/Math.max(.05,P.prRampa),0,1):clamp((S.holdT-P.tqPesoLivre)/Math.max(.05,P.tqPesoRampa),0,1);   // 12/12 teste 4: acima do FTP o toque pesa (marcha pesada); segurando, o gás vence o peso
+   S.pw+=F*(pr?P.prSobe:P.tqSobe)/100*(1+P.tqEmbala*S.holdT)*(pe+(1-pe)*lv)*dt}
   else{const h=S.t-(S.soltouT||0)>P.tqPara?P.tqSolto:P.tqMeia*Math.pow(Math.max(.1,S.pw/F),-P.tqExp);S.pw*=Math.exp(-dt*Math.LN2/h);if(S.pw<3)S.pw=0}}
  else if(S.hold){const al=alvoDe(S.holdT);S.pw+=(al-S.pw)*Math.min(1,dt*10)}
  else S.pw*=Math.exp(-dt*Math.LN2/(S.pw>F?.6:3));
@@ -1152,6 +1164,9 @@ function passo(dt){
  if(sprint){const sp=S.spr,resta=Math.max(dt,sp.dur-sp.t),d=barra()*Math.min(1,dt/resta),cf=Math.min(d,sp.custo*Math.min(dt,resta)/sp.dur);
   S.teto-=cf;S.ms+=d-cf;S.msV=0;                               // o amarelo escorre até zerar no fim; o preço vira fadiga, o resto volta devagar (sprVolta)
   sp.t+=dt;if(sp.t>=sp.dur||barra()<.5){S.spr=null;S.sprFeito=true;S.tw=tv;S.pw=Math.min(S.pw,tv)}}   // zerou: corta na hora (sem rabo de watts)
+ else if(S.hold&&PR()){const fk=folOn()?P.folMord:1;   // peso real: a barra desce enquanto o dedo está no botão, mais rápido com mais watts
+  S.mord=Math.min(S.teto-S.ms,S.mord+Math.min(P.prMax,P.prD*Math.pow(Math.max(r,.05),P.prExp))*dur*fk*dt)}
+ else if(PR()){S.acum=0;S.mord=Math.max(0,S.mord-P.prRec*bd.rec*(folOn()?P.folVolta:1)*dt)}   // soltou: para de gastar e volta devagar
  else if(S.hold){const fk=folOn()?P.folMord:1;S.acum+=P.come*r*dur*dt*fk;                          // respiração do toque (igual à do dono)
   const alvo=(P.toque+P.morde*Math.pow(Math.min(r,1.3),1.6))*dur*fk+S.acum;
   S.mord=Math.min(S.teto-S.ms,S.mord+Math.max(0,alvo-S.mord)*Math.min(1,dt/P.tauIn))}
@@ -2008,7 +2023,8 @@ let RESP=null;
 function somTick(){if(!AC)return;const t=AC.currentTime,kmh=S.v*3.6,on=P.som>.5,cor=!pausado&&!S.fim&&!(typeof tutCongelado==='function'&&tutCongelado()),
  ped=cor&&S.pw>=25?clamp(.3+kmh/45*.7,0,1):0,livre=cor&&S.pw<25&&kmh>3?clamp(.35+kmh/50*.65,0,1):0;
  gMus.gain.setTargetAtTime(on?P.musica*.5*(pausado||!cor?.4:1):0,t,.1);gSfx.gain.setTargetAtTime(on?P.efeitos:0,t,.08);
- if(LP.pedal){LP.pedal.g.gain.setTargetAtTime(ped*.85,t,.12);LP.pedal.s.playbackRate.setTargetAtTime(clamp(.75+kmh/40*.55,.7,1.5),t,.15)}
+ const rF=S.pw/Math.max(1,FTPv());   // 12/12: a pedalada soa pela FORÇA também (mais grave e mais alta apertando)
+ if(LP.pedal){LP.pedal.g.gain.setTargetAtTime(ped*.85*(.65+.45*clamp(rF,0,1.5)/1.5),t,.08);LP.pedal.s.playbackRate.setTargetAtTime(clamp(.7+kmh/40*.45+.18*clamp(rF-.6,0,1),.65,1.5),t,.1)}
  if(LP.freewheel){LP.freewheel.g.gain.setTargetAtTime(livre*1.2,t,.12);LP.freewheel.s.playbackRate.setTargetAtTime(clamp(.8+kmh/50*.5,.7,1.4),t,.15)}
  if(LP.game)LP.game.g.gain.setTargetAtTime(0,t,.6);if(LP.menu)LP.menu.g.gain.setTargetAtTime(1,t,.6);   // 28/11 (dono): a música do menu toca no jogo inteiro
  // 12/12 teste 4: respiração ofegante acima do FTP (ruído filtrado, inspira/expira mais rápido quanto mais forte)
