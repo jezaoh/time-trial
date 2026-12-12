@@ -646,7 +646,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='12/12/2026 teste B: fôlego dos itens';
+const VERSAO='12/12/2026 teste: segurar = gás, tocar = manter';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -656,7 +656,7 @@ const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazi
  ts:40,dist:100,altEsc:220,reta:1,muro:.12,zoomV:.39,empurra:1.8,tremor:.3,vento:2.5,
  vis:60,zoom:1.15,tam:.22,faixa:.18,larg:25,incl:1,dia:4,neblina:2,cda:.34,
  nvSprint:8,nvFolego:6,nvRec:7,nvEsc:5,
- aguaQ:5,aguaFad:2,aguaSeg:2,isoQ:5,isoFad:5,isoSta:5,bananaQ:2,bananaFad:6,bananaSta:5,gelQ:5,gelFrac:10,folAgua:3,folIso:6,folBanana:6,folGel:8,folMord:.5,folVolta:2,gelTeto:15,
+ aguaQ:5,aguaFad:2,aguaSeg:2,isoQ:5,isoFad:5,isoSta:5,bananaQ:2,bananaFad:6,bananaSta:5,gelQ:5,gelFrac:10,folAgua:3,folIso:6,folBanana:6,folGel:8,folMord:.5,folVolta:2,gelTeto:15,tqLiga:1,tqSobe:40,tqEmbala:1.2,tqMeia:11.6,tqExp:.8,tqPara:2.5,tqSolto:.8,tqFadMax:10,
  cdAgua:3,cdIso:4,cdBanana:6,cdGel:8,cdAzul:8,
  som:1,musica:1,efeitos:.8,eco:1,lab:1};   // lab: só GM (?gm=1): build e itens dos ajustes
 const P=Object.assign({},PADRAO);
@@ -725,6 +725,15 @@ const SL=[
  ['bananaSta','Banana: devolve de stamina',0,100,1,'Enche a barra (em 1,5 s).'],
  ['gelQ','Gel: quantidade',0,10,1,'Tecla 4.'],
  ['gelFrac','Gel: tira da fadiga acumulada (%)',0,100,1,'Na hora. 2º gel rende 75%, 3º 55%, depois 40%.'],
+ ['CONTROLE NOVO (12/12, teste: segurar = gás, tocar = manter)'],
+ ['tqLiga','Controle novo ligado',0,1,1,'1 = segurar sobe os watts até o teto (o sprint é só segurar até lá em cima), tocar mantém. 0 = controle antigo (sprint depois de 3 s). No tutorial vale sempre o antigo.'],
+ ['tqSobe','Gás: subida inicial (% FTP/s)',5,150,1,'Quanto os watts sobem por segundo logo que encosta.'],
+ ['tqEmbala','Gás: embalo (×/s)',0,5,.1,'Quanto mais tempo segura, mais rápido sobe. 1,2 ≈ de 250 a 1.000 W em ~2,6 s.'],
+ ['tqMeia','Manter: queda no FTP (s)',2,40,.1,'Soltou, os watts caem pela metade nesse tempo quando você está no FTP. Maior = toques mais calmos.'],
+ ['tqExp','Manter: curva da queda',0,2,.05,'Acima do FTP cai mais rápido, abaixo mais devagar. 0 = igual em qualquer %. 0,8 ≈ 60% toque a cada 2 s, 100% a cada 0,8 s, 150% ~3 por segundo.'],
+ ['tqPara','Parou de tocar depois de (s)',.5,6,.1,'Sem nenhum toque por esse tempo = parou de pedalar.'],
+ ['tqSolto','Parou: queda (s)',.2,5,.1,'Meia-vida dos watts quando você parou de tocar.'],
+ ['tqFadMax','Fadiga máx. no talo (/s)',1,40,.5,'Acima de ~450 W o vermelho não cresce mais rápido que isso por segundo (o antigo sprint de 5 s custava ~50).'],
  ['FÔLEGO DO ITEM (12/12, teste B: usou, sente no dedo)'],
  ['folAgua','Água: fôlego (s)',0,15,.5,'Depois do gole, por esse tempo a barra morde menos e volta mais rápido.'],
  ['folIso','Isotônico: fôlego (s)',0,15,.5,''],
@@ -1104,25 +1113,31 @@ function holdPara(pw){if(pw<=alvoDe(0))return 0;let a=0,b=12;for(let i=0;i<30;i+
 function sprintPlano(teto){const bd=B(),F=FTPv(),c=clamp((teto-50)/50,0,1),q=clamp((teto-P.sprMin)/Math.max(1,50-P.sprMin),0,1);
  const fr=teto>=50?P.sprPicoMeio/100+(1-P.sprPicoMeio/100)*c:P.sprPicoMeio/100*(.65+.35*q);
  return{dur:P.sprMeio+(P.sprCheia-P.sprMeio)*c,pico:F+(bd.pMax-F)*fr,custo:P.sprCusto*teto/100*bd.folSpr}}
+const TQ=()=>P.tqLiga>.5&&!TUT;   // 12/12: controle novo (o tutorial continua com o antigo)
 function passo(dt){
  const F=FTPv(),bd=B();
  S.t+=dt;
  if(MODO==='abertura'){S.hold=false;S.pw=0}   // abertura: o ciclista desce embalado, pés parados nos pedais
  // reapertou: o sprint tem que ser segurado de novo do zero (antes o tempo vinha dos watts e o "pisca" religava o sprint)
- if(S.hold&&!S.holdAnt){S.holdT=Math.min(holdPara(S.pw),P.sprintApos*.6);S.verdeIni=barra();S.segT=0}   // amarelo de antes da mordida
+ if(!S.hold&&S.holdAnt)S.soltouT=S.t;
+ if(S.hold&&!S.holdAnt){S.holdT=TQ()?0:Math.min(holdPara(S.pw),P.sprintApos*.6);S.verdeIni=barra();S.segT=0}   // amarelo de antes da mordida
  if(S.hold){S.holdT+=dt;S.segT+=dt}else{S.holdT=0;S.segT=0;S.spr=null;S.sprFeito=false}   // segT = tempo segurando DESTE toque (o sprint exige sprintApos inteiro)
  S.holdAnt=S.hold;
  // 27/11: barra AMARELA (stamina) e VERMELHA (fadiga) coladas. O sprint gasta o amarelo (pode zerar; zerou, acabou o sprint);
  // parte do gasto vira fadiga; soltou, o amarelo volta até o vermelho. Só a fadiga no fim derruba (QUEBROU).
- if(S.hold&&!S.spr&&!S.sprFeito&&S.segT>P.sprintApos){
+ if(!TQ()&&S.hold&&!S.spr&&!S.sprFeito&&S.segT>P.sprintApos){
   if(S.verdeIni>=P.sprMin){S.spr=Object.assign(sprintPlano(S.verdeIni),{t:0});S.pico=0;S.mord=Math.max(0,S.teto-S.ms-S.verdeIni)}else S.sprFeito=true}   // a mordida volta: o amarelo na tela é o combustível do sprint
  const sprint=!!S.spr;S.sprintAnt=sprint;
  if(sprint){S.pw+=(S.spr.pico-S.pw)*Math.min(1,dt*10);S.pw=Math.min(S.pw,S.spr.pico)}
+ else if(TQ()){   // 12/12: segurar = gás (embala quanto mais segura); soltou = os watts escapam, mais rápido quanto maior o % do FTP; parou de tocar = cai
+  if(S.hold)S.pw+=F*P.tqSobe/100*(1+P.tqEmbala*S.holdT)*dt;
+  else{const h=S.t-(S.soltouT||0)>P.tqPara?P.tqSolto:P.tqMeia*Math.pow(Math.max(.1,S.pw/F),-P.tqExp);S.pw*=Math.exp(-dt*Math.LN2/h);if(S.pw<3)S.pw=0}}
  else if(S.hold){const al=alvoDe(S.holdT);S.pw+=(al-S.pw)*Math.min(1,dt*10)}
  else S.pw*=Math.exp(-dt*Math.LN2/(S.pw>F?.6:3));
  // fora do sprint: teto de watts pelo verde (vazio = tetoVazio% do FTP)
- const b=barra(),tv=F*P.tetoVazio/100;
- if(!sprint){const tw=tv+(bd.pMax-tv)*Math.pow(clamp(b/100,0,1),1.3)+(S.fol&&S.fol.gel&&folOn()?F*P.gelTeto/100:0);S.tw+=(tw-S.tw)*Math.min(1,dt*6);S.pw=Math.min(S.pw,S.tw,bd.pMax)}
+ const b=barra(),tv=F*P.tetoVazio/100,bT=TQ()&&S.hold?Math.max(b,S.verdeIni):b;   // 12/12: no controle novo o teto vem da barra de ANTES da mordida (a mordida do toque não puxa o teto)
+ if(TQ()&&S.hold&&b<1&&S.pw>tv)S.pw=tv;   // segurando com a barra seca: o gás acaba na hora (como o fim do sprint)
+ if(!sprint){const tw=tv+(bd.pMax-tv)*Math.pow(clamp(bT/100,0,1),1.3)+(S.fol&&S.fol.gel&&folOn()?F*P.gelTeto/100:0);S.tw+=(tw-S.tw)*Math.min(1,dt*6);S.pw=Math.min(S.pw,S.tw,bd.pMax)}
  else S.tw=S.pw;
  if(sprint)S.pico=Math.max(S.pico,S.pw);
  const r=S.pw/F,baixa=1-b/100,dur=1+P.dureza*baixa*baixa;
@@ -1135,7 +1150,7 @@ function passo(dt){
  else{S.acum=0;S.mord*=Math.exp(-dt*bd.rec*(folOn()?P.folVolta:1)/(P.volta*dur))}
  if(!sprint&&S.ms>0){if(!S.msV)S.msV=S.ms/Math.max(.1,P.sprVolta);S.ms=Math.max(0,S.ms-S.msV*bd.rec*dt)}   // volta linear do gasto do sprint
  if(S.hold&&!sprint&&b<3)S.teto-=P.vazio*bd.fol*dt;   // segurando com o verde vazio: o vermelho avança rápido até quebrar
- if(!sprint)S.teto-=fadHora(r)*bd.fol*dt*P.ts/3600;   // fadiga do tempo de PROVA (o sprint tem preço próprio)
+ if(!sprint)S.teto-=(TQ()?Math.min(fadHora(r)*bd.fol*P.ts/3600,P.tqFadMax*bd.folSpr):fadHora(r)*bd.fol*P.ts/3600)*dt;   // fadiga do tempo de PROVA (o sprint tem preço próprio)
  S.teto=Math.max(TUT?35:0,S.teto);   // 06/12: no tutorial o cansaço não passa de 65% (ninguém quebra antes de aprender)
  // em pé: acima de empeLiga% do FTP por 0,3 s; senta abaixo de empeSai%
  const pc=r*100;S.empeT=pc>P.empeLiga?(S.empeT||0)+dt:0;
