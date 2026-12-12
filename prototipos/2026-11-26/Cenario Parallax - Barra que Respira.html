@@ -646,7 +646,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='12/12/2026 teste 5: peso real (barra = tempo de dedo)';
+const VERSAO='12/12/2026 teste 6: alívio ao soltar + sprint';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -656,7 +656,7 @@ const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazi
  ts:40,dist:100,altEsc:220,reta:1,muro:.12,zoomV:.39,empurra:1.8,tremor:.3,vento:2.5,
  vis:60,zoom:1.15,tam:.22,faixa:.18,larg:25,incl:1,dia:4,neblina:2,cda:.34,
  nvSprint:8,nvFolego:6,nvRec:7,nvEsc:5,
- aguaQ:5,aguaFad:2,aguaSeg:2,isoQ:5,isoFad:5,isoSta:5,bananaQ:2,bananaFad:6,bananaSta:5,gelQ:5,gelFrac:10,folAgua:3,folIso:6,folBanana:6,folGel:8,folMord:.5,folVolta:2,gelTeto:15,tqLiga:1,tqSobe:90,tqEmbala:.6,tqMeia:3,tqExp:.5,tqSoAperto:1,tqAperto:.28,tqPeso:1.5,tqPesoLivre:.35,tqPesoRampa:.8,resp:1,prLiga:1,prSobe:50,prD:7.5,prExp:1.3,prMax:28,prRec:7.5,prMeio:.7,prRes:3,prLivre:1,prRampa:1,tqPara:2.5,tqSolto:.8,tqFadMax:10,
+ aguaQ:5,aguaFad:2,aguaSeg:2,isoQ:5,isoFad:5,isoSta:5,bananaQ:2,bananaFad:6,bananaSta:5,gelQ:5,gelFrac:10,folAgua:3,folIso:6,folBanana:6,folGel:8,folMord:.5,folVolta:2,gelTeto:15,tqLiga:1,tqSobe:90,tqEmbala:.6,tqMeia:3,tqExp:.5,tqSoAperto:1,tqAperto:.28,tqPeso:1.5,tqPesoLivre:.35,tqPesoRampa:.8,resp:1,prLiga:1,prSobe:50,prD:7.5,prExp:1.3,prMax:18,prRec:4.5,prAlivio:.45,prAlivioW:.15,prAlivioT:.2,prSprint:2.5,prTetoExp:.5,prFim:20,expira:1,prMeio:.7,prRes:3,prLivre:1,prRampa:1,tqPara:2.5,tqSolto:.8,tqFadMax:10,
  cdAgua:3,cdIso:4,cdBanana:6,cdGel:8,cdAzul:8,
  som:1,musica:1,efeitos:.8,eco:1,lab:1};   // lab: só GM (?gm=1): build e itens dos ajustes
 const P=Object.assign({},PADRAO);
@@ -742,6 +742,13 @@ const SL=[
  ['prExp','Barra: curva do gasto',.3,3,.05,'Maior = watts altos gastam muito mais que baixos.'],
  ['prMax','Barra: gasto máximo (%/s)',5,60,1,'No talo (sprint) não gasta mais que isso.'],
  ['prRec','Barra: volta solto (%/s)',.5,30,.5,'Quanto a barra volta por segundo com o dedo fora.'],
+ ['prAlivio','Alívio ao soltar (parte da pedalada)',0,1,.01,'Soltou: essa parte do que a pedalada gastou volta rápido (o respiro). O resto fica gasto. Até o FTP.'],
+ ['prAlivioW','Alívio: perde por %FTP acima',0,.5,.01,'Acima do FTP o alívio é menor: − isto × (%FTP−1). Nunca abaixo de 10%.'],
+ ['prAlivioT','Alívio: velocidade (s)',.05,1,.05,'Meia-vida do respiro.'],
+ ['prSprint','Sprint: embalo extra (×)',1,6,.1,'Depois que o gás vence a resistência, os watts sobem isso mais rápido (chega ao pico antes de a barra acabar).'],
+ ['prTetoExp','Sprint: teto pela barra (curva)',.2,2,.05,'Menor = o teto depende menos da barra (0,5 ≈ com 70% chega a ~85% do pico).'],
+ ['prFim','Sprint: começa a morrer abaixo de (%)',1,50,1,'Com a barra abaixo disso os watts vão caindo junto com ela (sem corte seco).'],
+ ['expira','Expirada ao soltar',0,2,.1,'Volume da expirada depois de um esforço forte (0 = desliga).'],
  ['prMeio','Resistência: metade em (% FTP/100)',.2,2,.05,'Nesse % a subida dos watts já está pela metade. Menor = pesa mais cedo.'],
  ['prRes','Resistência: curva',.5,6,.1,'Maior = leve até perto do meio e pesado logo depois.'],
  ['prLivre','Gás vence a resistência depois de (s)',.2,3,.05,'Segurando mais que isso a resistência vai sumindo (sprint).'],
@@ -1150,23 +1157,27 @@ function passo(dt){
  if(sprint){S.pw+=(S.spr.pico-S.pw)*Math.min(1,dt*10);S.pw=Math.min(S.pw,S.spr.pico)}
  else if(TQ()){   // 12/12: segurar = gás (embala quanto mais segura); soltou = os watts escapam, mais rápido quanto maior o % do FTP; parou de tocar = cai
   if(S.hold){const rq=S.pw/F,pr=PR(),pe=pr?1/(1+Math.pow(Math.max(0,rq)/P.prMeio,P.prRes)):rq>1?Math.pow(rq,-P.tqPeso):1,lv=pr?clamp((S.holdT-P.prLivre)/Math.max(.05,P.prRampa),0,1):clamp((S.holdT-P.tqPesoLivre)/Math.max(.05,P.tqPesoRampa),0,1);   // 12/12 teste 4: acima do FTP o toque pesa (marcha pesada); segurando, o gás vence o peso
-   S.pw+=F*(pr?P.prSobe:P.tqSobe)/100*(1+P.tqEmbala*S.holdT)*(pe+(1-pe)*lv)*dt}
+   S.pw+=F*(pr?P.prSobe:P.tqSobe)/100*(1+P.tqEmbala*S.holdT)*(pe+(1-pe)*lv)*(pr?1+(P.prSprint-1)*lv:1)*dt}
   else{const h=S.t-(S.soltouT||0)>P.tqPara?P.tqSolto:P.tqMeia*Math.pow(Math.max(.1,S.pw/F),-P.tqExp);S.pw*=Math.exp(-dt*Math.LN2/h);if(S.pw<3)S.pw=0}}
  else if(S.hold){const al=alvoDe(S.holdT);S.pw+=(al-S.pw)*Math.min(1,dt*10)}
  else S.pw*=Math.exp(-dt*Math.LN2/(S.pw>F?.6:3));
  // fora do sprint: teto de watts pelo verde (vazio = tetoVazio% do FTP)
  const b=barra(),tv=F*P.tetoVazio/100,bT=TQ()&&S.hold?Math.max(b,S.verdeIni):b;   // 12/12: no controle novo o teto vem da barra de ANTES da mordida (a mordida do toque não puxa o teto)
- if(TQ()&&S.hold&&b<1&&S.pw>tv)S.pw=tv;   // segurando com a barra seca: o gás acaba na hora (como o fim do sprint)
- if(!sprint){const tw=tv+(bd.pMax-tv)*Math.pow(clamp(bT/100,0,1),1.3)+(S.fol&&S.fol.gel&&folOn()?F*P.gelTeto/100:0);S.tw+=(tw-S.tw)*Math.min(1,dt*6);S.pw=Math.min(S.pw,S.tw,bd.pMax)}
+ if(TQ()&&!PR()&&S.hold&&b<1&&S.pw>tv)S.pw=tv;   // segurando com a barra seca: o gás acaba na hora (como o fim do sprint)
+ if(!sprint){const tw=(PR()?tv+(bd.pMax-tv)*Math.pow(clamp(bT/100,0,1),P.prTetoExp)*(S.hold?clamp(b/P.prFim,0,1):1):tv+(bd.pMax-tv)*Math.pow(clamp(bT/100,0,1),1.3))+(S.fol&&S.fol.gel&&folOn()?F*P.gelTeto/100:0);S.tw+=(tw-S.tw)*Math.min(1,dt*6);S.pw=Math.min(S.pw,S.tw,bd.pMax)}
  else S.tw=S.pw;
  if(sprint)S.pico=Math.max(S.pico,S.pw);
  const r=S.pw/F,baixa=1-b/100,dur=1+P.dureza*baixa*baixa;
  if(sprint){const sp=S.spr,resta=Math.max(dt,sp.dur-sp.t),d=barra()*Math.min(1,dt/resta),cf=Math.min(d,sp.custo*Math.min(dt,resta)/sp.dur);
   S.teto-=cf;S.ms+=d-cf;S.msV=0;                               // o amarelo escorre até zerar no fim; o preço vira fadiga, o resto volta devagar (sprVolta)
   sp.t+=dt;if(sp.t>=sp.dur||barra()<.5){S.spr=null;S.sprFeito=true;S.tw=tv;S.pw=Math.min(S.pw,tv)}}   // zerou: corta na hora (sem rabo de watts)
- else if(S.hold&&PR()){const fk=folOn()?P.folMord:1;   // peso real: a barra desce enquanto o dedo está no botão, mais rápido com mais watts
-  S.mord=Math.min(S.teto-S.ms,S.mord+Math.min(P.prMax,P.prD*Math.pow(Math.max(r,.05),P.prExp))*dur*fk*dt)}
- else if(PR()){S.acum=0;S.mord=Math.max(0,S.mord-P.prRec*bd.rec*(folOn()?P.folVolta:1)*dt)}   // soltou: para de gastar e volta devagar
+ else if(S.hold&&PR()){const fk=folOn()?P.folMord:1;S.alivio=0;   // peso real: a barra desce enquanto o dedo está no botão, mais rápido com mais watts
+  const gq=Math.min(S.teto-S.ms-S.mord,Math.min(P.prMax,P.prD*Math.pow(Math.max(r,.05),P.prExp))*dur*fk*dt);S.mord+=Math.max(0,gq);S.pedGasto=(S.pedGasto||0)+Math.max(0,gq);S.pedPico=Math.max(S.pedPico||0,r)}
+ else if(PR()){S.acum=0;const fv=folOn()?P.folVolta:1;
+  if(S.pedGasto>0){const fr=Math.max(.1,P.prAlivio-P.prAlivioW*Math.max(0,(S.pedPico||0)-1));S.alivio=(S.alivio||0)+S.pedGasto*fr;   // 12/12 teste 6: soltou = respiro: parte do que ESTA pedalada gastou volta rápido
+   if(S.pedPico>1.05&&S.pedGasto>1.5){S.expT=S.t;S.expA=clamp((S.pedPico-1)/1.2,.3,1)}S.pedGasto=0;S.pedPico=0}
+  const qa=Math.min(S.alivio||0,(S.alivio||0)*Math.min(1,dt*Math.LN2/P.prAlivioT*bd.rec*fv));S.alivio=(S.alivio||0)-qa;
+  S.mord=Math.max(0,S.mord-qa-P.prRec*bd.rec*fv*dt)}   // e o resto volta devagar
  else if(S.hold){const fk=folOn()?P.folMord:1;S.acum+=P.come*r*dur*dt*fk;                          // respiração do toque (igual à do dono)
   const alvo=(P.toque+P.morde*Math.pow(Math.min(r,1.3),1.6))*dur*fk+S.acum;
   S.mord=Math.min(S.teto-S.ms,S.mord+Math.max(0,alvo-S.mord)*Math.min(1,dt/P.tauIn))}
@@ -2031,7 +2042,8 @@ function somTick(){if(!AC)return;const t=AC.currentTime,kmh=S.v*3.6,on=P.som>.5,
  if(!RESP){try{const n=AC.sampleRate*2,bf=AC.createBuffer(1,n,AC.sampleRate),dd=bf.getChannelData(0);for(let i=0;i<n;i++)dd[i]=Math.random()*2-1;
   const sr=AC.createBufferSource();sr.buffer=bf;sr.loop=true;const fl=AC.createBiquadFilter();fl.type='bandpass';fl.frequency.value=900;fl.Q.value=.8;const g=AC.createGain();g.gain.value=0;sr.connect(fl);fl.connect(g);g.connect(gSfx);sr.start();RESP={g,fl,ph:0,t:t}}catch(e){RESP={g:null}}}
  if(RESP.g){const rr=S.pw/Math.max(1,FTPv()),a=cor&&MODO!=='abertura'?clamp((rr-1)/.7,0,1):0,dtr=Math.min(.1,t-RESP.t);RESP.t=t;RESP.ph+=dtr*Math.PI*2*(.55+.9*clamp(rr-1,0,1.2));
-  const ci=Math.sin(RESP.ph),env=Math.pow(Math.abs(ci),1.6);RESP.fl.frequency.setTargetAtTime(ci>0?1300:700,t,.05);RESP.g.gain.setTargetAtTime(a*P.resp*.32*env,t,.04)}
+  const ci=Math.sin(RESP.ph),env=Math.pow(Math.abs(ci),1.6),ex=cor&&S.expT!=null?Math.max(0,1-(S.t-S.expT)/.45):0;   // expirada ao soltar depois de esforço forte
+  RESP.fl.frequency.setTargetAtTime(ex>.05?600+500*ex:ci>0?1300:700,t,.04);RESP.g.gain.setTargetAtTime(Math.max(a*P.resp*.32*env,ex*ex*(S.expA||.5)*P.expira*.5),t,.03)}
  if(LP.caminhao){const c=EV&&EV.cam,d=c&&cor?Math.abs(CAMV.bx+(c.d-S.x)*CAMV.sk+c.tw/2-CAMV.bx):1e9;LP.caminhao.g.gain.setTargetAtTime(clamp(1-d/(W*.9),0,1)*.7,t,.2)}}
 const pausaEl=document.getElementById('pausa');
 function abrePausa(t='PAUSA',sub=''){pausado=true;document.getElementById('pTit').textContent=t;document.getElementById('pSub').textContent=sub;
