@@ -442,7 +442,7 @@ const I18N={
  'Próximos 10 km':'Next 10 km','Vel. média':'Avg speed','Pot. média':'Avg power','Toque ou segure em qualquer lugar da tela (ou Espaço)':'Tap or hold anywhere on the screen (or Space)',
  'GEL AZUL: VIDA EXTRA!':'BLUE GEL: EXTRA LIFE!','BANANA DO MACACO: USOU NA HORA!':'MONKEY BANANA: EATEN ON THE SPOT!','+1 BANANA DO MACACO!':'+1 MONKEY BANANA!',
  'GEL DO FURGÃO: USOU NA HORA!':'VAN GEL: USED ON THE SPOT!','+1 GEL NO BOLSO!':'+1 GEL IN YOUR POCKET!','+1 GOLE DE ÁGUA':'+1 SIP OF WATER',
- 'ÁGUA DO TORCEDOR! −FADIGA':'WATER FROM A FAN! −FATIGUE','Água! Água!':'Water! Water!','ÁGUA':'WATER','ISOTÔNICO':'SPORTS DRINK','BANANA':'BANANA','GEL':'GEL',
+ 'ÁGUA DO TORCEDOR! −FADIGA':'WATER FROM A FAN! −FATIGUE','FÔLEGO!':'SECOND WIND!','Água! Água!':'Water! Water!','ÁGUA':'WATER','ISOTÔNICO':'SPORTS DRINK','BANANA':'BANANA','GEL':'GEL',
  'GEL AZUL':'BLUE GEL','LAB':'LAB',
  // patentes, ritmo, atributos, loja
  'INICIANTE':'ROOKIE','INTERMEDIÁRIO':'INTERMEDIATE','ESPORTE':'SPORT','ELITE':'ELITE','SEMIPROFISSIONAL':'SEMI-PRO','ESTRELA NACIONAL':'NATIONAL STAR','NÍVEL MUNDIAL':'WORLD CLASS',
@@ -553,7 +553,7 @@ const I18N_P=[
  [/^de (\d+)$/,'of {0}'],[/^Etapa (\d+)$/,'Stage {0}'],[/^Etapa (\d+)\/(\d+)$/,'Stage {0}/{1}'],[/^(\d+) de (\d+)$/,'{0} of {1}'],
  ['Recorde {0}','Record {0}'],['VÁCUO −{0}%','DRAFT −{0}%'],[/^🏅 (.+?)  \+(\d+)$/,'🏅 {0}  +{1}'],['🏅 {0}','🏅 {0}'],['🔒 {0}','🔒 {0}'],['{0} 🔒','{0} 🔒'],
  ['« {0} »','« {0} »'],['Bora pedalar? {0}','Let\'s ride? {0}'],
- ['{0} (rendeu {1}%)','{0} ({1}% effect)'],['GEL −{0} FADIGA','GEL −{0} FATIGUE'],['{0} −{1} FADIGA','{0} −{1} FATIGUE'],['+{0} STAMINA','+{0} STAMINA'],
+ ['{0} (rendeu {1}%)','{0} ({1}% effect)'],['GEL −{0} FADIGA','GEL −{0} FATIGUE'],['GEL −{0} FADIGA · FÔLEGO!','GEL −{0} FATIGUE · SECOND WIND!'],['{0} −{1} FADIGA · FÔLEGO!','{0} −{1} FATIGUE · SECOND WIND!'],['{0} −{1} FADIGA','{0} −{1} FATIGUE'],['+{0} STAMINA','+{0} STAMINA'],
  ['antes {0}','before {0}'],['antes: {0}','before: {0}'],['faltou {0}','{0} short'],['{0} (encerrou)','{0} (ended)'],['{0} (encerrou: 80%)','{0} (ended: 80%)'],
  [/^NÍVEL (\d+)!$/,'LEVEL {0}!'],[/^NÍVEL (\d+)$/,'LEVEL {0}'],[/^\+(\d+) ponto de habilidade$/,'+{0} skill point'],[/^\+(\d+) pontos de habilidade$/,'+{0} skill points'],
  ['CONTRARRELÓGIO {0} km','TIME TRIAL {0} km'],['CONTRARRELÓGIO {0} KM','TIME TRIAL {0} KM'],['quebrou no km {0}','cracked at km {0}'],['abandonou no km {0}','abandoned at km {0}'],
@@ -646,7 +646,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='06/12/2026 idiomas PT/EN';
+const VERSAO='12/12/2026 teste B: fôlego dos itens';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -656,7 +656,7 @@ const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazi
  ts:40,dist:100,altEsc:220,reta:1,muro:.12,zoomV:.39,empurra:1.8,tremor:.3,vento:2.5,
  vis:60,zoom:1.15,tam:.22,faixa:.18,larg:25,incl:1,dia:4,neblina:2,cda:.34,
  nvSprint:8,nvFolego:6,nvRec:7,nvEsc:5,
- aguaQ:5,aguaFad:2,aguaSeg:2,isoQ:5,isoFad:5,isoSta:5,bananaQ:2,bananaFad:6,bananaSta:5,gelQ:5,gelFrac:10,
+ aguaQ:5,aguaFad:2,aguaSeg:2,isoQ:5,isoFad:5,isoSta:5,bananaQ:2,bananaFad:6,bananaSta:5,gelQ:5,gelFrac:10,folAgua:3,folIso:6,folBanana:6,folGel:8,folMord:.5,folVolta:2,gelTeto:15,
  cdAgua:3,cdIso:4,cdBanana:6,cdGel:8,cdAzul:8,
  som:1,musica:1,efeitos:.8,eco:1,lab:1};   // lab: só GM (?gm=1): build e itens dos ajustes
 const P=Object.assign({},PADRAO);
@@ -725,6 +725,14 @@ const SL=[
  ['bananaSta','Banana: devolve de stamina',0,100,1,'Enche a barra (em 1,5 s).'],
  ['gelQ','Gel: quantidade',0,10,1,'Tecla 4.'],
  ['gelFrac','Gel: tira da fadiga acumulada (%)',0,100,1,'Na hora. 2º gel rende 75%, 3º 55%, depois 40%.'],
+ ['FÔLEGO DO ITEM (12/12, teste B: usou, sente no dedo)'],
+ ['folAgua','Água: fôlego (s)',0,15,.5,'Depois do gole, por esse tempo a barra morde menos e volta mais rápido.'],
+ ['folIso','Isotônico: fôlego (s)',0,15,.5,''],
+ ['folBanana','Banana: fôlego (s)',0,15,.5,''],
+ ['folGel','Gel: fôlego (s)',0,20,.5,'O gel também sobe o teto de watts nesse tempo.'],
+ ['folMord','Fôlego: mordida (×)',.1,1,.05,'0,5 = a barra morde metade enquanto dura.'],
+ ['folVolta','Fôlego: volta (×)',1,5,.1,'2 = a barra volta 2× mais rápido ao soltar.'],
+ ['gelTeto','Gel: teto extra (% FTP)',0,50,1,'Enquanto dura o fôlego do gel, o teto de watts sobe isso (pesa quando a barra está baixa).'],
  ['RECARGA DOS ITENS (depois de usar, o mesmo item fica bloqueado)'],
  ['cdAgua','Água: recarga (s)',0,20,.5,'Tempo até o próximo gole de água.'],
  ['cdIso','Isotônico: recarga (s)',0,20,.5,''],
@@ -1114,17 +1122,17 @@ function passo(dt){
  else S.pw*=Math.exp(-dt*Math.LN2/(S.pw>F?.6:3));
  // fora do sprint: teto de watts pelo verde (vazio = tetoVazio% do FTP)
  const b=barra(),tv=F*P.tetoVazio/100;
- if(!sprint){const tw=tv+(bd.pMax-tv)*Math.pow(clamp(b/100,0,1),1.3);S.tw+=(tw-S.tw)*Math.min(1,dt*6);S.pw=Math.min(S.pw,S.tw,bd.pMax)}
+ if(!sprint){const tw=tv+(bd.pMax-tv)*Math.pow(clamp(b/100,0,1),1.3)+(S.fol&&S.fol.gel&&folOn()?F*P.gelTeto/100:0);S.tw+=(tw-S.tw)*Math.min(1,dt*6);S.pw=Math.min(S.pw,S.tw,bd.pMax)}
  else S.tw=S.pw;
  if(sprint)S.pico=Math.max(S.pico,S.pw);
  const r=S.pw/F,baixa=1-b/100,dur=1+P.dureza*baixa*baixa;
  if(sprint){const sp=S.spr,resta=Math.max(dt,sp.dur-sp.t),d=barra()*Math.min(1,dt/resta),cf=Math.min(d,sp.custo*Math.min(dt,resta)/sp.dur);
   S.teto-=cf;S.ms+=d-cf;S.msV=0;                               // o amarelo escorre até zerar no fim; o preço vira fadiga, o resto volta devagar (sprVolta)
   sp.t+=dt;if(sp.t>=sp.dur||barra()<.5){S.spr=null;S.sprFeito=true;S.tw=tv;S.pw=Math.min(S.pw,tv)}}   // zerou: corta na hora (sem rabo de watts)
- else if(S.hold){S.acum+=P.come*r*dur*dt;                          // respiração do toque (igual à do dono)
-  const alvo=(P.toque+P.morde*Math.pow(Math.min(r,1.3),1.6))*dur+S.acum;
+ else if(S.hold){const fk=folOn()?P.folMord:1;S.acum+=P.come*r*dur*dt*fk;                          // respiração do toque (igual à do dono)
+  const alvo=(P.toque+P.morde*Math.pow(Math.min(r,1.3),1.6))*dur*fk+S.acum;
   S.mord=Math.min(S.teto-S.ms,S.mord+Math.max(0,alvo-S.mord)*Math.min(1,dt/P.tauIn))}
- else{S.acum=0;S.mord*=Math.exp(-dt*bd.rec/(P.volta*dur))}
+ else{S.acum=0;S.mord*=Math.exp(-dt*bd.rec*(folOn()?P.folVolta:1)/(P.volta*dur))}
  if(!sprint&&S.ms>0){if(!S.msV)S.msV=S.ms/Math.max(.1,P.sprVolta);S.ms=Math.max(0,S.ms-S.msV*bd.rec*dt)}   // volta linear do gasto do sprint
  if(S.hold&&!sprint&&b<3)S.teto-=P.vazio*bd.fol*dt;   // segurando com o verde vazio: o vermelho avança rápido até quebrar
  if(!sprint)S.teto-=fadHora(r)*bd.fol*dt*P.ts/3600;   // fadiga do tempo de PROVA (o sprint tem preço próprio)
@@ -1534,7 +1542,7 @@ function eventosPasso(dt){S.vac=0;if(MODO==='abertura'||!EV||!CAMV.sk||S.fim)ret
  if(S.x>=EV.proxTorc){EV.torcs.push({d:S.x+(W-bx+120*q)/sk,ok:false,fase:Math.random()*6});EV.proxTorc=S.x+mr(9,15)*(1+km/30)*1000}
  for(const o of EV.torcs){const x=bx+(o.d-S.x)*sk;if(!o.ok&&x<bx+cw*.45&&x>bx-cw*.2){o.ok=true;if(TUT)TUT.torcOk=1;som('bonus');if(!LAB())cqAdd('torc');
   if(S.it.agua<(S.cap&&S.cap.agua||0)){S.it.agua++;S.msg={t:S.t,txt:'+1 GOLE DE ÁGUA'}}
-  else{S.efe.push({id:'torc',fad:P.aguaFad,sta:0,f0:P.aguaFad,s0:0,seg:P.aguaSeg});S.brilho=S.t;S.msg={t:S.t,txt:'ÁGUA DO TORCEDOR! −FADIGA'}}}}
+  else{itemSente('agua',P.aguaFad);S.efe.push({id:'torc',fad:P.aguaFad,sta:0,f0:P.aguaFad,s0:0,seg:P.aguaSeg});S.brilho=S.t;S.msg={t:S.t,txt:'ÁGUA DO TORCEDOR! −FADIGA'}}}}
  EV.torcs=EV.torcs.filter(o=>bx+(o.d-S.x)*sk>-cw*2);
  // moedas em fileiras na pista (+1 cada)
  if(S.x>=EV.proxMoeda){const n=3+(Math.random()<.5?1:0);for(let j=0;j<n;j++)EV.moedas.push({d:S.x+(W-bx+60*q+j*150*q)/sk,ok:false});
@@ -1709,13 +1717,27 @@ function hud(u){
  ctx.shadowBlur=4*u;ctx.shadowOffsetY=0;
  // 02/12 (dono): usou item = brilho na barra (luz branca, nunca uma terceira cor)
  const tb=(S.t-(S.brilho==null?-9:S.brilho))/.75;
+ // 12/12 (teste B): usou item = a barra estufa e volta (mola)
+ const pop=tb>=0&&tb<1?.8*Math.exp(-tb*4)*Math.cos(tb*7):0;ctx.save();ctx.translate(0,byB+bh/2);ctx.scale(1,1+Math.max(-.15,pop));ctx.translate(0,-(byB+bh/2));
  if(tb>=0&&tb<1){ctx.save();ctx.shadowColor='rgba(255,255,255,'+(.9*(1-tb))+')';ctx.shadowBlur=(22*u)*(1-tb*.5);rr(ctx,x1,byB,larg,bh,bh/2);ctx.fillStyle='rgba(255,255,255,'+(.5*(1-tb))+')';ctx.fill();ctx.restore()}
  ctx.save();rr(ctx,x1,byB,larg,bh,bh/2);ctx.clip();
  ctx.fillStyle='#e8453c';ctx.fillRect(x1+larg*pB,byB,larg*pB<larg?larg*(1-pB):0,bh);
  ctx.fillStyle=S.spr||S.gas>0?'#ffe066':'#f5c518';ctx.fillRect(x1,byB,larg*pB,bh);
  if(tb>=0&&tb<1){const cxb=x1+larg*(-.2+tb*1.4),wb=larg*.22,gb=ctx.createLinearGradient(cxb-wb,0,cxb+wb,0);
   gb.addColorStop(0,'rgba(255,255,255,0)');gb.addColorStop(.5,'rgba(255,255,255,'+(.85*(1-tb*.6))+')');gb.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gb;ctx.fillRect(x1,byB,larg,bh)}
- ctx.restore();
+ // 12/12 (teste B): o pedaço de fadiga que o item tirou fica em luz branca e apaga devagar
+ S.fadFx=(S.fadFx||[]).filter(f=>S.t-f.t<1.6);
+ for(const f of S.fadFx){const ag=(S.t-f.t)/1.6,wq=Math.max(larg*f.q/100,14*u),xa=x1+larg*(f.a+f.q/2)/100-wq/2;ctx.fillStyle='rgba(255,255,255,'+(.95*(1-ag)*(1-ag))+')';ctx.fillRect(xa,byB,wq,bh)}
+ ctx.restore();ctx.restore();
+ for(const f of S.fadFx){const ag=(S.t-f.t)/1.6;if(ag>.6)continue;const xa=x1+larg*(f.a+f.q/2)/100,k=1-ag/.6,rg=ctx.createRadialGradient(xa,byB+bh/2,0,xa,byB+bh/2,(26+30*ag)*u);   // clarão no ponto onde o vermelho recuou
+  rg.addColorStop(0,'rgba(255,255,255,'+(.8*k)+')');rg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=rg;ctx.fillRect(xa-60*u,byB+bh/2-60*u,120*u,120*u)}
+ for(const f of S.fadFx){const ag=(S.t-f.t)/1.6,xa=x1+larg*(f.a+f.q/2)/100;ctx.save();ctx.globalAlpha=ag<.15?ag/.15:1-Math.pow((ag-.15)/.85,2);
+  const tf=(16+8*(1-ag))*u+4,yy=byB-14*u-ag*40*u,tw2=tf*1.9;ctx.shadowBlur=0;rr(ctx,xa-tw2/2,yy-tf*.95,tw2,tf*1.25,tf*.6);ctx.fillStyle='rgba(14,20,30,.55)';ctx.fill();
+  txt('−'+fmt(f.q,0),xa,yy,tf,'#fff','center',900);ctx.restore()}
+ // fôlego ativo: contorno branco pulsando e um fio embaixo que encolhe
+ if(folOn()){const fr=(S.fol.fim-S.t)/Math.max(.1,S.fol.fim-S.fol.ini),pu=.5+.5*Math.sin(S.t*9);ctx.save();ctx.shadowColor='rgba(255,255,255,.9)';ctx.shadowBlur=(8+8*pu)*u;
+  ctx.lineWidth=2*u+1;ctx.strokeStyle='rgba(255,255,255,'+(.45+.4*pu)*Math.min(1,fr*4)+')';rr(ctx,x1-3*u,byB-3*u,larg+6*u,bh+6*u,(bh+6*u)/2);ctx.stroke();
+  ctx.shadowBlur=0;ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(W/2-larg*fr/2,byB+bh+5*u,larg*fr,2*u+1);ctx.restore()}
  ctx.shadowColor=SH;ctx.shadowBlur=8*u;ctx.shadowOffsetY=1.5*u;
  if(tp<4&&!TUT)txt('Toque ou segure em qualquer lugar da tela (ou Espaço)',W/2,H*.44,20*u,'#fff','center',700);
  // itens
@@ -1906,14 +1928,19 @@ function usar(id){if(MODO==='abertura'||pausado||S.fim||!S.it[id])return;
  if(!LAB()&&MODO!=='crono'){CS.cq[id]=(CS.cq[id]||0)+1;if(CQS){CQS.cons[id]=1;if(id!=='agua')CQS.usou=true}if(id==='iso'){if((S.isoGoles++)%ECO.bolso.iso===0)CS.inv.iso=Math.max(0,CS.inv.iso-1)}else if(id!=='agua')CS.inv[id]=Math.max(0,CS.inv[id]-1);csSalvar()}
  const txtm=efeitoItem(id,rendeItem(id));
  S.cd=S.cd||{};S.cd[id]={ini:S.t,fim:S.t+(P[CD_K[id]]||0)};
- S.msg={t:S.t,txt:txtm};S.brilho=S.t;som('bonus');somUi('item');vibra(18)}
+ S.msg={t:S.t,txt:txtm};S.brilho=S.t;som('bonus');somUi('folego');vibra([12,40,30])}
 // efeito do item (usar do bolso, ou pegar na estrada com o bolso cheio = vale na hora)
+// 12/12 (teste B): o item tem que ser SENTIDO — fôlego (barra morde menos e volta mais rápido), o pedaço vermelho que sai brilha e um número sobe
+const folOn=()=>!!(S.fol&&S.t<S.fol.fim);
+function itemSente(id,q){const d=id==='agua'?P.folAgua:id==='iso'?P.folIso:id==='banana'?P.folBanana:id==='gel'?P.folGel:id==='azul'?P.folGel:0;
+ if(d>0){const fim=Math.max(folOn()?S.fol.fim:0,S.t+d);S.fol={ini:S.t,fim,gel:id==='gel'||id==='azul'||(folOn()&&S.fol.gel)}}
+ if(q>.05){S.fadFx=S.fadFx||[];S.fadFx.push({t:S.t,a:S.teto,q:Math.min(q,100-S.teto)})}}
 function efeitoItem(id,kR=1){let txtm='';
- if(id==='azul'){S.teto=100;S.ms=0;S.mord=0;S.acum=0;txtm='GEL AZUL: VIDA EXTRA!'}
- else if(id==='gel'){const k=GEL_RENDE[Math.min(S.nGel++,3)],q=(100-S.teto)*P.gelFrac/100*k*kR;S.teto=Math.min(100,S.teto+q);txtm='GEL −'+fmt(q,0)+' FADIGA'+(k<1?' (rendeu '+Math.round(k*100)+'%)':'')}
+ if(id==='azul'){itemSente('azul',100-S.teto);S.teto=100;S.ms=0;S.mord=0;S.acum=0;txtm='GEL AZUL: VIDA EXTRA!'}
+ else if(id==='gel'){const k=GEL_RENDE[Math.min(S.nGel++,3)],q=(100-S.teto)*P.gelFrac/100*k*kR;itemSente('gel',q);S.teto=Math.min(100,S.teto+q);txtm='GEL −'+fmt(q,0)+' FADIGA · FÔLEGO!'+(k<1?' (rendeu '+Math.round(k*100)+'%)':'')}
  else{const f=(id==='agua'?P.aguaFad:id==='iso'?P.isoFad:P.bananaFad)*kR,s=(id==='agua'?0:id==='iso'?P.isoSta:P.bananaSta)*kR;
-  S.efe.push({id,fad:f,sta:s,f0:f,s0:s,seg:id==='agua'?P.aguaSeg:1.5});
-  txtm=(id==='agua'?'ÁGUA':id==='iso'?'ISOTÔNICO':'BANANA')+' −'+fmt(f,0)+' FADIGA'+(s?' · +'+fmt(s,0)+' STAMINA':'')+(kR<1?' (rendeu '+Math.round(kR*100)+'%)':'')}
+  itemSente(id,f);S.efe.push({id,fad:f,sta:s,f0:f,s0:s,seg:id==='agua'?P.aguaSeg:1.5});
+  txtm=(id==='agua'?'ÁGUA':id==='iso'?'ISOTÔNICO':'BANANA')+' −'+fmt(f,0)+' FADIGA'+(folOn()?' · FÔLEGO!':'')+(kR<1?' (rendeu '+Math.round(kR*100)+'%)':'')}
  return txtm}
 // ---------------------------------------------------------------------------------------------
 // Som (Web Audio, liga no 1º toque): música, pedalada e roda livre em loop, "bonus" ao usar item
@@ -1947,7 +1974,7 @@ function nota(f,t0,dur=.5,vol=.16,tipo='sine'){const o=AC.createOscillator(),o2=
  g.connect(gSfx);g.connect(ecoFx());o.start(t0);o2.start(t0);o.stop(t0+dur+.05);o2.stop(t0+dur+.05)}
 const UI_SONS={tic:[[1318.5,0,.35,.09]],tac:[[987.8,0,.35,.08]],toc:[[1174.7,0,.3,.07]],nao:[[293.7,0,.3,.1,'triangle'],[277.2,.07,.35,.08,'triangle']],
  abre:[[784,0,.5,.1],[1174.7,.07,.6,.09]],vai:[[784,0,.5,.1],[987.8,.07,.5,.1],[1174.7,.14,.6,.1],[1568,.21,.9,.09]],
- item:[[1568,0,.5,.07],[1760,.06,.7,.06]],pop:[[1174.7,0,.4,.08],[1760,.05,.6,.07]],
+ item:[[1568,0,.5,.07],[1760,.06,.7,.06]],folego:[[784,0,.4,.08],[1046.5,.06,.4,.08],[1318.5,.12,.5,.08],[1568,.18,.6,.08],[2093,.26,1,.07]],pop:[[1174.7,0,.4,.08],[1760,.05,.6,.07]],
  cq:[[987.8,0,.5,.08],[1318.5,.08,.5,.08],[1975.5,.16,.9,.08]],nivel:[[784,0,.6,.1],[1174.7,.1,.6,.1],[1568,.2,.6,.1],[2349.3,.3,1.2,.09]],fim:[[587.3,0,.8,.1],[784,.12,.8,.1],[1174.7,.24,1.2,.09]]};
 function somUi(k){if(!AC||P.som<=.5||!UI_SONS[k])return;try{const t=AC.currentTime+.01;for(const [f,d,du,v,tp] of UI_SONS[k])nota(f,t+d,du,v,tp)}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.closest('#bolsoDlg'))somUi('toc');if(b)vibra(VIB.toque)},true);
