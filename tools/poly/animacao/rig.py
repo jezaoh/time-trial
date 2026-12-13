@@ -8,7 +8,7 @@ th0=math.atan2(*(PD-C)[::-1]);af0=math.atan2(*(PD-AN)[::-1])
 yy,xx=np.mgrid[:H_,:W_].astype(np.float32)
 STRIP=[(598,366),(772,366),(772,446),(690,398),(617,403),(600,420)]
 hsvA=cv2.cvtColor(A.astype(np.uint8),cv2.COLOR_RGB2HSV)
-peleA=(hsvA[...,0]>=3)&(hsvA[...,0]<=22)&(hsvA[...,1]>60)&(hsvA[...,2]>80)
+peleA=(hsvA[...,0]>=3)&(hsvA[...,0]<=22)&(hsvA[...,1]>45)&(hsvA[...,2]>50)
 _u=np.array([905-640,553.3-583.0]);_u/=np.linalg.norm(_u);_o=-(xx-640)*_u[1]+(yy-583.0)*_u[0]
 # zona da pele (entre a barra do short e o topo da meia): só conta o que é pele laranja (sem lascas de tubo)
 ZPELE=[(763,537),(810,482),(817,480),(832,492),(840,510),(850,522),(860,540),(857,565),(844,597),(822,632),(809,671),(799,697),(786,702),(749,689),(757,665),(765,630),(775,605),(790,582),(802,560),(817,552)]
@@ -66,7 +66,7 @@ def F(qx,qy,T,wb3,wbd,mq,mp,muscq,muscp,dh):
     return ox,oy
 def amostra(m,qx,qy):return cv2.remap(m,qx,qy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=0)
 ROI=(540,340,960,900)
-RGBA_TRAS=RGBA*np.clip((tT-.66)/.05,0,1)[...,None]
+RGBA_TRAS=RGBA*(1-(poly(STRIP)&~poly(LEG)).astype(np.float32))[...,None]
 def perna(th,dh=np.zeros(2),forca=1.,tras=False):
     SRC=RGBA_TRAS if tras else RGBA
     Hh,Kn,An,P=ik(th,dh)

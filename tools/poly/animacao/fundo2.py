@@ -8,7 +8,7 @@ KEEP=np.zeros_like(tt,bool)
 STRIP=[(598,366),(772,366),(772,446),(690,398),(617,403),(600,420)]
 SAPATO=[(772,752),(806,772),(842,812),(842,834),(818,846),(758,846),(744,806),(762,800)]
 np.save('keep.npy',KEEP)
-hole=poly(LEG)|cv2.erode(poly(STRIP).astype(np.uint8),np.ones((15,15),np.uint8)).astype(bool)|poly(FAR)|poly(SAPATO);hole=cv2.dilate(hole.astype(np.uint8),np.ones((7,7),np.uint8)).astype(bool)
+hole=poly(LEG)|cv2.erode(poly(STRIP).astype(np.uint8),np.ones((15,15),np.uint8)).astype(bool)|poly(FAR)|poly(SAPATO);hole=cv2.dilate(hole.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)|(cv2.dilate(poly(LEG).astype(np.uint8),np.ones((9,9),np.uint8)).astype(bool)&(yy<522)&(xx<800))
 out=A.copy();ok=~hole
 hsv=cv2.cvtColor(B.astype(np.uint8),cv2.COLOR_RGB2HSV)
 pele=(hsv[...,0]>=3)&(hsv[...,0]<=22)&(hsv[...,1]>70)&(hsv[...,2]>90)
