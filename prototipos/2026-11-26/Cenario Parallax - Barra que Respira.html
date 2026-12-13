@@ -118,6 +118,8 @@ nav.abas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .arv .bBt{display:flex;gap:4px}.arv .mais{width:34px;height:32px;font-size:20px}
 .mais.menos:not(:disabled){background:#dfe6ee}
 .talInfo{min-height:20px}
+.talLeg{display:flex;gap:10px;align-items:center;margin:0 0 10px;font-size:12px;color:var(--dim)}.talLeg i{flex:none;width:26px;height:26px;display:grid;place-items:center;font:900 14px system-ui;font-style:normal;background:var(--acc);color:#1c2634;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}.talLeg b{color:var(--acc);font:italic 900 12px system-ui;margin-right:4px}
+.talN{font:italic 800 9.5px system-ui;letter-spacing:.04em;color:#6f7b88;margin-top:-3px;text-align:center}.talN.on{color:var(--acc)}
 .estr{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .estr div{background:rgba(0,0,0,.2);padding:8px 10px;display:flex;flex-direction:column;gap:2px}
 .estr small{color:var(--dim);font-size:11px}.estr b{font:italic 900 18px system-ui,sans-serif}
@@ -133,7 +135,7 @@ nav.abas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .chip.compra{background:var(--acc);color:#1c2634;padding:7px 24px;justify-content:center}#garTira{justify-content:center}.chip.compra:disabled{background:#33404f;color:var(--fg);opacity:.7}
 .garN{display:grid;grid-template-columns:minmax(200px,40%) 1fr;gap:14px;align-items:start;padding:10px}
 @media (max-width:620px){.garN{grid-template-columns:1fr}}
-.garV{position:sticky;top:0;display:flex;flex-direction:column;gap:8px;align-items:stretch}.garV canvas{position:static;width:100%;height:auto;max-height:min(210px,34vh);object-fit:contain;border-radius:12px;background:radial-gradient(ellipse at 50% 70%,#3a4a5e,#1c2430 75%)}
+.garV{position:sticky;top:0;display:flex;flex-direction:column;gap:8px;align-items:stretch}.garV canvas{position:static;width:100%;height:min(210px,34vh);border-radius:12px;background:radial-gradient(ellipse at 50% 70%,#3a4a5e,#1c2430 75%)}
 .garInfo{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}.garInfo small{font:italic 800 11px system-ui;letter-spacing:.12em;color:var(--dim)}
 .garInfo b{font:italic 900 19px system-ui;line-height:1}.garOk{font:italic 900 13px system-ui;color:#8cd23c;padding:6px}
 .garTabs{display:flex;gap:6px;flex-wrap:wrap}.garTabs button{border:0;cursor:pointer;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--dim);font:italic 800 12px system-ui;position:relative}
@@ -543,13 +545,13 @@ const I18N={
   '2 bottles of 5 sips: free water, or a sports drink instead (up to 2 bottles). Before each ride you choose what to take (up to 3 bananas, up to 3 gels, 1 blue gel). Only what you use leaves your inventory; whatever you pick up on the road is yours.',
  'Só visual: não muda a força. Toque numa peça para PROVAR (mesmo sem moedas); o que já é seu, toque para usar.':
   'Cosmetic only: it doesn\'t change your power. Tap an item to TRY IT ON (even with no coins); tap what you already own to use it.',
- 'PROVANDO':'TRYING ON','pedaladas':'rides','vitórias':'wins','bananas':'bananas','géis':'gels','moedas':'coins','VELOCIDADE':'SPEED','POTÊNCIA':'POWER','QUILOMETRAGEM':'MILEAGE','FREQUÊNCIA':'FREQUENCY','GÉIS':'GELS','BANANAS':'BANANAS','ALTIMETRIA':'ELEVATION','PROVAS':'RACES','FORÇA':'STRENGTH','SECRETAS':'SECRET','LONGA DISTÂNCIA':'LONG DISTANCE','VITÓRIAS NO RACHÃO':'RACHÃO WINS','QUASE LÁ':'ALMOST THERE','Todos os níveis':'All levels','20 km numa pedalada':'20 km in one ride','Ganhe 10 bananas do macaco':'Get 10 bananas from the monkey','título':'title','TIRAR O QUE ESTOU PROVANDO':'TAKE OFF WHAT I\'M TRYING','✓ EM USO':'✓ IN USE','Só visual. Toque para provar; o que é seu, toque para usar.':'Looks only. Tap to try on; tap what you own to use it.','TIRAR (VOLTAR AO MEU)':'TAKE OFF (BACK TO MINE)',
+ 'PROVANDO':'TRYING ON','TALENTO':'TALENT','pedaladas':'rides','vitórias':'wins','bananas':'bananas','géis':'gels','moedas':'coins','VELOCIDADE':'SPEED','POTÊNCIA':'POWER','QUILOMETRAGEM':'MILEAGE','FREQUÊNCIA':'FREQUENCY','GÉIS':'GELS','BANANAS':'BANANAS','ALTIMETRIA':'ELEVATION','PROVAS':'RACES','FORÇA':'STRENGTH','SECRETAS':'SECRET','LONGA DISTÂNCIA':'LONG DISTANCE','VITÓRIAS NO RACHÃO':'RACHÃO WINS','QUASE LÁ':'ALMOST THERE','Todos os níveis':'All levels','20 km numa pedalada':'20 km in one ride','Ganhe 10 bananas do macaco':'Get 10 bananas from the monkey','título':'title','TIRAR O QUE ESTOU PROVANDO':'TAKE OFF WHAT I\'M TRYING','✓ EM USO':'✓ IN USE','Só visual. Toque para provar; o que é seu, toque para usar.':'Looks only. Tap to try on; tap what you own to use it.','TIRAR (VOLTAR AO MEU)':'TAKE OFF (BACK TO MINE)',
  'Recompensa: fácil 10 · média 25 · difícil 50 · lendária 100 moedas (paga uma vez). Algumas dão título, itens ou peça exclusiva da Garagem.':
   'Reward: easy 10 · medium 25 · hard 50 · legendary 100 coins (paid once). Some give a title, items or an exclusive Garage item.',
  'MEU TÍTULO':'MY TITLE','Aparece embaixo do seu nome, na classificação, no compartilhar, e os rivais comentam.':
   'Shown under your name, in the results and when you share.','SEM TÍTULO':'NO TITLE','Conquista secreta':'Secret achievement',
  'medalha':'medal','CONQUISTA':'ACHIEVEMENT','título':'title','ver':'see',
- 'Suas últimas 5 pedaladas aparecem aqui, com todos os números. Bora a primeira?':'Your last 5 rides show up here, with all the numbers. Ready for the first one?',
+ 'Suas últimas 10 pedaladas aparecem aqui, com todos os números. Bora a primeira?':'Your last 10 rides show up here, with all the numbers. Ready for the first one?',
  'Toque numa para ver tudo.':'Tap one to see everything.','TOQUE PARA VER TUDO':'TAP TO SEE EVERYTHING','ÚLTIMA PEDALADA':'LAST RIDE',
  // resultados
  'Distância':'Distance','Tempo':'Time','Média':'Average','Potência média':'Avg power','Subida':'Climbing','Recorde':'Record','NOVO':'NEW',
@@ -701,7 +703,7 @@ const I18N_P=[
  [/^(\d+)\. (.+)$/,'{0}. {1}'],[/^(\d+) subidas$/,'{0} climbs'],['pico {0}%','peak {0}%'],['pico {0} W','peak {0} W'],
  [/^(\d+) pontos para distribuir$/,'{0} points to spend'],[/^(\d+) pontos usados$/,'{0} points used'],['fadiga ×{0}','fatigue ×{0}'],['barra volta ×{0}','bar refill ×{0}'],['volta ×{0}','refill ×{0}'],
  ['Cada nível dá 1 ponto (máximo {0} por habilidade, nível {1}). Pode guardar pontos. Mudou de ideia?','Each level gives 1 point (max {0} per skill, level {1}). You can save points. Changed your mind?'],
- [/^(UNIFORME|QUADRO|RODAS|PELE) (.+)$/,'{1} {0}'],['FALTAM {0}','NEED {0} MORE'],['TOM {0}','TONE {0}'],[/^(.+) (I|II|III|IV|V)$/,'{0} {1}'],['{0} / {1} {2}','{0} / {1} {2}'],['CONQUISTE {0}','UNLOCK {0}'],
+ [/^(UNIFORME|QUADRO|RODAS|PELE) (.+)$/,'{1} {0}'],['FALTAM {0}','NEED {0} MORE'],['TOM {0}','TONE {0}'],['Chegue a {0} pontos numa habilidade e ganhe um bônus especial. Toque na ★ para ver qual.','Reach {0} points in a skill to unlock a special bonus. Tap the ★ to see it.'],[/^(.+) (I|II|III|IV|V)$/,'{0} {1}'],['{0} / {1} {2}','{0} / {1} {2}'],['CONQUISTE {0}','UNLOCK {0}'],
  [/^TÍTULOS QUE FALTAM \((\d+)\)$/,'TITLES TO UNLOCK ({0})'],['Chegue à patente {0}','Reach the {0} rank'],
  [/^\+(\d+) gel azul$/,'+{0} blue gel'],[/^\+(\d+) géis azuis$/,'+{0} blue gels'],[/^\+(\d+) géis$/,'+{0} gels'],[/^\+(\d+) gel$/,'+{0} gel'],
  [/^\+(\d+) isotônicos?$/,'+{0} sports drink'],[/^\+(\d+) bananas?$/,'+{0} banana'],['título "{0}"','title "{0}"'],['peça exclusiva: {0}','exclusive item: {0}'],
@@ -722,7 +724,7 @@ const I18N_HTML={
  '<b>GARAGEM</b> Toque numa peça para provar antes de comprar.':'<b>GARAGE</b> Tap an item to try it on before buying.',
  '<b>HABILIDADES</b> Você tem pontos! Toque no + para ficar mais forte.':'<b>SKILLS</b> You have points! Tap + to get stronger.',
  '<b>CONQUISTAS</b> Algumas dão título e peça exclusiva na Garagem.':'<b>ACHIEVEMENTS</b> Some give a title and an exclusive Garage item.',
- '<b>HISTÓRICO</b> Suas últimas 5 pedaladas. Toque numa para ver tudo.':'<b>HISTORY</b> Your last 5 rides. Tap one to see everything.',
+ '<b>HISTÓRICO</b> Suas últimas 10 pedaladas. Toque numa para ver tudo.':'<b>HISTORY</b> Your last 10 rides. Tap one to see everything.',
  '<em>Segure</em> o dedo em qualquer lugar da tela (ou Espaço). É o seu <em>acelerador</em>: quanto mais segura, mais força.':'<em>Hold</em> your finger anywhere on the screen (or Space). It\'s your <em>throttle</em>: the longer you hold, the more power.',
  'Esse número é a sua força em <em>% do FTP</em>. 100% é o máximo que você aguenta por uma hora. Passar muito disso cobra caro.':'This number is your power in <em>% of FTP</em>. 100% is the most you can hold for an hour. Going way above it costs a lot.',
  'Vá dando <em>toques leves</em>, como pedaladas: a força fica no seu ritmo. Toque mais longo sobe. <em>Parou de tocar, parou de pedalar.</em>':'Keep giving <em>light taps</em>, like pedal strokes: your power stays at your pace. Longer taps go up. <em>Stop tapping and you stop pedaling.</em>',
@@ -776,7 +778,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='13/12/2026 11:21 telas: bolso, garagem, conquistas, botão em combustão';
+const VERSAO='13/12/2026 11:47 recorte do ciclista, botão limpo + anel, FTP destravado, talento, histórico';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -1369,7 +1371,7 @@ function passo(dt){
  else if(TQ()){   // 12/12: segurar = gás (embala quanto mais segura); soltou = os watts escapam, mais rápido quanto maior o % do FTP; parou de tocar = cai
   if(S.hold){const rq=S.pw/F,pr=PR(),pe=pr?1/(1+Math.pow(Math.max(0,rq)/P.prMeio,P.prRes)):rq>1?Math.pow(rq,-P.tqPeso):1,lv=pr?clamp((S.holdT-P.prLivre)/Math.max(.05,P.prRampa),0,1):clamp((S.holdT-P.tqPesoLivre)/Math.max(.05,P.tqPesoRampa),0,1);   // 12/12 teste 4: acima do FTP o toque pesa (marcha pesada); segurando, o gás vence o peso
    S.pw+=F*(pr?P.prSobe:P.tqSobe)/100*(1+P.tqEmbala*S.holdT)*(pe+(1-pe)*lv)*(pr?1+(P.prSprint-1)*lv:1)*dt}
-  else{const parou=S.t-(S.soltouT||0)>P.tqPara,C=F*(P.ima+(bd.tal.motor&&P.ima>0?5:0))/100;let h=parou?P.tqSolto:P.tqMeia*Math.pow(Math.max(.1,S.pw/F),-P.tqExp);if(S.volta){if(S.pw>S.volta)h=Math.min(h,P.arrCai);else S.volta=null}
+  else{const parou=S.t-(S.soltouT||0)>P.tqPara,C=F*(P.ima+(bd.tal.motor&&P.ima>0?5:0))/100;let h=parou?P.tqSolto:P.tqMeia*Math.pow(Math.max(.1,S.pw/F),-P.tqExp);if(S.volta){if(S.pw>S.volta*1.02+1)h=Math.min(h,P.arrCai);else S.volta=null}   // 13/12 (dono: "trava no FTP"): a queda é suave e nunca chega EXATAMENTE no alvo → solta a trava a 2% dele
    if(!parou&&C>0){   // 13/12 ÍMÃ: pedalando (tocou há pouco), os watts se acomodam no cruzeiro em vez de escorrer até zero
     const vb=S.volta?Math.max(C,S.volta):C;
     if(S.pw>vb)S.pw=vb+(S.pw-vb)*Math.exp(-dt*Math.LN2/Math.min(h,P.imaMeia));else S.pw=C-(C-S.pw)*Math.exp(-dt*Math.LN2/P.imaSobe)}
@@ -1947,32 +1949,12 @@ function hud(u){
  montanha(W-m-mw-34*u,m+fR*.5,40*u,'#fff');montanha(W-m-mw-34*u,m+fR*.5+fR*1.35,40*u,'#fff');HUDR.rampa={x:W-m-mw-62*u,y:m-8*u,w:mw+70*u,h:fR*2.7};
  // ── botão de força (como antes) + % e watts em cima dele
  const br=58*u+10,bX=W-m-br,bYr=H-m-br;botRaio={x:bX,y:bYr,r:br};
- {// 13/12 (dono): AURA no botão — a força sobe como um líquido em degradê dentro dele e brilha em volta; cor = a do % (branco, amarelo, laranja, vermelho)
+ {// 13/12 (dono): botão como antes (sem nada dentro, só muda de cor quando toca) + ANEL de aceleração em volta
   const rA=S.pw/F,topo=Math.max(1.2,B().pMax/F),lv=rA<=1?.62*rA:.62+.38*Math.pow(clamp((rA-1)/(topo-1),0,1),.6);
-  const dtA=Math.min(.05,Math.max(0,S.t-(S.auraT==null?S.t:S.auraT)));S.auraT=S.t;S.auraL=S.auraL==null?lv:S.auraL+(lv-S.auraL)*Math.min(1,dtA*10);
-  const pA=rA*100,cA=pA>150?[255,59,48]:pA>120?[255,122,43]:pA>100?[245,197,24]:[255,255,255],cs=(a)=>'rgba('+cA[0]+','+cA[1]+','+cA[2]+','+a+')';
-  const forte=clamp((rA-.9)/.8,0,1),pu=.5+.5*Math.sin(S.t*(6+6*forte)),gl=(.10+.12*pu)*(1-forte)+(.35+.35*pu)*forte;
-  if(S.pw>5){const rg=ctx.createRadialGradient(bX,bYr,br*.9,bX,bYr,br*(1.35+.45*forte+.1*pu));rg.addColorStop(0,cs(gl));rg.addColorStop(1,cs(0));
-   ctx.fillStyle=rg;ctx.beginPath();ctx.arc(bX,bYr,br*(1.9+.2*pu),0,7);ctx.fill()}
-  ctx.beginPath();ctx.arc(bX,bYr,br,0,7);ctx.fillStyle='rgba(28,38,52,.5)';ctx.fill();
-  // 13/12 (dono): COMBUSTÃO no lugar do líquido — línguas de fogo que tremulam, mais altas e agitadas com mais força
-  if(S.auraL>.01){ctx.save();ctx.beginPath();ctx.arc(bX,bYr,br-2*u,0,7);ctx.clip();
-   const yT=bYr+br-2*br*S.auraL,base=bYr+br,t=S.t,vel=4+8*forte;
-   // corpo: degradê com a borda ondulando devagar
-   const g=ctx.createLinearGradient(0,base,0,yT-br*.1);g.addColorStop(0,cs(.18));g.addColorStop(.6,cs(.5+.2*forte));g.addColorStop(1,cs(.72));
-   ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(bX-br,base);for(let i=0;i<=20;i++){const xx=bX-br+2*br*i/20;ctx.lineTo(xx,yT+(Math.sin(i*.7+t*vel)*.5+Math.sin(i*1.9-t*vel*1.4)*.5)*br*(.03+.04*forte))}
-   ctx.lineTo(bX+br,base);ctx.closePath();ctx.fill();
-   // chamas: bolhas que nascem na superfície, sobem, encolhem e somem (mais e mais rápidas com mais força)
-   const FG=S.fogo=S.fogo||[];let nasc=dtA*(16+50*forte+14*S.auraL);while(nasc>0){if(Math.random()<nasc)FG.push({x:bX-br*.95+Math.random()*br*1.9,y:yT+br*.06*Math.random(),
-     r:br*(.1+.09*Math.random())*(1+.6*forte),v:br*(.9+1.6*forte)*(.7+.6*Math.random()),t:0,d:.35+.35*Math.random(),f:Math.random()*6});nasc--}
-   ctx.globalCompositeOperation='lighter';
-   for(let i=FG.length-1;i>=0;i--){const q=FG[i];q.t+=dtA;if(q.t>=q.d){FG.splice(i,1);continue}const k=1-q.t/q.d,yy=q.y-q.v*q.t,xx=q.x+Math.sin(q.t*9+q.f)*br*.05,rr=q.r*(.35+.65*k);
-    const rg=ctx.createRadialGradient(xx,yy,0,xx,yy,rr);rg.addColorStop(0,cs(.55*k));rg.addColorStop(1,cs(0));ctx.fillStyle=rg;ctx.beginPath();ctx.arc(xx,yy,rr,0,7);ctx.fill()}
-   if(FG.length>140)FG.splice(0,FG.length-140);
-   ctx.globalCompositeOperation='source-over';
-   const gb=ctx.createLinearGradient(0,base,0,base-br*.7);gb.addColorStop(0,'rgba(255,255,255,'+(.18+.3*forte)+')');gb.addColorStop(1,'rgba(255,255,255,0)');   // brasa quente embaixo
-   ctx.fillStyle=gb;ctx.fillRect(bX-br,base-br*.7,2*br,br*.7);ctx.restore()}
-  ctx.lineWidth=4*u+1;ctx.strokeStyle=S.hold?cs(1):'rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(bX,bYr,br,0,7);ctx.stroke();
+  const dtA=Math.min(.05,Math.max(0,S.t-(S.auraT==null?S.t:S.auraT)));S.auraT=S.t;
+  const pA=rA*100,cA=pA>150?[255,59,48]:pA>120?[255,122,43]:pA>100?[245,197,24]:[255,255,255],cs=(a)=>'rgba('+cA[0]+','+cA[1]+','+cA[2]+','+a+')',forte=clamp((rA-.9)/.8,0,1);
+  ctx.beginPath();ctx.arc(bX,bYr,br,0,7);ctx.fillStyle=S.hold?'rgba(245,197,24,.9)':'rgba(28,38,52,.45)';ctx.fill();
+  ctx.lineWidth=4*u+1;ctx.strokeStyle=S.hold?'#f5c518':'rgba(255,255,255,.9)';ctx.stroke();
   // 13/12 (dono): ANEL DE ACELERAÇÃO na metade de cima (o polegar cobre a de baixo): enche com os watts; marquinha no FTP; zona do ritmo (80–100%) marcada
   {const rr2=br+13*u,lw2=7*u+1,a0=Math.PI,aa=k=>a0+Math.PI*clamp(k,0,1),kF=.62,kZ=.62*.8;
    S.anelL=S.anelL==null?lv:S.anelL+(lv-S.anelL)*Math.min(1,dtA*18);
@@ -1983,10 +1965,7 @@ function hud(u){
     const ap=aa(S.anelL),px=bX+Math.cos(ap)*rr2,py=bY2=bYr+Math.sin(ap)*rr2;ctx.shadowColor=cs(1);ctx.shadowBlur=(8+10*forte)*u;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px,py,lw2*.42,0,7);ctx.fill();ctx.shadowBlur=0}
    const af=aa(kF);ctx.strokeStyle='#fff';ctx.lineWidth=2.5*u+.5;ctx.lineCap='round';ctx.beginPath();   // marquinha do FTP
    ctx.moveTo(bX+Math.cos(af)*(rr2-lw2*.9),bYr+Math.sin(af)*(rr2-lw2*.9));ctx.lineTo(bX+Math.cos(af)*(rr2+lw2*.9),bYr+Math.sin(af)*(rr2+lw2*.9));ctx.stroke();ctx.restore()}
-  // sprint (perto do topo): faíscas sobem do botão
-  S.auraP=S.auraP||[];if(lv>.8&&S.hold&&Math.random()<dtA*40*(lv-.75)*4)S.auraP.push({x:bX+(Math.random()-.5)*br*1.4,y:bYr-br*.6,v:(60+90*Math.random())*u,t:0,d:.5+.4*Math.random()});
-  S.auraP=S.auraP.filter(q=>(q.t+=dtA)<q.d);for(const q of S.auraP){const k=1-q.t/q.d;ctx.fillStyle=cs(.9*k);ctx.beginPath();ctx.arc(q.x+Math.sin(q.t*14+q.d*9)*4*u,q.y-q.v*q.t,(2.2*k+.6)*u,0,7);ctx.fill()}
-  ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=6*u;raio(bX,bYr,br*.95,'#fff');ctx.restore()}
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=S.hold?0:6*u;raio(bX,bYr,br*.95,S.hold?'#1c2634':'#fff');ctx.restore()}
  const pctA=S.pw/F*100,corP=pctA>150?'#ff3b30':pctA>120?'#ff7a2b':pctA>100?'#f5c518':'#fff';   // 12/12: branco até o FTP, amarelo, laranja, vermelho
  txt(fmt(pctA,0)+'%',bX,bYr-br-72*u,42*u*(1+.14*clamp((pctA-100)/80,0,1)),corP,'center',900);HUDR.pct={x:bX-80*u,y:bYr-br-114*u,w:160*u,h:92*u};
  txt(fmt(S.pw,0)+' w',bX,bYr-br-34*u,30*u,'#fff','center',900);   // 13/12: subiram para dar lugar ao anel
@@ -2632,13 +2611,13 @@ function renderCentral(){gmGrana();if(abaAtual!=='garagem')GAR_PROVA={};if(abaAt
    <div class="linha"><h3>NÍVEL ${CS.nivel}</h3><span style="margin-left:auto;color:var(--dim)">${fim?'nível máximo':fmt(CS.xp,0)+' / '+fmt(nx,0)+' XP'}</span></div>
    <div class="xp"><i style="width:${fim?100:clamp(CS.xp/nx*100,0,100)}%"></i></div>
    ${LAB()?'<p class="ac">GM: o LAB está ligado — na pedalada vale a BUILD dos ajustes, não esta.</p>':''}</div>`);
-  h.push(`<div class="card larga"><div class="arvs">${ATR.map(a=>{const l0=s0[a.k],l=s[a.k],T=TAL[a.k],on=l>=ECO.maxAtr;
-   return`<div class="arv"><button class="tal ${on?'on':''} ${TAL_VER===a.k?'ver':''}" data-tal="${a.k}" type="button" aria-label="${T.n}">★</button>
+  h.push(`<div class="card larga"><p class="talLeg"><i>★</i><span><b>TALENTO</b> Chegue a ${ECO.maxAtr} pontos numa habilidade e ganhe um bônus especial. Toque na ★ para ver qual.</span></p><div class="arvs">${ATR.map(a=>{const l0=s0[a.k],l=s[a.k],T=TAL[a.k],on=l>=ECO.maxAtr;
+   return`<div class="arv"><button class="tal ${on?'on':''} ${TAL_VER===a.k?'ver':''}" data-tal="${a.k}" type="button" aria-label="${T.n}">★</button><small class="talN ${on?'on':''}">${T.n}</small>
     <div class="pv">${Array.from({length:ECO.maxAtr},(_,i)=>`<i class="${i<l0?'on':i<l?'pl':''}"></i>`).join('')}</div>
     <h4>${a.n}</h4><span class="bN">${l}/${ECO.maxAtr}</span><span class="ef">${buildEf(a.k,M1)}</span>
     <div class="bBt"><button class="mais menos" data-bmenos="${a.k}" type="button" ${(PLANO_B[a.k]||0)>0?'':'disabled'} aria-label="−1 ${a.n}">−</button>
     <button class="mais" data-bmais="${a.k}" type="button" ${livres>0&&l<ECO.maxAtr?'':'disabled'} aria-label="+1 ${a.n}">+</button></div></div>`}).join('')}</div>
-   ${TAL_VER?`<p class="talInfo"><b>${ATR.find(a=>a.k===TAL_VER).n} · ${TAL[TAL_VER].n}</b> ${TAL[TAL_VER].d} ${s[TAL_VER]>=ECO.maxAtr?'<span class="ac">ATIVO</span>':'Libera com '+ECO.maxAtr+' pontos.'}</p>`:'<p class="talInfo">Toque na ★ de cada habilidade para ver o talento de marco (libera com '+ECO.maxAtr+' pontos).</p>'}
+   ${TAL_VER?`<p class="talInfo"><b>${ATR.find(a=>a.k===TAL_VER).n} · ${TAL[TAL_VER].n}</b> ${TAL[TAL_VER].d} ${s[TAL_VER]>=ECO.maxAtr?'<span class="ac">ATIVO</span>':'Libera com '+ECO.maxAtr+' pontos.'}</p>`:''}
    ${usPl?`<div class="linha"><button class="lp peq" data-bconf="1" type="button">CONFIRMAR BUILD</button><button class="lp sec peq" data-bdesf="1" type="button">DESFAZER</button></div>`:''}</div>`);
   const dif=(a,b,c,un,inv)=>{const d=b-a,bom=inv?d<0:d>0;return`<div><small>${c}</small><b>${un(b)}</b>${Math.abs(d)>1e-6?`<em class="${bom?'up':'dn'}">${d>0?'+':'−'}${un(Math.abs(d)).replace(/^[+−]/,'')}</em>`:''}</div>`};
   h.push(`<div class="card larga"><span class="selo">NA ESTRADA</span><div class="estr">
@@ -2720,13 +2699,15 @@ function garHTML(){const C=GAR.find(c=>c.k===GAR_CAT)||GAR[0],u=garUso(C.k)[0],p
   <p class="garNota">Só visual. Toque para provar; o que é seu, toque para usar.</p></div></div>`}
 let garAnim=0;
 function garPrevia(){if(garAnim)return;const tick=()=>{const c=document.getElementById('garCv');if(!c||centralEl.hidden){garAnim=0;return}garDesenha(c,performance.now()/1000);garAnim=requestAnimationFrame(tick)};garAnim=requestAnimationFrame(tick)}
-function garDesenha(c,t){const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
+function garDesenha(c,t){   // 13/12: desenha na resolução da tela e nunca estica o sprite mais que 1,5× (antes ficava borrado/serrilhado)
+ const dpr=Math.min(3,window.devicePixelRatio||1),cw=Math.round((c.clientWidth||280)*dpr),ch=Math.round((c.clientHeight||150)*dpr);if(cw>0&&ch>0&&(c.width!==cw||c.height!==ch)){c.width=cw;c.height=ch}
+ const g=c.getContext('2d'),e=c.height/300;g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
  const PJf=folhasJogador(garCores(true)),im=PJf?PJf.ped:SPR;if(!ok(SPR))return;
- const k=Math.min(c.width*.8/FW,(c.height-34)/FH),w=FW*k,h=FH*k,y0=10,yc=y0+PE*k;
+ const k=Math.min(c.width*.8/FW,(c.height-34*e)/FH,1.5),w=FW*k,h=FH*k,yc0=c.height-30*e,y0=yc0-PE*k,yc=yc0;
  // estradinha andando
- g.fillStyle='#2a333f';g.fillRect(0,yc+2,c.width,c.height-yc);g.fillStyle='rgba(255,255,255,.55)';const off=(t*260)%80;
- for(let x=-off;x<c.width;x+=80)g.fillRect(x,yc+14,40,4);
- g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(c.width/2,yc+3,w*.42,h*.035,0,0,7);g.fill();
+ g.fillStyle='#2a333f';g.fillRect(0,yc+2*e,c.width,c.height-yc);g.fillStyle='rgba(255,255,255,.55)';const off=(t*260*e)%(80*e);
+ for(let x=-off;x<c.width;x+=80*e)g.fillRect(x,yc+14*e,40*e,4*e);
+ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(c.width/2,yc+3*e,w*.42,h*.035,0,0,7);g.fill();
  const q=Math.floor(t*NQ*1.2)%NQ,sv=ox;ox=g;g.save();g.translate(c.width/2,y0+PE*k);rodasGiram(k,0,0,garRodas(true),false,'atras');g.restore();
  g.drawImage(im,q*FW,0,FW,FH,c.width/2-w/2,y0,w,h);g.save();g.translate(c.width/2,y0+PE*k);rodasGiram(k,t*14,8,garRodas(true),true,'frente');g.restore();ox=sv}
 // botões embaixo da prévia: o que está provando, com COMPRAR (ou quanto falta)
@@ -2816,16 +2797,16 @@ function fimMontar(){fimPara();
  cqs.slice(0,3).forEach(c=>{FIM_T.push(setTimeout(()=>{cqB.innerHTML=`<div class="fvCqCard" style="--c:${c.c}"><i>🏅</i><div><b>${esc(c.n)}</b><span>${esc(c.d)}</span></div></div>`;somUi('cq');vibra(VIB.cq)},at));
   at+=1900;FIM_T.push(setTimeout(()=>{const k=cqB.firstChild;if(k&&k.classList)k.classList.add('sai')},at-320))});
  if(cqs.length)FIM_T.push(setTimeout(()=>{cqB.innerHTML=`<button class="fvCqRes" type="button">🏅 ${cqs.length} conquista${cqs.length>1?'s':''} nova${cqs.length>1?'s':''} · ver</button>`;cqB.firstChild.onclick=()=>detAbre(true)},at));
- // HISTÓRICO: guarda as últimas 5 (tudo em texto)
- if(!lab){const nomeM={livre:'PEDAL LIVRE',rachao:'RACHÃO '+PROVA.km+' KM',corrida:PROVA.tipo==='etapa'?'TOUR':'CORRIDA',crono:'CONTRARRELÓGIO '+PROVA.km+' KM'}[MODO]||String(MODO).toUpperCase();
+ // HISTÓRICO: guarda as últimas 10 (tudo em texto). 13/12 (dono): entrou e saiu não conta — só com 1 km ou 1 minuto (Rachão com aposta paga conta sempre)
+ if(!lab&&(km>=1||S.t-S.t0>=60||(MODO==='rachao'&&PROVA.aposta>0))){const nomeM={livre:'PEDAL LIVRE',rachao:'RACHÃO '+PROVA.km+' KM',corrida:PROVA.tipo==='etapa'?'TOUR':'CORRIDA',crono:'CONTRARRELÓGIO '+PROVA.km+' KM'}[MODO]||String(MODO).toUpperCase();
   CS.hist=[{t:Date.now(),m:nomeM,tit:titTxt,sub:document.getElementById('fimS').textContent,st:st.map(x=>[x.a,x.b,x.s]),moe:dM,xp:Math.round(dX),cq:cqs.map(c=>c.n),
-   r:rows.map(r=>r.h?['§',r.h]:[r.a,r.b]).filter(r=>r[0]!=='Saldo').concat(extra)}].concat(CS.hist||[]).slice(0,5);csSalvar()}}
+   r:rows.map(r=>r.h?['§',r.h]:[r.a,r.b]).filter(r=>r[0]!=='Saldo').concat(extra)}].concat(CS.hist||[]).slice(0,10);csSalvar()}}
 // ---------- HISTÓRICO (aba da Central)
 function quando(t){const d=new Date(t),h=new Date(),p2=n=>String(n).padStart(2,'0'),hm=p2(d.getHours())+':'+p2(d.getMinutes());
  if(d.toDateString()===h.toDateString())return'hoje '+hm;const o=new Date(h);o.setDate(o.getDate()-1);if(d.toDateString()===o.toDateString())return'ontem '+hm;
  return p2(d.getDate())+'/'+p2(d.getMonth()+1)+' '+hm}
 function histHTML(){const L=CS.hist||[];
- if(!L.length)return[`<div class="card larga"><h3>HISTÓRICO</h3><p>Suas últimas 5 pedaladas aparecem aqui, com todos os números. Bora a primeira?</p><button class="lp peq" data-modo="livre" type="button">PEDALAR</button></div>`];
+ if(!L.length)return[`<div class="card larga"><h3>HISTÓRICO</h3><p>Suas últimas 10 pedaladas aparecem aqui, com todos os números. Bora a primeira?</p><button class="lp peq" data-modo="livre" type="button">PEDALAR</button></div>`];
  return[`<div class="card larga"><h3>ÚLTIMAS ${L.length} PEDALADA${L.length>1?'S':''}</h3><p>Toque numa para ver tudo.</p></div>`].concat(L.map(r=>`<div class="card larga hRun">
   <div class="linha"><span class="selo">${esc(r.m)}</span><span style="margin-left:auto;color:var(--dim)">${quando(r.t)}</span></div>
   <h3>${esc(r.tit)}</h3>${r.sub?`<p>${esc(r.sub)}</p>`:''}
@@ -2841,7 +2822,7 @@ const DICAS={rachao:'<b>RACHÃO</b> Fique no top 3 para não perder a aposta. Os
  garagem:'<b>GARAGEM</b> Toque numa peça para provar antes de comprar.',
  habil:'<b>HABILIDADES</b> Você tem pontos! Toque no + para ficar mais forte.',
  conq:'<b>CONQUISTAS</b> Algumas dão título e peça exclusiva na Garagem.',
- hist:'<b>HISTÓRICO</b> Suas últimas 5 pedaladas. Toque numa para ver tudo.'};
+ hist:'<b>HISTÓRICO</b> Suas últimas 10 pedaladas. Toque numa para ver tudo.'};
 let dicaT=0;
 function dicaMostra(h,ms=5200){const el=document.getElementById('dica');el.innerHTML=h;el.hidden=false;el.style.pointerEvents=MODO==='abertura'?'auto':'none';
  el.style.animation='none';void el.offsetWidth;el.style.animation='';somUi('pop');clearTimeout(dicaT);dicaT=setTimeout(()=>el.hidden=true,ms)}
