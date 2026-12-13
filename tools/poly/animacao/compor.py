@@ -16,7 +16,7 @@ def over(dst,src):   # src pré-multiplicado RGBA
     dst[...,:3]=src[...,:3]+dst[...,:3]*(1-src[...,3:4]);return dst
 def quadro(th,fundo=None):
     img=np.zeros((H_,W_,3),np.float32) if fundo is None else fundo.copy()
-    fl,jf=perna(th+math.pi)
+    fl,jf=perna(th+math.pi,tras=True)
     lay=np.zeros((H_,W_,4),np.float32);crank(lay,jf[3],(30*.6,32*.6,42*.6,1),13)
     lay[...,:3]*=lay[...,3:4];over(img,lay)
     fl*=(1-rig.wbody)[...,None];fl[...,:3]*=ESC;over(img,fl)

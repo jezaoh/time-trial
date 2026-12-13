@@ -4,10 +4,11 @@ from fundo import *
 yy,xx=np.mgrid[:H_,:W_].astype(np.float32)
 Hh=np.array([640.,440.]);Kk=np.array([835.,545.]);dd=Kk-Hh
 tt=((xx-Hh[0])*dd[0]+(yy-Hh[1])*dd[1])/(dd@dd)
-KEEP=poly(LEG)&(tt<0.30)
+KEEP=np.zeros_like(tt,bool)
+STRIP=[(598,366),(772,366),(772,446),(690,398),(617,403),(600,420)]
 SAPATO=[(772,752),(806,772),(842,812),(842,834),(818,846),(758,846),(744,806),(762,800)]
 np.save('keep.npy',KEEP)
-hole=(poly(LEG)&~KEEP)|poly(FAR)|poly(SAPATO);hole=cv2.dilate(hole.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)
+hole=poly(LEG)|cv2.erode(poly(STRIP).astype(np.uint8),np.ones((15,15),np.uint8)).astype(bool)|poly(FAR)|poly(SAPATO);hole=cv2.dilate(hole.astype(np.uint8),np.ones((7,7),np.uint8)).astype(bool)
 out=A.copy();ok=~hole
 hsv=cv2.cvtColor(B.astype(np.uint8),cv2.COLOR_RGB2HSV)
 pele=(hsv[...,0]>=3)&(hsv[...,0]<=22)&(hsv[...,1]>70)&(hsv[...,2]>90)
