@@ -6,7 +6,9 @@ LOMB=np.array([655.,398.]);NECK=np.array([905.,290.]);HEAD=np.array([935.,225.])
 SH=np.array([865.,322.]);EL=np.array([871.,447.]);WR=np.array([968.,497.])
 Lu=np.linalg.norm(EL-SH);Lf=np.linalg.norm(WR-EL)
 SELIM=[(585,455),(700,455),(700,510),(585,510)]
-corte=np.clip((474-yy)/8,0,1)
+LUVA=[(955,476),(1042,478),(1050,536),(1026,558),(984,550),(956,516)]
+ARMF=[(838,382),(897,382),(897,418),(984,476),(1042,478),(1050,536),(1026,558),(984,550),(958,514),(878,470),(843,463),(836,430)]
+corte=((yy<474)|poly(ARMF)).astype(np.float32)
 LEGD=cv2.dilate(poly(LEG).astype(np.uint8),np.ones((7,7),np.uint8)).astype(bool)
 m=((~LEGD)&(~poly(STRIP))&(~poly(SELIM))&(xx>560)).astype(np.float32)*corte
 MCORPO=m.astype(np.float32)
@@ -21,7 +23,8 @@ dH=dseg(NECK,HEAD);dU=dseg(SH,EL);dF=dseg(EL,WR)
 raw=np.stack([1/(d+4)**4 for d in (dT,dH,dU,dF)]);WB=(raw/raw.sum(0)).astype(np.float32)
 # âncoras fixas: perto do short (pelve) e da mão
 dist=cv2.distanceTransform((~poly(STRIP)).astype(np.uint8),cv2.DIST_L2,5)
-wfix=np.maximum(np.clip(1-dist/40,0,1),np.clip(1-np.hypot(xx-WR[0],yy-WR[1])/35,0,1)).astype(np.float32)
+wfix=np.maximum(np.clip(1-dist/40,0,1),np.clip(1-np.hypot(xx-WR[0],yy-WR[1])/35,0,1))
+wfix=np.maximum(wfix,cv2.GaussianBlur(poly(LUVA).astype(np.float32),(0,0),4)).astype(np.float32)
 def ossos(beta,gama):
     R=rot(beta);T_t=(R,LOMB-R@LOMB)
     N2=R@NECK+T_t[1];Rh=rot(beta+gama);T_h=(Rh,N2-Rh@NECK)
@@ -30,9 +33,9 @@ def ossos(beta,gama):
     E1=S2+u*a+p*h;E2=S2+u*a-p*h;Eg=R@EL+T_t[1];E2_=E1 if np.linalg.norm(E1-Eg)<np.linalg.norm(E2-Eg) else E2
     return [T_t,T_h,bone(SH,EL,S2,E2_),bone(EL,WR,E2_,WR)]
 ARM=[(843,386),(897,382),(908,394),(985,476),(1003,482),(1038,487),(1044,532),(1022,551),(988,543),(962,503),(942,492),(868,422),(848,410)]
-ARMC=[(838,382),(897,382),(897,418),(984,476),(992,506),(958,514),(878,470),(843,463),(836,430)]
+ARMC=ARMF;_x=[(838,382),(897,382),(897,418),(984,476),(992,506),(958,514),(878,470),(843,463),(836,430)]
 MBRACO=poly(ARMC).astype(np.float32)
-ROI=(560,150,1060,480)
+ROI=(560,150,1060,570)
 def corpo(beta,gama):
     T=ossos(beta,gama);x0,y0,x1,y1=ROI;px=xx[y0:y1,x0:x1];py=yy[y0:y1,x0:x1]
     def F(qx,qy):

@@ -12,8 +12,10 @@ ESC=np.array([.50,.53,.62],np.float32)
 def crank(img,P,cor,w):
     p0=tuple(np.round(C*4).astype(int));p1=tuple(np.round(P*4).astype(int))
     cv2.line(img,p0,p1,cor,w,cv2.LINE_AA,shift=2)
-def over(dst,src):   # src pré-multiplicado RGBA
-    dst[...,:3]=src[...,:3]+dst[...,:3]*(1-src[...,3:4]);return dst
+def over(dst,src):   # src pré-multiplicado RGBA (dst RGB ou RGBA)
+    k=src[...,3:4];dst[...,:3]=src[...,:3]+dst[...,:3]*(1-k)
+    if dst.shape[-1]==4:dst[...,3:4]=k+dst[...,3:4]*(1-k)
+    return dst
 def quadro(th,fundo=None):
     img=np.zeros((H_,W_,3),np.float32) if fundo is None else fundo.copy()
     fl,jf=perna(th+math.pi,tras=True)

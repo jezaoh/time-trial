@@ -20,7 +20,11 @@ LEG_S=[_m.get(p,p) for p in LEG]
 msrc=((poly(LEG_S)&~(zp&~peleD))|poly(STRIP)).astype(np.float32)
 msrc=cv2.GaussianBlur(cv2.dilate(msrc,np.ones((3,3))),(3,3),0)
 alpha=np.clip((A.max(2)-5)/22,0,1)*msrc
-RGBA=np.dstack([A*alpha[...,None],alpha]).astype(np.float32)   # pré-multiplicado
+_viz=(zp&~peleA).astype(np.uint8)
+_d,_lab=cv2.distanceTransformWithLabels((~peleA).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL)
+_ys,_xs=np.nonzero(peleA);_cor=np.zeros((_lab.max()+1,3),np.float32);_cor[_lab[_ys,_xs]]=A[_ys,_xs]
+A_L=A.copy();_m=_viz.astype(bool)&(_d<6);A_L[_m]=_cor[_lab[_m]]
+RGBA=np.dstack([A_L*alpha[...,None],alpha]).astype(np.float32)   # pré-multiplicado
 def dseg(P0,P1):
     d=P1-P0;t=np.clip(((xx-P0[0])*d[0]+(yy-P0[1])*d[1])/(d@d),0,1)
     return np.hypot(xx-P0[0]-t*d[0],yy-P0[1]-t*d[1]),t
