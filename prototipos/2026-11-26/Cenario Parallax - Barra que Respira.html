@@ -778,7 +778,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='13/12/2026 11:54 anel como antes (trava do FTP desfeita)';
+const VERSAO='13/12/2026 12:11 ritmo dos toques = força abaixo do FTP';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -788,7 +788,7 @@ const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazi
  ts:40,dist:100,altEsc:220,reta:1,muro:.12,zoomV:.39,empurra:1.8,tremor:.3,vento:2.5,
  vis:60,zoom:1.15,tam:.22,faixa:.18,larg:25,incl:1,dia:4,neblina:2,cda:.34,
  nvSprint:8,nvFolego:6,nvRec:7,nvEsc:5,
- aguaQ:5,aguaFad:2,aguaSeg:2,isoQ:5,isoFad:5,isoSta:5,bananaQ:2,bananaFad:6,bananaSeg:6,bananaSta:5,gelQ:5,gelFrac:30,folAgua:3,folIso:6,folBanana:6,folGel:8,folMord:.5,folVolta:2,gelTeto:15,tqLiga:1,tqSobe:90,tqEmbala:.6,tqMeia:3,tqExp:.5,tqSoAperto:1,tqAperto:.28,tqPeso:1.5,tqPesoLivre:.35,tqPesoRampa:.8,resp:1,prLiga:1,prSobe:50,prD:7.5,prExp:1.3,prMax:18,prRec:7,prAlivio:.6,prZona:.8,prZonaW:.2,prDesce:22,prAlivioW:.15,prAlivioT:.2,prSprint:2.5,prTetoExp:.5,prFim:20,expira:1,prMeio:.85,prRes:3,prLivre:1,prRampa:1,ima:80,imaSobe:1.2,imaMeia:1.2,vacBarra:1,arrSeg:.8,arrCai:.35,arrPiso:60,tqPara:2.5,tqSolto:.8,tqFadMax:10,
+ aguaQ:5,aguaFad:2,aguaSeg:2,isoQ:5,isoFad:5,isoSta:5,bananaQ:2,bananaFad:6,bananaSeg:6,bananaSta:5,gelQ:5,gelFrac:30,folAgua:3,folIso:6,folBanana:6,folGel:8,folMord:.5,folVolta:2,gelTeto:15,tqLiga:1,tqSobe:90,tqEmbala:.6,tqMeia:3,tqExp:.5,tqSoAperto:1,tqAperto:.28,tqPeso:1.5,tqPesoLivre:.35,tqPesoRampa:.8,resp:1,prLiga:1,prSobe:50,prD:7.5,prExp:1.3,prMax:18,prRec:7,prAlivio:.6,prZona:.8,prZonaW:.2,prDesce:22,prAlivioW:.15,prAlivioT:.2,prSprint:2.5,prTetoExp:.5,prFim:20,expira:1,prMeio:.85,prRes:3,prLivre:1,prRampa:1,ima:80,imaSobe:1.2,imaMeia:.8,cadLiga:1,vacBarra:1,arrSeg:.8,arrCai:.35,arrPiso:60,tqPara:2.5,tqSolto:.8,tqFadMax:10,
  cdAgua:3,cdIso:4,cdBanana:6,cdGel:8,cdAzul:8,
  som:1,musica:1,efeitos:.8,eco:1,lab:1};   // lab: só GM (?gm=1): build e itens dos ajustes
 const P=Object.assign({},PADRAO);
@@ -892,6 +892,7 @@ const SL=[
  ['tqSoAperto','Só gasta com o dedo no botão',0,1,1,'1 = soltou, o vermelho não cresce (mesmo com os watts ainda caindo). 0 = gasta pelos watts o tempo todo.'],
  ['tqAperto','Parte do tempo apertado no FTP',.05,1,.01,'Compensa o gasto só no aperto: apertado, o vermelho cresce ÷ (isto × %FTP). 0,28 ≈ o mesmo gasto total do jeito antigo num ritmo de toques.'],
  ['ima','Ímã: cruzeiro ao soltar (% FTP)',0,110,5,'Pedalando (tocou há pouco), soltou = os watts vão para aqui em vez de cair a zero. 0 = desliga.'],
+ ['cadLiga','Ritmo dos toques = força abaixo do FTP (1 = liga)',0,1,1,'Ligado: o cruzeiro do ímã depende de quantos toques por segundo (½/s ≈ 40%, 1/s ≈ 65%, 2/s ≈ 85%, 3/s ≈ 95% do FTP). Desligado: um toque já leva ao cruzeiro.'],
  ['imaSobe','Ímã: subida até o cruzeiro (s)',.2,5,.1,'Abaixo do cruzeiro, tocando, os watts sobem até ele nessa meia-vida.'],
  ['imaMeia','Ímã: volta ao cruzeiro (s)',.2,6,.1,'Acima do cruzeiro, soltou: o que passou cai pela metade nesse tempo.'],
  ['vacBarra','Vácuo: barra volta mais rápido (×)',0,4,.1,'No vácuo (40% ou mais) a barra volta 1 + isto vezes mais rápido com o dedo solto.'],
@@ -1333,6 +1334,10 @@ const PORTA_IC={livre:'<svg viewBox="0 0 48 48"><path d="M4 40 L18 22 L26 30 L34
  tours:'<svg viewBox="0 0 48 48"><path d="M14 6h20v10a10 10 0 0 1-20 0z" fill="currentColor"/><path d="M14 10H6a8 8 0 0 0 8 10M34 10h8a8 8 0 0 1-8 10" stroke="currentColor" stroke-width="3" fill="none"/><path d="M20 28h8v8h6v6H14v-6h6z" fill="currentColor"/></svg>',
  crono:'<svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="17" stroke="currentColor" stroke-width="3.5" fill="none"/><path d="M24 27V15M24 27l8 5M19 4h10M24 4v6" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>'};
 function vM(pw,g,M){const gg=g/100,sn=gg/Math.sqrt(1+gg*gg),cs=1/Math.sqrt(1+gg*gg);let a=0,b=30;for(let i=0;i<30;i++){const v=(a+b)/2;(M*GRV*(CRR*cs+sn)+.5*RHO*P.cda*v*v)*v<ETA*pw?a=v:b=v}return a}
+// 13/12 (dono: "toco uma vez e já sobe 160 W, não sinto que estou pedalando"): abaixo do traço, o RITMO dos toques é a força.
+// fator sobre o cruzeiro do ímã (80%): ½ toque/s ≈ 40% do FTP · 1/s ≈ 65% · 2/s ≈ 85% · 3/s ≈ 95%
+const CADT=[[0,0],[.5,.5],[1,.76],[2,.98],[3,1.1],[4,1.16]];
+function cadFator(r){for(let i=1;i<CADT.length;i++)if(r<=CADT[i][0]){const [a,fa]=CADT[i-1],[b,fb]=CADT[i];return fa+(fb-fa)*(r-a)/(b-a)}return CADT[CADT.length-1][1]}
 function buildMed(s){const F=ftpDe(CS.nivel,s.motor),b=bDe(s),cr=F*(P.ima+(b.tal.motor?5:0))/100;
  return{ftp:F,plano:vM(cr,0,b.massa)*3.6,sub:vM(cr,6,b.massa)*3.6,aguenta:60/(P.fadH*b.fol/100),volta:P.prRec*b.rec,pico:b.pMax,kg:b.massa-8}}
 function buildEf(k,M){return k==='motor'?'FTP '+fmt(M.ftp,0)+' W':k==='folego'?'aguenta o FTP ~'+fmt(M.aguenta,0)+' min':k==='recup'?'barra volta '+fmt(M.volta,1)+'%/s':k==='escalada'?fmt(M.kg,0)+' kg · 6% a '+fmt(M.sub,1)+' km/h':'pico '+fmt(M.pico,0)+' W'}
@@ -1356,7 +1361,8 @@ function passo(dt){
  if(MODO==='abertura'){S.hold=false;S.pw=0}   // abertura: o ciclista desce embalado, pés parados nos pedais
  // reapertou: o sprint tem que ser segurado de novo do zero (antes o tempo vinha dos watts e o "pisca" religava o sprint)
  if(!S.hold&&S.holdAnt)S.soltouT=S.t;
- if(S.hold&&!S.holdAnt){S.apT=S.t;S.pwIni=S.pw;S.volta=null}   // 12/12 teste 9: guarda o ritmo de antes da arrancada
+ if(S.hold&&!S.holdAnt){S.apT=S.t;S.pwIni=S.pw;S.volta=null;   // 13/12 (dono): conta o ritmo dos toques (toques por segundo, média curta)
+  const iv=S.t-(S.tqUlt==null?-9:S.tqUlt),r=Math.min(4,iv>.05?1/iv:4);S.tqUlt=S.t;S.cad=S.cad==null||iv>3?Math.min(r,.5):S.cad*.45+r*.55}   // 12/12 teste 9: guarda o ritmo de antes da arrancada
  if(!S.hold&&S.holdAnt&&S.t-(S.apT||0)>P.arrSeg&&S.pw>Math.max(F,(S.pwIni||0)*1.15))S.volta=Math.max(S.pwIni||0,F*P.arrPiso/100);   // soltou uma arrancada: os watts voltam rápido ao ritmo de antes
  if(S.hold&&!S.holdAnt&&TQ()&&S.pw>F*1.02)vibra(Math.round(10+14*Math.min(1,S.pw/F-1)));
  if(S.hold&&!S.holdAnt){S.holdT=TQ()?0:Math.min(holdPara(S.pw),P.sprintApos*.6);S.verdeIni=barra();S.segT=0}   // amarelo de antes da mordida
@@ -1371,7 +1377,7 @@ function passo(dt){
  else if(TQ()){   // 12/12: segurar = gás (embala quanto mais segura); soltou = os watts escapam, mais rápido quanto maior o % do FTP; parou de tocar = cai
   if(S.hold){const rq=S.pw/F,pr=PR(),pe=pr?1/(1+Math.pow(Math.max(0,rq)/P.prMeio,P.prRes)):rq>1?Math.pow(rq,-P.tqPeso):1,lv=pr?clamp((S.holdT-P.prLivre)/Math.max(.05,P.prRampa),0,1):clamp((S.holdT-P.tqPesoLivre)/Math.max(.05,P.tqPesoRampa),0,1);   // 12/12 teste 4: acima do FTP o toque pesa (marcha pesada); segurando, o gás vence o peso
    S.pw+=F*(pr?P.prSobe:P.tqSobe)/100*(1+P.tqEmbala*S.holdT)*(pe+(1-pe)*lv)*(pr?1+(P.prSprint-1)*lv:1)*dt}
-  else{const parou=S.t-(S.soltouT||0)>P.tqPara,C=F*(P.ima+(bd.tal.motor&&P.ima>0?5:0))/100;let h=parou?P.tqSolto:P.tqMeia*Math.pow(Math.max(.1,S.pw/F),-P.tqExp);if(S.volta){if(S.pw>S.volta)h=Math.min(h,P.arrCai);else S.volta=null}   // 13/12 (dono): a "correção da trava" foi desfeita — ele prefere assim
+  else{const parou=S.t-(S.soltouT||0)>P.tqPara,C=F*(P.ima+(bd.tal.motor&&P.ima>0?5:0))/100*(P.cadLiga>.5?cadFator(Math.min(S.cad||0,1/Math.max(.01,S.t-(S.tqUlt||0)))):1);let h=parou?P.tqSolto:P.tqMeia*Math.pow(Math.max(.1,S.pw/F),-P.tqExp);if(S.volta){if(S.pw>S.volta)h=Math.min(h,P.arrCai);else S.volta=null}   // 13/12 (dono): a "correção da trava" foi desfeita — ele prefere assim
    if(!parou&&C>0){   // 13/12 ÍMÃ: pedalando (tocou há pouco), os watts se acomodam no cruzeiro em vez de escorrer até zero
     const vb=S.volta?Math.max(C,S.volta):C;
     if(S.pw>vb)S.pw=vb+(S.pw-vb)*Math.exp(-dt*Math.LN2/Math.min(h,P.imaMeia));else S.pw=C-(C-S.pw)*Math.exp(-dt*Math.LN2/P.imaSobe)}
@@ -2442,7 +2448,7 @@ function comecarJa(modo,op){if(MODO!=='abertura')return;veu(.75,1);
  somLiga();MODO=modo;DESCE=false;fechaCentral();mostraInicio(false);
  Object.assign(S,{x0:S.x,t0:S.t,soma:0,ganho:0,pico:0,fim:false,teto:100,mord:0,ms:0,msV:0,acum:0,spr:null,sprFeito:false,tw:9999,
   vacKm:0,camKm:0,moedasRun:0,pago:false,isoAberto:false,nGel:0,efe:[],msg:null,holdT:0,segT:0,cd:{},cdNao:{},brilho:-9,
-  m0:CS.moedas,xp0:CS.xp,nv0:CS.nivel,pegou:{}});   // 06/12: foto do começo (a tela de fim conta o que ganhou)
+  m0:CS.moedas,xp0:CS.xp,nv0:CS.nivel,pegou:{},cad:null,tqUlt:null});   // 06/12: foto do começo (a tela de fim conta o que ganhou)
  if(PROVA.tipo==='etapa'&&modo==='corrida'){terrenoPerfil(campSegs(campAtivo(),PROVA.etapa));S.x=0;S.x0=0;S.ganho=0}   // etapa: o mapa fixo começa aqui
  if(modo==='crono'){terrenoPerfil(crSegs(PROVA.km));S.x=0;S.x0=0;S.ganho=0;S.v=30/3.6;S.crTr=null;FANT=null}   // contrarrelógio: mapa fixo e largada igual para todos (30 km/h)
  cqInicio();
