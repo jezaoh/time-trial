@@ -135,7 +135,7 @@ nav.abas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .chip.compra{background:var(--acc);color:#1c2634;padding:7px 24px;justify-content:center}#garTira{justify-content:center}.chip.compra:disabled{background:#33404f;color:var(--fg);opacity:.7}
 .garN{display:grid;grid-template-columns:minmax(200px,40%) 1fr;gap:14px;align-items:start;padding:10px}
 @media (max-width:620px){.garN{grid-template-columns:1fr}}
-.garV{position:sticky;top:0;display:flex;flex-direction:column;gap:8px;align-items:stretch}.garV canvas{position:static;width:100%;height:min(210px,34vh);border-radius:12px;background:radial-gradient(ellipse at 50% 70%,#3a4a5e,#1c2430 75%)}
+.garV{position:sticky;top:0;display:flex;flex-direction:column;gap:8px;align-items:stretch}.garV canvas{position:static;width:100%;height:min(240px,36vh);border-radius:12px;background:radial-gradient(ellipse at 50% 70%,#3a4a5e,#1c2430 75%)}
 .garInfo{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}.garInfo small{font:italic 800 11px system-ui;letter-spacing:.12em;color:var(--dim)}
 .garInfo b{font:italic 900 19px system-ui;line-height:1}.garOk{font:italic 900 13px system-ui;color:#8cd23c;padding:6px}
 .garTabs{display:flex;gap:6px;flex-wrap:wrap}.garTabs button{border:0;cursor:pointer;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--dim);font:italic 800 12px system-ui;position:relative}
@@ -778,7 +778,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='13/12/2026 12:11 ritmo dos toques = força abaixo do FTP';
+const VERSAO='13/12/2026 12:12 ritmo dos toques + garagem com cenário';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -2705,17 +2705,35 @@ function garHTML(){const C=GAR.find(c=>c.k===GAR_CAT)||GAR[0],u=garUso(C.k)[0],p
   <p class="garNota">Só visual. Toque para provar; o que é seu, toque para usar.</p></div></div>`}
 let garAnim=0;
 function garPrevia(){if(garAnim)return;const tick=()=>{const c=document.getElementById('garCv');if(!c||centralEl.hidden){garAnim=0;return}garDesenha(c,performance.now()/1000);garAnim=requestAnimationFrame(tick)};garAnim=requestAnimationFrame(tick)}
-function garDesenha(c,t){   // 13/12: desenha na resolução da tela e nunca estica o sprite mais que 1,5× (antes ficava borrado/serrilhado)
+function garDesenha(c,t){   // 13/12 (dono: "diminuir o ciclista e colocar a estrada de fundo"): o cenário do jogo rolando atrás, ciclista menor
  const dpr=Math.min(3,window.devicePixelRatio||1),cw=Math.round((c.clientWidth||280)*dpr),ch=Math.round((c.clientHeight||150)*dpr);if(cw>0&&ch>0&&(c.width!==cw||c.height!==ch)){c.width=cw;c.height=ch}
- const g=c.getContext('2d'),e=c.height/300;g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
- const PJf=folhasJogador(garCores(true)),im=PJf?PJf.ped:SPR;if(!ok(SPR))return;
- const k=Math.min(c.width*.8/FW,(c.height-34*e)/FH,1.5),w=FW*k,h=FH*k,yc0=c.height-30*e,y0=yc0-PE*k,yc=yc0;
- // estradinha andando
- g.fillStyle='#2a333f';g.fillRect(0,yc+2*e,c.width,c.height-yc);g.fillStyle='rgba(255,255,255,.55)';const off=(t*260*e)%(80*e);
- for(let x=-off;x<c.width;x+=80*e)g.fillRect(x,yc+14*e,40*e,4*e);
- g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(c.width/2,yc+3*e,w*.42,h*.035,0,0,7);g.fill();
- const q=Math.floor(t*NQ*1.2)%NQ,sv=ox;ox=g;g.save();g.translate(c.width/2,y0+PE*k);rodasGiram(k,0,0,garRodas(true),false,'atras');g.restore();
- g.drawImage(im,q*FW,0,FW,FH,c.width/2-w/2,y0,w,h);g.save();g.translate(c.width/2,y0+PE*k);rodasGiram(k,t*14,8,garRodas(true),true,'frente');g.restore();ox=sv}
+ const g=c.getContext('2d'),W2=c.width,H2=c.height;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+ const PJf=folhasJogador(garCores(true)),im=PJf?PJf.ped:SPR;
+ const yR=H2*.7,sb=yR/470,vel=t*GAR_V;   // sb: escala do cenário (mostra as montanhas como no jogo); vel: quanto já "andou"
+ // céu do dia
+ const cg=g.createLinearGradient(0,0,0,yR);cg.addColorStop(0,CEU[0][0]);cg.addColorStop(1,CEU[0][1]);g.fillStyle=cg;g.fillRect(0,0,W2,H2);
+ const sol=g.createRadialGradient(W2*.22,yR*.45,0,W2*.22,yR*.45,H2*.9);sol.addColorStop(0,'rgba(255,240,200,.55)');sol.addColorStop(1,'rgba(255,236,180,0)');g.fillStyle=sol;g.fillRect(0,0,W2,H2);
+ // camadas do jogo em parallax, com a névoa de profundidade (mais longe = mais clara)
+ CAM.forEach((L,i)=>{if(!ok(L.img))return;const y0=yR-REF*sb+[18,12,6,0][i]*sb,iw=IW*sb,o=((vel*L.f*sb*8)%iw+iw)%iw;
+  if(i===3){g.fillStyle='#9fb07a';g.fillRect(0,y0+752*sb,W2,H2)}
+  for(let x=-o;x<W2+2;x+=iw)g.drawImage(L.img,Math.floor(x),y0,Math.ceil(iw)+1,IH*sb);
+  if(L.nev>0){const n=g.createLinearGradient(0,y0+300*sb,0,yR);n.addColorStop(0,'rgba(244,234,210,0)');n.addColorStop(1,'rgba(244,234,210,'+(L.nev*.9)+')');g.fillStyle=n;g.fillRect(0,0,W2,yR)}});
+ // estrada (mesmas cores do jogo) e morro embaixo
+ const RT=H2*.13,ofs=(vel*sb*8)%(90*sb*3);
+ g.fillStyle='#6e9a5f';g.fillRect(0,yR+RT,W2,H2);g.fillStyle='#56616f';g.fillRect(0,yR,W2,RT);
+ g.fillStyle='rgba(255,255,255,.035)';g.fillRect(0,yR,W2,RT*.5);
+ g.fillStyle='#eeeadb';g.fillRect(0,yR,W2,Math.max(1,2*dpr));g.fillStyle='rgba(235,232,215,.7)';g.fillRect(0,yR+RT-2*dpr,W2,Math.max(1,1.6*dpr));
+ g.fillStyle='rgba(255,255,255,.6)';for(let x=-ofs;x<W2;x+=90*sb*3)g.fillRect(x,yR+RT*.62,45*sb*3,Math.max(1,2*dpr));
+ g.fillStyle='#8fb065';g.fillRect(0,yR-2*dpr,W2,2*dpr);
+ // ciclista: ~45% da altura, um pouco à esquerda do meio; sombra no asfalto
+ if(ok(SPR)){const k=Math.min(H2*.42/FH,1.5),w=FW*k,h=FH*k,cx=W2*.5,yc=yR+RT*.36;
+  g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(cx,yc+1,w*.42,h*.04,0,0,7);g.fill();
+  const q=Math.floor(t*NQ*1.2)%NQ,sv=ox;ox=g;g.save();g.translate(cx,yc);rodasGiram(k,0,0,garRodas(true),false,'atras');g.restore();
+  g.drawImage(im,q*FW,0,FW,FH,cx-w/2,yc-PE*k,w,h);g.save();g.translate(cx,yc);rodasGiram(k,t*14,8,garRodas(true),true,'frente');g.restore();ox=sv}
+ // vegetação desfocada da frente passando rápido + vinheta (esconde as bordas e "camufla" o recorte)
+ if(ok(FRENTE.img)){const sf=sb*.75,iw=IW*sf,o=((vel*FRENTE.f*sf*8)%iw+iw)%iw;g.globalAlpha=.9;for(let x=-o;x<W2+2;x+=iw)g.drawImage(FRENTE.img,Math.floor(x),H2+4*dpr-IH*sf,Math.ceil(iw)+1,IH*sf);g.globalAlpha=1}
+ const v=g.createRadialGradient(W2/2,H2*.55,Math.min(W2,H2)*.35,W2/2,H2*.55,Math.max(W2,H2)*.75);v.addColorStop(0,'rgba(10,16,24,0)');v.addColorStop(1,'rgba(10,16,24,.55)');g.fillStyle=v;g.fillRect(0,0,W2,H2)}
+const GAR_V=9;   // velocidade do cenário na prévia
 // botões embaixo da prévia: o que está provando, com COMPRAR (ou quanto falta)
 function garProvaHTML(){const L=Object.entries(GAR_PROVA).map(([cat,id])=>[cat,id,garOp(cat,id),GAR.find(c=>c.k===cat)]).filter(x=>x[2]);
  if(!L.length)return'';
