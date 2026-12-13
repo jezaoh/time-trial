@@ -80,12 +80,32 @@ nav.abas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .xp i{display:block;height:100%;background:var(--acc)}
 .mais{width:44px;height:40px;border:0;cursor:pointer;font:900 24px system-ui;color:#1c2634;background:var(--acc);clip-path:polygon(12% 0,100% 0,88% 100%,0 100%)}
 .mais:disabled{background:#33404f;color:#6f7b88;cursor:default}
+/* 13/12: 4 portas na aba PEDALAR */
+.portas{background:none;clip-path:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:700px){.portas{grid-template-columns:repeat(2,1fr)}}
+.porta{position:relative;border:0;cursor:pointer;text-align:left;color:#fff;min-height:150px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:4px;justify-content:flex-end;
+ background:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(10,16,26,.78)),var(--pc,#33404f);clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);transition:transform .15s}
+.porta:active{transform:scale(.97)}
+.porta b{font:italic 900 19px system-ui,sans-serif;letter-spacing:.04em}.porta small{font-size:12px;opacity:.85}
+.porta .pSt{margin-top:4px;font:800 12px system-ui;color:#1c2634;background:rgba(255,255,255,.88);align-self:flex-start;padding:3px 8px;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
+.porta .pIc{position:absolute;top:12px;right:12px;width:52px;height:52px;opacity:.9}.porta .pIc svg{width:100%;height:100%}
+.p_livre{--pc:linear-gradient(140deg,#3f8f5a,#245c3c)}.p_rachao{--pc:linear-gradient(140deg,#e0702c,#9c3a1c)}
+.p_tours{--pc:linear-gradient(140deg,#d8a514,#8a6406)}.p_crono{--pc:linear-gradient(140deg,#3c78c8,#1e3f78)}
+.porta.dest{animation:portaDest 1.8s ease-in-out infinite}
+@keyframes portaDest{50%{filter:brightness(1.18) drop-shadow(0 0 10px rgba(255,236,170,.7))}}
+.porta .pNx{position:absolute;top:12px;left:12px;font:900 10px system-ui;letter-spacing:.1em;background:#fff;color:#1c2634;padding:2px 6px}
+.escada{display:flex;gap:4px;flex-wrap:wrap}.escada span{font:italic 800 11px system-ui;letter-spacing:.05em;padding:5px 10px;background:#33404f;color:#8a95a3;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.escada span.ok{background:#5b6b7e;color:#fff}.escada span.ag{background:var(--acc);color:#1c2634}
+.portaTopo{padding:10px 14px}
+.meds{display:flex;gap:6px;flex-wrap:wrap}.meds span{display:flex;align-items:center;gap:6px;font:italic 800 11px system-ui;padding:5px 9px;background:#33404f;color:#8a95a3}
+.meds span i{width:12px;height:12px;border-radius:50%;background:#55606d}.meds span.tem{color:#fff}.meds span.tem i{background:var(--mc);box-shadow:0 0 8px var(--mc)}
+.meds small{font:600 10px system-ui;opacity:.8}
 /* 13/12: tela de build (talentos estilo WoW) */
 .bTit{font:italic 900 22px system-ui,sans-serif;letter-spacing:.06em;color:var(--acc)}
 .arvs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .arv{display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(0,0,0,.2);padding:10px 4px 12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
 .tal{width:38px;height:38px;border:0;cursor:pointer;display:grid;place-items:center;font:900 20px system-ui;background:#33404f;color:#6f7b88;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.tal.ver{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px #fff)}
+.tal.ver{background:#6b7c90;color:#fff}
 .tal.on{background:radial-gradient(circle,#fff6c8,var(--acc) 70%);color:#1c2634;animation:talOn 1.6s ease-in-out infinite}
 @keyframes talOn{50%{filter:drop-shadow(0 0 10px var(--acc)) brightness(1.15)}}
 .pv{display:flex;flex-direction:column-reverse;gap:2px}
@@ -404,6 +424,56 @@ const LOCALE=()=>EN()?'en-US':'pt-BR';
 document.documentElement.lang=EN()?'en':'pt-BR';
 // ---------- frases exatas ----------
 const I18N={
+ 'SUA BUILD':'YOUR BUILD',
+ 'NOVATO':'ROOKIE',
+ 'COMPLETO':'ALL-ROUNDER',
+ 'ROLADOR':'ROULEUR',
+ 'FUNDISTA':'ENDURANCE',
+ 'INCANSÁVEL':'TIRELESS',
+ 'ESCALADOR':'CLIMBER',
+ 'SPRINTER':'SPRINTER',
+ 'DIESEL':'DIESEL',
+ 'SEGUNDO FÔLEGO':'SECOND WIND',
+ 'RODA AMIGA':'FRIENDLY WHEEL',
+ 'CABRITO':'MOUNTAIN GOAT',
+ 'EXPLOSÃO':'EXPLOSION',
+ 'O cruzeiro do ímã sobe de 80% para 85% do FTP.':'Your cruise pace goes from 80% to 85% of FTP.',
+ 'O fôlego dos itens dura 50% mais.':'Item second wind lasts 50% longer.',
+ 'No vácuo a barra volta 3× mais rápido (sem o talento, 2×).':'When drafting your bar refills 3× faster (2× without this talent).',
+ 'Na subida, soltar devolve mais da barra.':'On climbs, letting go gives back more of the bar.',
+ 'No topo do sprint os watts seguram mais antes de cair.':'At the top of a sprint your watts hold longer before dropping.',
+ 'ATIVO':'ACTIVE',
+ 'Libera com 10 pontos.':'Unlocks at 10 points.',
+ 'Toque na ★ de cada habilidade para ver o talento de marco (libera com 10 pontos).':'Tap each skill\'s ★ to see its milestone talent (unlocks at 10 points).',
+ 'CONFIRMAR BUILD':'CONFIRM BUILD',
+ 'DESFAZER':'UNDO',
+ 'NA ESTRADA':'ON THE ROAD',
+ 'Plano no seu ritmo':'Flat at your pace',
+ 'Subida de 6%':'6% climb',
+ 'Aguenta o FTP':'Holds FTP for',
+ 'Barra volta':'Bar refill',
+ 'Pico do sprint':'Sprint peak',
+ 'TALENTO LIBERADO':'TALENT UNLOCKED',
+ 'Fadiga −5% por ponto.':'Fatigue −5% per point.',
+ '← MODOS':'← MODES',
+ 'TOURS':'TOURS',
+ 'Estrada sem fim, até quebrar.':'Endless road, until you crack.',
+ '14 rivais, aposta e doping.':'14 rivals, bets and doping.',
+ '5 etapas. Vencer sobe de patente.':'5 stages. Winning ranks you up.',
+ 'Só você e o relógio.':'Just you and the clock.',
+ 'Sem recorde ainda':'No record yet',
+ 'Aposte e dispute':'Bet and race',
+ 'PRÓXIMO':'NEXT',
+ 'PATENTE':'RANK',
+ 'Patente máxima!':'Top rank!',
+ 'BRONZE':'BRONZE',
+ 'PRATA':'SILVER',
+ 'OURO':'GOLD',
+ 'JEFFERSON':'JEFFERSON',
+ 'Medalha':'Medal',
+ 'Próxima medalha':'Next medal',
+ 'O fantasma do seu recorde corre com você.':'Your record\'s ghost rides with you.',
+ 'RECORDE CHEGOU':'RECORD FINISHED',
  // abertura, Central, botões
  'CARREGANDO':'LOADING','TOQUE PARA COMEÇAR':'TAP TO START','PEDALAR AGORA':'RIDE NOW','CENTRAL':'HUB','ARRASTE PARA O LADO ‹':'SWIPE ‹',
  'PEDALAR':'RIDE','HABILIDADES':'SKILLS','LOJA':'SHOP','GARAGEM':'GARAGE','CONQUISTAS':'ACHIEVEMENTS','HISTÓRICO':'HISTORY',
@@ -576,6 +646,9 @@ const I18N={
 };
 // ---------- frases com números ou nomes: {0},{1}… são trechos que também passam pela tradução ----------
 const I18N_P=[
+ ['Melhor: {0} no {1} km','Best: {0} in the {1} km'],['Patente {0}','Rank {0}'],['Etapa {0} · {1} na geral','Stage {0} · {1} overall'],['Recorde {0} ({1} km)','Record {0} ({1} km)'],
+ ['aguenta o FTP ~{0} min','holds FTP ~{0} min'],['barra volta {0}%/s','bar refill {0}%/s'],['{0} kg · 6% a {1} km/h','{0} kg · 6% at {1} km/h'],['pico {0} W','peak {0} W'],
+ ['PARCIAL {0}  {1}','SPLIT {0}  {1}'],['RECORDE {0}','RECORD {0}'],['{0} · NOVA!','{0} · NEW!'],['{0} em {1}','{0} at {1}'],['{0}/10','{0}/10'],
  [/^de (\d+)$/,'of {0}'],[/^Etapa (\d+)$/,'Stage {0}'],[/^Etapa (\d+)\/(\d+)$/,'Stage {0}/{1}'],[/^(\d+) de (\d+)$/,'{0} of {1}'],
  ['Recorde {0}','Record {0}'],['VÁCUO −{0}%','DRAFT −{0}%'],[/^🏅 (.+?)  \+(\d+)$/,'🏅 {0}  +{1}'],['🏅 {0}','🏅 {0}'],['🔒 {0}','🔒 {0}'],['{0} 🔒','{0} 🔒'],
  ['« {0} »','« {0} »'],['Bora pedalar? {0}','Let\'s ride? {0}'],
@@ -642,7 +715,8 @@ const I18N_HTML={
  '<b>Vácuo</b>: atrás de outro ciclista ou do caminhão o vento é menor.':'<b>Drafting</b>: behind another rider or the truck there\'s less wind.',
  '<b>Caminhão de banana</b>: fique no vácuo até a barra encher e o macaco joga uma banana.':'<b>Banana truck</b>: draft behind it until the bar fills and the monkey throws you a banana.',
  '<b>Torcedor</b>: passe perto e ganhe água. <b>Furgão do raio</b>: derruba um gel, passe por cima e ele vai para os seus itens.':'<b>Fan</b>: ride close and get water. <b>Lightning van</b>: it drops a gel, ride over it and it goes to your items.',
- 'CENTRAL DO <b>CICLISTA</b>':'RIDER <b>HUB</b>'
+ 'CENTRAL DO <b>CICLISTA</b>':'RIDER <b>HUB</b>',
+ 'Vença a geral de um <b>Tour</b> para subir de patente: a próxima libera Rachão e Tours mais longos.':'Win a <b>Tour</b> overall to rank up: the next rank unlocks longer Rachão and Tours.'
 };
 const I18N_HTMLP=[
  ['Inscrição <b class="ac">{0} moedas</b>. Você tem {1}; fica com {2}. Desistir no meio devolve só 30%.','Entry fee <b class="ac">{0} coins</b>. You have {1}; you\'ll have {2} left. Quitting midway refunds only 30%.'],
@@ -672,7 +746,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='13/12/2026 09:40 ímã do cruzeiro + vácuo';
+const VERSAO='13/12/2026 10:39 build, portas, CR com fantasma, aura';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -1142,6 +1216,8 @@ const LAB=()=>GM&&P.lab>=.5;                       // GM no laboratório: build 
 // torcedor nem moedas), 2 mapas fixos, itens de graça. O ciclista é o MESMO para todo mundo (o do dono) para o tempo valer como ranking.
 // Não dá patente nem moedas; dá XP. Recorde salvo no aparelho (ranking só quando houver servidor).
 const CRONO={ftp:246,sk:{sprint:8,folego:6,recup:7,escalada:5},
+ // 13/12: MEDALHAS (s de prova): bronze, prata, ouro, JEFFERSON. Referência: robô forte (toque 0,3 s + itens) fez 50 km 1:32:55 e 100 km 3:16:42.
+ med:{50:[6480,6000,5700,5460],100:[13800,12720,12000,11580]},medN:['BRONZE','PRATA','OURO','JEFFERSON'],medXP:[30,60,120,250],medCor:['#cd8a4f','#c9d3dc','#f5c518','#7fe3ff'],
  mapas:{50:{n:'CONTRARRELÓGIO 50 KM',itens:{agua:5,iso:0,banana:0,gel:2,azul:0},
             cl:[[.15,.21,5],[.38,.44,6],[.62,.66,7],[.82,.88,5.5]]},
         100:{n:'CONTRARRELÓGIO 100 KM',itens:{agua:5,iso:5,banana:0,gel:3,azul:0},
@@ -1151,6 +1227,24 @@ function crSegs(km){const M=CRONO.mapas[km],out=[],ond=[.5,-.4,.3,-.2];let k=0;
  const plano=(a,b)=>{let x=a;while(x<b-1){const l=Math.min(b-x,1000);out.push({len:l,g:ond[k++%4]});x+=l}};
  let cur=0;for(const[a,b,pc]of M.cl){const s0=a*km*1000,e=b*km*1000;plano(cur,s0);out.push({len:(e-s0)*.4,g:pc*.75},{len:(e-s0)*.6,g:pc},{len:e-s0,g:-pc*.9});cur=e+(e-s0)}
  plano(cur,km*1000+3000);return out}
+// 13/12: FANTASMA do recorde + PARCIAIS no topo de cada subida (o trajeto do recorde fica salvo: distância a cada 4 s de prova)
+const CR_DT=4;let FANT=null;
+const crFantDe=km=>{if(LAB()){try{return JSON.parse(localStorage.getItem('tt_cr_lab_f_'+km)||'null')}catch(e){return null}}return(CS.crFant||{})[km]||null};
+function crTopos(km){return CRONO.mapas[km].cl.map(([a,b])=>b*km*1000)}
+function crIni(){S.crTr=[0];S.crSp=[];S.cpar=null;const fa=crFantDe(PROVA.km);
+ FANT=fa&&fa.tr&&fa.tr.length>2?Object.assign(npcNovo({x:S.x,v:S.v,lane:P.faixa-.1,rodas:0,cores:(c=>c.roupa?c:coresNovas())(garCores())}),{a:.42,tr:fa.tr,sp:fa.sp||[]}):null}
+function crDist(tr,tp){const i=tp/CR_DT,i0=Math.floor(i);if(i0>=tr.length-1)return tr[tr.length-1];return tr[i0]+(tr[i0+1]-tr[i0])*(i-i0)}
+function crTick(){const tp=(S.t-S.t0)*P.ts,d=S.x-S.x0;if(!S.crTr)crIni();
+ while(S.crTr.length*CR_DT<=tp)S.crTr.push(Math.round(d));
+ const tops=crTopos(PROVA.km);while(S.crSp.length<tops.length&&d>=tops[S.crSp.length]){S.crSp.push(Math.round(tp));const i=S.crSp.length-1;
+  if(FANT&&FANT.sp[i]!=null){const df=tp-FANT.sp[i];S.cpar={t:S.t,txt:'PARCIAL '+(i+1)+'  '+(df<=0?'−':'+')+relogio(Math.abs(df)).replace(/^00:/,''),bom:df<=0};if(df<=0)som('bonus');vibra(df<=0?[12,40,30]:20)}
+  else S.cpar={t:S.t,txt:'PARCIAL '+(i+1)+'  '+relogio(tp),bom:true}}
+ if(FANT){const dd=crDist(FANT.tr,tp),d2=crDist(FANT.tr,tp+CR_DT);FANT.x=S.x0+Math.min(dd,PROVA.km*1000);FANT.v=Math.max(0,(d2-dd)/CR_DT);FANT.pw=FANT.v>.5?200:0;FANT.ftp=246;
+  const dtq=1/60,rpm=FANT.v>.5?85:0;FANT.quadro=(FANT.quadro+rpm/60*NQ*dtq)%NQ;
+  // diferença em tempo: quanto o fantasma levou para chegar onde você está
+  let lo=0,hi=FANT.tr.length-1;if(d<=FANT.tr[hi]){while(hi-lo>1){const m=(lo+hi)>>1;FANT.tr[m]<d?lo=m:hi=m}const tf=(lo+(d-FANT.tr[lo])/Math.max(1,FANT.tr[hi]-FANT.tr[lo]))*CR_DT,df=tp-tf;
+   FANT.fala={t:.5,s:'RECORDE '+(df<=0?'−':'+')+relogio(Math.abs(df)).replace(/^00:/,'')}}else FANT.fala={t:.5,s:'RECORDE CHEGOU'}}}
+function crMed(km,tp){const M=CRONO.med[km];let k=-1;for(let i=0;i<M.length;i++)if(tp<=M[i])k=i;return k}
 const crRec=km=>LAB()?(()=>{try{return +localStorage.getItem('tt_cr_lab_'+km)||0}catch(e){return 0}})():(CS.crRec||{})[km]||0;
 function FTPv(){return LAB()?P.ftp:MODO==='crono'?CRONO.ftp:ftpDe(CS.nivel,CS.sk.motor)}
 let MODO='abertura';                                // abertura · livre · rachao · corrida · crono (teste do GM)
@@ -1171,7 +1265,11 @@ const bDe=s=>({pMax:700+40*s.sprint,fol:1-.05*s.folego,folSpr:1,rec:1+.06*s.recu
  tal:{motor:s.motor>=10,folego:s.folego>=10,recup:s.recup>=10,escalada:s.escalada>=10,sprint:s.sprint>=10}});
 const B=()=>LAB()?bDe({motor:0,sprint:P.nvSprint,folego:P.nvFolego,recup:P.nvRec,escalada:P.nvEsc}):bDe(MODO==='crono'?Object.assign({motor:0},CRONO.sk):CS.sk);
 // título da build (como as specs do WoW): pela habilidade com mais pontos
-let PLANO_B={},TAL_VER=null;
+let PLANO_B={},TAL_VER=null,PORTA=null;
+const PORTA_IC={livre:'<svg viewBox="0 0 48 48"><path d="M4 40 L18 22 L26 30 L34 16 L44 40Z" fill="currentColor" opacity=".35"/><path d="M24 44 L22 4 M26 44 L28 4" stroke="currentColor" stroke-width="3" fill="none"/></svg>',
+ rachao:'<svg viewBox="0 0 48 48"><circle cx="12" cy="32" r="8" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="36" cy="32" r="8" stroke="currentColor" stroke-width="3" fill="none"/><path d="M12 32 L20 18 L30 18 L36 32 M20 18 L24 32 L12 32" stroke="currentColor" stroke-width="3" fill="none"/><path d="M4 10h10M2 16h8" stroke="currentColor" stroke-width="3"/></svg>',
+ tours:'<svg viewBox="0 0 48 48"><path d="M14 6h20v10a10 10 0 0 1-20 0z" fill="currentColor"/><path d="M14 10H6a8 8 0 0 0 8 10M34 10h8a8 8 0 0 1-8 10" stroke="currentColor" stroke-width="3" fill="none"/><path d="M20 28h8v8h6v6H14v-6h6z" fill="currentColor"/></svg>',
+ crono:'<svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="17" stroke="currentColor" stroke-width="3.5" fill="none"/><path d="M24 27V15M24 27l8 5M19 4h10M24 4v6" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>'};
 function vM(pw,g,M){const gg=g/100,sn=gg/Math.sqrt(1+gg*gg),cs=1/Math.sqrt(1+gg*gg);let a=0,b=30;for(let i=0;i<30;i++){const v=(a+b)/2;(M*GRV*(CRR*cs+sn)+.5*RHO*P.cda*v*v)*v<ETA*pw?a=v:b=v}return a}
 function buildMed(s){const F=ftpDe(CS.nivel,s.motor),b=bDe(s),cr=F*(P.ima+(b.tal.motor?5:0))/100;
  return{ftp:F,plano:vM(cr,0,b.massa)*3.6,sub:vM(cr,6,b.massa)*3.6,aguenta:60/(P.fadH*b.fol/100),volta:P.prRec*b.rec,pico:b.pMax,kg:b.massa-8}}
@@ -1267,6 +1365,7 @@ function passo(dt){
  const rpm=S.pw<25?0:clamp(62+38*(r-.6),55,125);
  S.quadro=(S.quadro+rpm/60*NQ*dt)%NQ;
  if(S.vac>.2)S.vacKm+=S.v*dt*P.ts/1000;
+ if(MODO==='crono'&&!S.fim)crTick();
  if(MODO==='crono'&&S.x-S.x0>=PROVA.km*1000&&!S.fim)fimCrono(true);
  eventosPasso(dt);
 }
@@ -1411,6 +1510,7 @@ function desenha(dt){
  desenhaCoisas(sk,bx,yT,RT,cw);desenhaChegada(sk,bx,yT,RT,cw);
  const ord=NPCS.slice().sort((a,b)=>a.lane-b.lane);
  for(const n of ord)if(n.lane<=P.faixa)desenhaNPC(n,sk,bx,yT,RT,cw,s);
+ if(MODO==='crono'&&FANT)desenhaNPC(FANT,sk,bx,yT,RT,cw,s);   // 13/12: fantasma do recorde
  ox.save();ox.translate(bx,yc);ox.rotate(ang);desenhaCiclista(s,dt,u);ox.restore();
  for(const n of ord)if(n.lane>P.faixa)desenhaNPC(n,sk,bx,yT,RT,cw,s);
  desenhaVeiculo(sk,bx,yT,RT,cw,yc);
@@ -1894,6 +1994,9 @@ function hud(u){
  if(CQ_TOAST&&performance.now()-CQ_TOAST.t<3200){const a=clamp((3200-(performance.now()-CQ_TOAST.t))/400,0,1),c=CQ_TOAST.c,tx='🏅 '+c.n+(cqMoedas(c)?'  +'+cqMoedas(c):'')+(c.tit?'  · título':'');
   ctx.globalAlpha=a;ctx.font='600 '+(15*u+5)+'px '+FONTE_FALA;const tw2=ctx.measureText(tx).width+34*u;pilula(W/2-tw2/2,H*.3-22*u,tw2,34*u+4,'rgba(20,30,44,.86)');
   ctx.fillStyle=CQ_DIF[c.dif].c;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tx,W/2,H*.3-5*u+2);ctx.textBaseline='alphabetic';ctx.globalAlpha=1}
+ if(S.cpar&&S.t-S.cpar.t<3.2){const ag=S.t-S.cpar.t,al=clamp(Math.min(ag*6,(3.2-ag)*2),0,1);ctx.save();ctx.globalAlpha=al;const fz=30*u*(1+.15*Math.exp(-ag*8));
+  ctx.font='italic 900 '+fz+'px system-ui,sans-serif';const mw=ctx.measureText(S.cpar.txt).width+44*u;pilula(W/2-mw/2,H*.3-fz*.95,mw,fz*1.35,S.cpar.bom?'rgba(30,120,60,.88)':'rgba(170,40,32,.88)');
+  txt(S.cpar.txt,W/2,H*.3,fz,'#fff','center',900);ctx.restore()}
  if(S.msg&&S.t-S.msg.t<1.6){ctx.globalAlpha=clamp(1.6-(S.t-S.msg.t),0,1);ctx.font='italic 800 '+(22*u)+'px system-ui,sans-serif';const mw=ctx.measureText(S.msg.txt).width+36*u;pilula(W/2-mw/2,H*.5-26*u,mw,36*u,'rgba(20,30,44,.82)');txt(S.msg.txt,W/2,H*.5,22*u,'#8fe0ff','center');ctx.globalAlpha=1}
 }
 function perfil(u,py,pw){
@@ -1926,11 +2029,16 @@ function fimCrono(chegou,aband){if(S.pago)return;S.pago=true;S.fim=true;pausado=
  L.push(['Distância',fmt(km,1)+' / '+PROVA.km+' km'],['Tempo',relogio(tp)],['Média',fmt(avg,1)+' km/h'],
   ['Potência média',fmt(S.t>S.t0?S.soma/(S.t-S.t0):0,0)+' W'],['Subida','+'+fmt(S.ganho,0)+' m']);
  if(chegou){novo=!ant||tp<ant;
-  if(novo){if(LAB()){try{localStorage.setItem('tt_cr_lab_'+PROVA.km,tp)}catch(e){}}else{CS.crRec=CS.crRec||{};CS.crRec[PROVA.km]=Math.round(tp)}}
+  if(novo){const fa={tr:(S.crTr||[]).concat([PROVA.km*1000]),sp:S.crSp||[]};
+   if(LAB()){try{localStorage.setItem('tt_cr_lab_'+PROVA.km,tp);localStorage.setItem('tt_cr_lab_f_'+PROVA.km,JSON.stringify(fa))}catch(e){}}else{CS.crRec=CS.crRec||{};CS.crRec[PROVA.km]=Math.round(tp);CS.crFant=CS.crFant||{};CS.crFant[PROVA.km]=fa}}
   L.push(['Recorde',novo?(ant?'NOVO · antes '+relogio(ant):'NOVO'):relogio(ant)+' · faltou '+relogio(tp-ant)])}
  if(LAB())L.push(['LAB do GM','nada vai para a carreira']);
  else{if(!aband){const pp=patPedal(avg);xp=Math.round(chegou?km*ECO.xpKm*pp.m+(novo?ECO.xpRec:0):km*ECO.xpKm);up=ganharXP(xp)}
   CS.crs=(CS.crs||0)+1;csSalvar();
+  if(chegou){const mk=crMed(PROVA.km,tp);CS.crMed=CS.crMed||{};const ant2=CS.crMed[PROVA.km]==null?-1:CS.crMed[PROVA.km];
+   if(mk>=0)L.push(['Medalha',CRONO.medN[mk]+(mk>ant2?' · NOVA!':'')]);
+   if(mk>ant2){let bx=0;for(let i=ant2+1;i<=mk;i++)bx+=CRONO.medXP[i];CS.crMed[PROVA.km]=mk;xp+=bx;up+=ganharXP(bx)}
+   if(mk<CRONO.med[PROVA.km].length-1)L.push(['Próxima medalha',CRONO.medN[mk+1]+' em '+relogio(CRONO.med[PROVA.km][mk+1])]);csSalvar()}
   L.push(['XP',aband?'0 (encerrou)':'+'+xp]);
   if(up)L.push(['NÍVEL '+CS.nivel+'!','+'+up+' ponto'+(up>1?'s':'')+' de habilidade'])}
  document.getElementById('fimT').textContent=chegou?(novo?'NOVO RECORDE!':'CHEGADA'):aband?'PROVA ENCERRADA':'QUEBROU';
@@ -2259,7 +2367,7 @@ function comecarJa(modo,op){if(MODO!=='abertura')return;veu(.75,1);
   vacKm:0,camKm:0,moedasRun:0,pago:false,isoAberto:false,nGel:0,efe:[],msg:null,holdT:0,segT:0,cd:{},cdNao:{},brilho:-9,
   m0:CS.moedas,xp0:CS.xp,nv0:CS.nivel,pegou:{}});   // 06/12: foto do começo (a tela de fim conta o que ganhou)
  if(PROVA.tipo==='etapa'&&modo==='corrida'){terrenoPerfil(campSegs(campAtivo(),PROVA.etapa));S.x=0;S.x0=0;S.ganho=0}   // etapa: o mapa fixo começa aqui
- if(modo==='crono'){terrenoPerfil(crSegs(PROVA.km));S.x=0;S.x0=0;S.ganho=0;S.v=30/3.6}   // contrarrelógio: mapa fixo e largada igual para todos (30 km/h)
+ if(modo==='crono'){terrenoPerfil(crSegs(PROVA.km));S.x=0;S.x0=0;S.ganho=0;S.v=30/3.6;S.crTr=null;FANT=null}   // contrarrelógio: mapa fixo e largada igual para todos (30 km/h)
  cqInicio();
  S.it=modo==='crono'?Object.assign({},CRONO.mapas[PROVA.km].itens):bolsoInicial(modo,op&&op.bolso);S.cap={agua:S.it.agua,iso:S.it.iso};S.isoGoles=0;S.gas=0;S.nIt=0;NPCS=[];EV=modo==='crono'?null:eventosNovo();
  const tutVai=modo==='livre'&&!LAB()&&!CS.tut;
@@ -2352,7 +2460,7 @@ function vaiAba(dir){const L=abasLista(),i=L.indexOf(abaAtual),j=i+dir;if(j<0||j
 centralEl.querySelectorAll('.aba').forEach(b=>b.onclick=()=>{if(abaAtual===b.dataset.aba)return;abaAtual=b.dataset.aba;renderCentral();conteudo.scrollTop=0;whoosh(.05,.3,600,1800)});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const imgItem=id=>id==='reset'?'':`<img src="elementos/${GARRAFA(id)?id+'_5':id}.webp" alt="">`;
-function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};if(abaAtual!=='habil'){PLANO_B={};TAL_VER=null}   // saiu da Garagem: tira o que estava provando
+function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};if(abaAtual!=='pedalar')PORTA=null;if(abaAtual!=='habil'){PLANO_B={};TAL_VER=null}   // saiu da Garagem: tira o que estava provando
  document.getElementById('cMoedas').textContent=fmt(CS.moedas,0);
  document.getElementById('cNivel').textContent='NÍVEL '+CS.nivel;
  {const t=meuTit();document.getElementById('cNome').innerHTML=esc(meuNome())+'<i>✎</i>'+(t?`<small style="color:${t.cor}">${esc(t.t)}</small>`:'')}
@@ -2360,35 +2468,49 @@ function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};if(abaAtual!=='hab
   b.innerHTML=b.textContent.replace(/\d+$/,'').trim()+(b.dataset.aba==='habil'&&CS.pontos>0?`<span class="bol">${CS.pontos}</span>`:'')});
  const h=[];
  if(abaAtual==='pedalar'){const b=bolsoInicial();
-  if(!LAB()){const M=metaHoje(),pr=clamp(M.feito/M.km,0,1);
+  // 13/12 (dono: "confuso, as corridas ficam lá embaixo"): a aba vira 4 PORTAS; tocou numa, abre só aquele modo
+  if(PORTA){const nm={livre:'PEDAL LIVRE',rachao:'RACHÃO',tours:'TOURS',crono:'CONTRARRELÓGIO'}[PORTA];
+   h.push(`<div class="card larga portaTopo"><div class="linha"><button class="chip" data-porta="" type="button">← MODOS</button><h3>${nm}</h3></div></div>`)}
+  if(!LAB()&&!PORTA){const M=metaHoje(),pr=clamp(M.feito/M.km,0,1);
    h.push(`<div class="card larga meta"><div class="linha"><span class="selo">META DO DIA</span><b>${M.ok?'FEITA! ✓':'Pedale '+M.km+' km hoje'}</b>
     <span style="margin-left:auto" class="ac">${M.ok?'+'+META_PREMIO+' moedas recebidas':fmt(Math.min(M.feito,M.km),1)+' / '+M.km+' km · +'+META_PREMIO+' moedas'}</span></div>
     <div class="xp"><i style="width:${pr*100}%"></i></div></div>`)}
-  h.push(`<div class="card"><span class="selo">MODO</span><h3>PEDAL LIVRE</h3><p>Estrada sem fim, até quebrar.</p>
+  if(!PORTA){const C=campAtivo(),pt=patAtual(),M=LAB()?{ok:1}:metaHoje(),mp=CS.melhorPos[CS.rachaoKm],cr=crRec(CS.crKm),
+    eu=C&&C.etapa?campGeral(C).find(x=>x.eu):null,dest=C?'tours':!M.ok?'livre':'';
+   const P4=[['livre','PEDAL LIVRE','Estrada sem fim, até quebrar.',CS.recLivre?'Recorde '+fmt(CS.recLivre,1)+' km':'Sem recorde ainda'],
+    ['rachao','RACHÃO','14 rivais, aposta e doping.',mp?'Melhor: '+mp+'º no '+CS.rachaoKm+' km':'Aposte e dispute'],
+    ['tours','TOURS','5 etapas. Vencer sobe de patente.',C?'Etapa '+(C.etapa+1)+'/'+CAMP.etapas+(eu?' · '+eu.pos+'º na geral':''):'Patente '+pt.n],
+    ['crono','CONTRARRELÓGIO','Só você e o relógio.',cr?'Recorde '+relogio(cr)+' ('+CS.crKm+' km)':'Sem recorde ainda']];
+   h.push(`<div class="card larga portas">${P4.map(([k,n,d,st])=>`<button class="porta p_${k} ${dest===k?'dest':''}" data-porta="${k}" type="button">
+    <span class="pIc">${PORTA_IC[k]}</span><b>${n}</b><small>${d}</small><span class="pSt">${st}</span>${dest===k?'<span class="pNx">PRÓXIMO</span>':''}</button>`).join('')}</div>`);
+   h.push(`<div class="card larga pats"><span class="selo">PATENTE</span><div class="escada">${ECO.patentes.map((q,i)=>`<span class="${i<CS.pat?'ok':i===CS.pat?'ag':''}">${q.n}</span>`).join('')}</div>
+    <p>${CS.pat<ECO.patentes.length-1?'Vença a geral de um <b>Tour</b> para subir de patente: a próxima libera Rachão e Tours mais longos.':'Patente máxima!'}</p></div>`)}
+  if(PORTA==='livre')h.push(`<div class="card"><span class="selo">MODO</span><h3>PEDAL LIVRE</h3><p>Estrada sem fim, até quebrar.</p>
    <p>Recorde: <span class="ac">${CS.recLivre?fmt(CS.recLivre,1)+' km':'—'}</span></p>
    ${info('Caminhão de banana, furgão do gel, torcedor com água e moedas na pista. Antes de largar você escolhe o bolso; sair sem nada = o que pegar na estrada fica no seu estoque. PEDALAR AGORA, na tela de entrada, sai direto com a última escolha.')}
    <button class="lp peq" data-modo="livre" data-escolhe="1" type="button">ESCOLHER O BOLSO</button></div>`);
-  const A=ECO.prova.aposta.op;if(!A.includes(CS.aposta))CS.aposta=A[0];const libK=k=>LAB()||CS.pat>=ECO.prova.libera[k];if(!libK(CS.rachaoKm))CS.rachaoKm=30;
+  if(PORTA==='rachao'){const A=ECO.prova.aposta.op;if(!A.includes(CS.aposta))CS.aposta=A[0];const libK=k=>LAB()||CS.pat>=ECO.prova.libera[k];if(!libK(CS.rachaoKm))CS.rachaoKm=30;
   const pt=patAtual(),semG=!LAB()&&CS.moedas<CS.aposta;
   h.push(`<div class="card"><span class="selo">MODO · APOSTA 5×</span><h3>RACHÃO</h3><p>14 rivais, doping liberado.</p>
    ${info('Aposta paga na largada: 1º leva 5×, 2º 2×, 3º devolve, o resto perde. Os rivais usam itens e gel azul.')}
    <div class="linha">${ECO.prova.km.map(k=>`<button class="chip" data-rkm="${k}" type="button" ${libK(k)?'':'disabled'} aria-pressed="${CS.rachaoKm===k}">${k} km</button>`).join('')}</div>
    <div class="linha">${A.map(a=>`<button class="chip" data-ap="${a}" type="button" aria-pressed="${CS.aposta===a}"><i class="moeda"></i>${a}</button>`).join('')}</div>
    <p>Melhor colocação no ${CS.rachaoKm} km: <span class="ac">${CS.melhorPos[CS.rachaoKm]?CS.melhorPos[CS.rachaoKm]+'º':'—'}</span>${ECO.prova.km.some(k=>!libK(k))?' · distâncias maiores: vença um Tour para subir de patente':''}</p>
-   <button class="lp peq" data-modo="rachao" type="button" ${semG?'disabled':''}>${semG?'SEM MOEDAS':'APOSTAR '+CS.aposta+' E LARGAR'}</button></div>`);
+   <button class="lp peq" data-modo="rachao" type="button" ${semG?'disabled':''}>${semG?'SEM MOEDAS':'APOSTAR '+CS.aposta+' E LARGAR'}</button></div>`)}
   // 02/12 (dono): CONTRARRELÓGIO no lugar da Corrida com rivais
-  {if(!CRONO.mapas[CS.crKm])CS.crKm=50;const mp=CRONO.mapas[CS.crKm],it=mp.itens,
+  if(PORTA==='crono'){if(!CRONO.mapas[CS.crKm])CS.crKm=50;const mp=CRONO.mapas[CS.crKm],it=mp.itens,
     itTxt=[it.agua&&`água ${it.agua} goles`,it.iso&&`isotônico ${it.iso} goles`,it.gel&&`gel ${it.gel}`].filter(Boolean).join(' · ');
    const sub=k=>{let h2=0;for(const q of crSegs(k)){if(q.g>0)h2+=q.len*q.g/100}return Math.round(h2/10)*10};
    h.push(`<div class="card"><span class="selo">MODO · CONTRA O RELÓGIO</span><h3>CONTRARRELÓGIO</h3><p>Só você e o relógio.</p>
     ${info(`Sem rivais, sem caminhão, sem torcedor. Pista sempre igual e o mesmo ciclista para todos (FTP ${CRONO.ftp} W). Itens de graça. Dá XP, não dá moedas.`)}
     <div class="linha">${Object.keys(CRONO.mapas).map(k=>`<button class="chip" data-crkm="${k}" type="button" aria-pressed="${CS.crKm==k}">${k} km</button>`).join('')}</div>
     <p>${CS.crKm} km · +${fmt(sub(CS.crKm),0)} m de subida · ${itTxt}</p>
-    <p>Seu recorde: <span class="ac">${crRec(CS.crKm)?relogio(crRec(CS.crKm)):'—'}</span></p>
+    <p>Seu recorde: <span class="ac">${crRec(CS.crKm)?relogio(crRec(CS.crKm)):'—'}</span></p>${crFantDe(CS.crKm)?'<p>O fantasma do seu recorde corre com você.</p>':''}
+    <div class="meds">${CRONO.med[CS.crKm].map((t,i)=>{const tem=(CS.crMed||{})[CS.crKm]>=i;return`<span class="${tem?'tem':''}" style="--mc:${CRONO.medCor[i]}"><i></i>${CRONO.medN[i]}<small>${relogio(t)}</small></span>`}).join('')}</div>
     <button class="lp peq" data-modo="crono" type="button">LARGAR ${CS.crKm} KM</button></div>`)}
   // TOURS (dentro de Corrida): em andamento ou os 3 para se inscrever
   const C=campAtivo();
-  if(C){const D=campDef(C.id),G=campGeral(C),eu=G.find(x=>x.eu);
+  if(PORTA!=='tours'){}else if(C){const D=campDef(C.id),G=campGeral(C),eu=G.find(x=>x.eu);
    h.push(`<div class="card larga"><span class="selo">TOUR EM ANDAMENTO</span><h3>${D.n}</h3>
     <p>Etapa <span class="ac">${C.etapa+1}/${CAMP.etapas}</span>: ${D.et[C.etapa].n} · ${C.km} km · ${D.d}</p>
     <div class="etapas">${D.et.map((e,i)=>`<span class="${i<C.etapa?'ok':i===C.etapa?'ag':''}">${i+1}${i<C.etapa&&C.pos[i]?' · '+C.pos[i]+'º':''}</span>`).join('')}</div>
@@ -2459,6 +2581,7 @@ function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};if(abaAtual!=='hab
  conteudo.querySelectorAll('[data-crkm]').forEach(b=>b.onclick=()=>{CS.crKm=+b.dataset.crkm;csSalvar();const st=conteudo.scrollTop;renderCentral();conteudo.scrollTop=st});
  conteudo.querySelectorAll('[data-rkm]').forEach(b=>b.onclick=()=>{CS.rachaoKm=+b.dataset.rkm;csSalvar();renderCentral()});
  conteudo.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{CS.aposta=+b.dataset.ap;csSalvar();renderCentral()});
+ conteudo.querySelectorAll('[data-porta]').forEach(b=>b.onclick=()=>{PORTA=b.dataset.porta||null;somUi(PORTA?'abre':'tic');renderCentral();conteudo.scrollTop=0});
  {const keep=f=>{const st=conteudo.scrollTop;f();renderCentral();conteudo.scrollTop=st};   // build: planeja (+/−), vê na estrada, CONFIRMA
   const usPl=()=>Object.values(PLANO_B).reduce((a,b)=>a+b,0);
   conteudo.querySelectorAll('[data-bmais]').forEach(b=>b.onclick=()=>keep(()=>{const k=b.dataset.bmais;if(CS.pontos-usPl()>0&&CS.sk[k]+(PLANO_B[k]||0)<ECO.maxAtr){PLANO_B[k]=(PLANO_B[k]||0)+1;somUi('tic')}}));
