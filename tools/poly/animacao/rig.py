@@ -13,17 +13,23 @@ _u=np.array([905-640,553.3-583.0]);_u/=np.linalg.norm(_u);_o=-(xx-640)*_u[1]+(yy
 # zona da pele (entre a barra do short e o topo da meia): só conta o que é pele laranja (sem lascas de tubo)
 ZPELE=[(763,537),(810,482),(817,480),(832,492),(840,510),(850,522),(860,540),(857,565),(844,597),(822,632),(809,671),(799,697),(786,702),(749,689),(757,665),(765,630),(775,605),(790,582),(802,560),(817,552)]
 zp=poly(ZPELE)
-peleD=cv2.dilate(peleA.astype(np.uint8),np.ones((3,3),np.uint8))
+peleN=peleA
+peleD=cv2.dilate(peleN.astype(np.uint8),np.ones((3,3),np.uint8))
 peleD=cv2.morphologyEx(peleD,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9))).astype(bool)
 _m={(782,701):(780,701),(776,724):(774,724),(770,750):(768,750)}
 LEG_S=[_m.get(p,p) for p in LEG]
-msrc=((poly(LEG_S)&~(zp&~peleD))|poly(STRIP)).astype(np.float32)
+# dobra do joelho: a sombra escura entre coxa e canela vai junto com a perna (senão abre um risco preto quando o joelho dobra)
+DOBRA=[(760,526),(817,552),(802,560),(793,571),(762,571),(748,546)]
+msrc=((poly(LEG_S)&~(zp&~peleD))|poly(STRIP)|(poly(DOBRA)&peleA)).astype(np.float32)
 msrc=cv2.GaussianBlur(cv2.dilate(msrc,np.ones((3,3))),(3,3),0)
 alpha=np.clip((A.max(2)-5)/22,0,1)*msrc
 _viz=(zp&~peleA).astype(np.uint8)
 _d,_lab=cv2.distanceTransformWithLabels((~peleA).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL)
 _ys,_xs=np.nonzero(peleA);_cor=np.zeros((_lab.max()+1,3),np.float32);_cor[_lab[_ys,_xs]]=A[_ys,_xs]
 A_L=A.copy();_m=_viz.astype(bool)&(_d<6);A_L[_m]=_cor[_lab[_m]]
+# borda da pele contra o preto: separa cor e transparência (a borda escura vira semitransparente, não risco escuro)
+_un=np.clip(A.max(2)/np.maximum(A_L.max(2),1),0,1)
+alpha=np.where(_m,np.minimum(alpha,_un*msrc),alpha)
 RGBA=np.dstack([A_L*alpha[...,None],alpha]).astype(np.float32)   # pré-multiplicado
 def dseg(P0,P1):
     d=P1-P0;t=np.clip(((xx-P0[0])*d[0]+(yy-P0[1])*d[1])/(d@d),0,1)
@@ -32,8 +38,9 @@ dT,tT=dseg(H,K);dS,tS=dseg(K,AN);dF,_=dseg(AN,PD)
 WBRAW=None
 raw=np.stack([1/(d+3)**4 for d in (dT,dS,dF)]);WB=raw/raw.sum(0)
 seam=poly(STRIP)&~poly(LEG)
-dist=cv2.distanceTransform((~seam).astype(np.uint8),cv2.DIST_L2,5)
-wbody=np.clip(1-dist/48,0,1).astype(np.float32)
+# o short acompanha a coxa inteiro; quem estica é a barra da camisa (de 0 na borda do short a 1 a 30 px acima)
+_dl=cv2.distanceTransform((~poly(LEG)).astype(np.uint8),cv2.DIST_L2,5)
+wbody=np.where(poly(LEG),0,np.clip(_dl/30,0,1)).astype(np.float32)
 quad=np.clip(1-np.hypot(xx-H[0],yy-H[1])/42,0,1)*poly(LEG)
 wbody=np.maximum(wbody,cv2.GaussianBlur(quad.astype(np.float32),(0,0),3))
 # músculos (em coordenadas da imagem parada): centro, direção para fora, sigma ao longo/através
@@ -92,6 +99,24 @@ def perna(th,dh=np.zeros(2),forca=1.,tras=False):
             m=sc>best[0];best=(np.where(m,sc,best[0]),np.where(m,qx,best[1]),np.where(m,qy,best[2]))
     sc,qx,qy=best
     out=amostra(SRC,qx,qy);out[sc<=0]=0
+    # fecha frestas finas dentro da perna (dobra do joelho): só onde a perna já cerca o buraco
+    pj=np.hypot(px-Kn[0],py-Kn[1])<60
+    a=out[...,3];fe=cv2.morphologyEx(a,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11)))
+    fk=cv2.morphologyEx(a,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(25,25)))
+    pj=np.hypot(px-Kn[0],py-Kn[1])<60;fe=np.where(pj,np.maximum(fe,fk),fe)   # ponta da dobra atrás do joelho
+    gap=(fe-a)>.08
+    if gap.any():
+        cor=np.where(a[...,None]>1e-3,out[...,:3]/np.maximum(a,1e-3)[...,None],0).clip(0,255).astype(np.uint8)
+        cor=cv2.inpaint(cor,(gap|(a<.5)).astype(np.uint8),5,cv2.INPAINT_TELEA).astype(np.float32)
+        a2=np.maximum(a,fe);out[...,:3]=np.where(gap[...,None],cor*a2[...,None],out[...,:3]);out[...,3]=a2
+    # riscos escuros finos (sombra da dobra esmagada em linha) perto do joelho
+    a=out[...,3];cor=np.where(a[...,None]>1e-3,out[...,:3]/np.maximum(a,1e-3)[...,None],0).clip(0,255).astype(np.uint8)
+    esc=((cor.max(2)<150)&(a>.4)&pj).astype(np.uint8)
+    fino=esc&~cv2.morphologyEx(esc,cv2.MORPH_OPEN,np.ones((5,5),np.uint8)).astype(bool)
+    if fino.any():
+        cor=cv2.inpaint(cor,(cv2.dilate(fino.astype(np.uint8),np.ones((3,3),np.uint8))|(a<.5)).astype(np.uint8),4,cv2.INPAINT_TELEA).astype(np.float32)
+        fd=cv2.dilate(fino.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)&(a>.4)
+        out[...,:3]=np.where(fd[...,None],cor*a[...,None],out[...,:3])
     full=np.zeros((H_,W_,4),np.float32);full[y0:y1,x0:x1]=out
     return full,(Hh,Kn,An,P)
 if __name__=='__main__':
