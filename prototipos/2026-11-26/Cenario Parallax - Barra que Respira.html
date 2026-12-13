@@ -778,7 +778,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='13/12/2026 12:12 ritmo dos toques + garagem com cenário';
+const VERSAO='13/12/2026 12:22 itch: ritmo dos toques + garagem com cenário';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -2567,7 +2567,7 @@ function renderCentral(){gmGrana();if(abaAtual!=='garagem')GAR_PROVA={};if(abaAt
    h.push(`<div class="card larga portas">${P4.map(([k,n,d,st])=>`<button class="porta p_${k} ${dest===k?'dest':''}" data-porta="${k}" type="button">
     <span class="pIc">${PORTA_IC[k]}</span><b>${n}</b><small>${d}</small><span class="pSt">${st}</span>${dest===k?'<span class="pNx">PRÓXIMO</span>':''}</button>`).join('')}</div>`);
    h.push(`<div class="card larga pats"><span class="selo">PATENTE</span><div class="escada">${ECO.patentes.map((q,i)=>`<span class="${i<CS.pat?'ok':i===CS.pat?'ag':''}">${q.n}</span>`).join('')}</div>
-    <p>${CS.pat<ECO.patentes.length-1?'Vença a geral de um <b>Tour</b> para subir de patente: a próxima libera Rachão e Tours mais longos.':'Patente máxima!'}</p></div>`)}
+    <p>${CS.pat<ECO.patentes.length-1?trHTML('Vença a geral de um <b>Tour</b> para subir de patente: a próxima libera Rachão e Tours mais longos.'):'Patente máxima!'}</p></div>`)}
   if(PORTA==='livre')h.push(`<div class="card"><span class="selo">MODO</span><h3>PEDAL LIVRE</h3><p>Estrada sem fim, até quebrar.</p>
    <p>Recorde: <span class="ac">${CS.recLivre?fmt(CS.recLivre,1)+' km':'—'}</span></p>
    ${info('Caminhão de banana, furgão do gel, torcedor com água e moedas na pista. Antes de largar você escolhe o bolso; sair sem nada = o que pegar na estrada fica no seu estoque. PEDALAR AGORA, na tela de entrada, sai direto com a última escolha.')}
