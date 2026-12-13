@@ -131,6 +131,21 @@ nav.abas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .chip.gar.prova{background:#33404f;outline:2px dashed var(--acc);outline-offset:-2px}
 .provando{display:flex;flex-direction:column;gap:6px;align-items:stretch}.provando b{font:italic 900 13px system-ui;color:var(--acc)}
 .chip.compra{background:var(--acc);color:#1c2634;padding:7px 24px;justify-content:center}#garTira{justify-content:center}.chip.compra:disabled{background:#33404f;color:var(--fg);opacity:.7}
+.garN{display:grid;grid-template-columns:minmax(200px,40%) 1fr;gap:14px;align-items:start;padding:10px}
+@media (max-width:620px){.garN{grid-template-columns:1fr}}
+.garV{position:sticky;top:0;display:flex;flex-direction:column;gap:8px;align-items:stretch}.garV canvas{position:static;width:100%;height:auto;max-height:min(210px,34vh);object-fit:contain;border-radius:12px;background:radial-gradient(ellipse at 50% 70%,#3a4a5e,#1c2430 75%)}
+.garInfo{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}.garInfo small{font:italic 800 11px system-ui;letter-spacing:.12em;color:var(--dim)}
+.garInfo b{font:italic 900 19px system-ui;line-height:1}.garOk{font:italic 900 13px system-ui;color:#8cd23c;padding:6px}
+.garTabs{display:flex;gap:6px;flex-wrap:wrap}.garTabs button{border:0;cursor:pointer;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--dim);font:italic 800 12px system-ui;position:relative}
+.garTabs button.on{background:#e8ecf0;color:#1c2634}.garTabs .amC,.garTabs .amR{width:20px;height:20px}.garTabs em{position:absolute;top:-2px;right:2px;color:var(--acc);font-style:normal;font-size:18px;line-height:1}
+.garGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:10px}
+.garT{border:0;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px 7px;border-radius:12px;background:rgba(255,255,255,.06);color:var(--fg);transition:transform .12s,background .2s}
+.garT:active{transform:scale(.93)}.garT small{font:700 10px Poppins,system-ui;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.garT.uso{background:rgba(140,210,60,.16);box-shadow:inset 0 0 0 2px #8cd23c}.garT.prova{background:#33404f;box-shadow:inset 0 0 0 2px var(--acc)}.garT.nao .amC,.garT.nao .amR{opacity:.8}
+.amC{display:block;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.3)}
+.amR{display:block;width:38px;height:38px;border-radius:50%;border:3px solid #1b1e24;background:radial-gradient(circle,#8a929c 0 12%,transparent 13%),#cfd6de;box-sizing:border-box}.amR.disco{background:radial-gradient(circle,#8a929c 0 12%,#2a2f37 13%)}.amR.ouro{border-color:#c9a23a}
+.garT .tg{position:absolute;top:3px;right:4px;font:italic 800 10px system-ui;color:var(--acc);display:flex;align-items:center;gap:2px}.garT .tg.ok{color:#8cd23c;font-size:13px}.garT .tg .moeda{width:9px;height:9px}
+.garNota{margin:8px 0 0;font-size:11px;color:var(--dim)}
 .garPrev{align-items:center;text-align:center;position:sticky;top:0;z-index:3;background-color:rgb(28,38,52);box-shadow:0 6px 14px rgba(0,0,0,.45)}   /* 28/11: prévia fica no topo ao rolar */
 .garPrev{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 16px;padding-top:8px;padding-bottom:8px}
 .garPrev p{margin:0;font-size:12px;max-width:340px}.garLado{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
@@ -152,7 +167,17 @@ nav.abas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 @keyframes cai{to{top:105%;transform:rotate(720deg)}}@keyframes cpEntra{from{transform:scale(.6);opacity:0}}
 .etapas{display:flex;gap:6px;flex-wrap:wrap}.etapas span{padding:4px 10px;background:#33404f;font:italic 800 12px system-ui,sans-serif;color:var(--dim)}
 .etapas .ok{background:#2c5a3a;color:#fff}.etapas .ag{background:var(--acc);color:#1c2634}
-.cqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.cqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px}
+.cqAbas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.cqAbas button{border:0;cursor:pointer;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--dim);font:italic 800 12px system-ui;display:flex;gap:6px;align-items:baseline}
+.cqAbas button.on{background:#e8ecf0;color:#1c2634}.cqAbas small{font:700 10px Poppins,system-ui;opacity:.75}
+.cqF{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:12px;background:rgba(255,255,255,.04)}.cqF.ok{opacity:.55}
+.cqM{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:italic 900 12px system-ui;color:#1c2634;background:#2c3644;box-shadow:inset 0 0 0 3px var(--c)}.cqF.ok .cqM,.cqM:not(:empty){background:var(--c)}
+.cqC{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.cqT{display:flex;align-items:center;gap:8px}.cqT b{font:italic 800 13px system-ui}.cqC>span{font-size:11.5px;color:var(--dim)}
+.cqPips{display:flex;gap:3px}.cqPips i{width:9px;height:9px;border-radius:50%;background:#2c3644;box-shadow:inset 0 0 0 2px var(--c)}.cqPips i.on{background:var(--c)}
+.cqBar{position:relative;height:14px;border-radius:999px;background:rgba(0,0,0,.35);overflow:hidden;margin-top:2px}.cqBar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#c98a4e,var(--acc));border-radius:999px}
+.cqBar span{position:relative;display:block;text-align:center;font:700 9.5px/14px Poppins,system-ui;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.cqTopo .cqF{margin-top:8px}.cqQuase{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 12px;margin-top:8px}.cqQuase>b{grid-column:1/-1;font:italic 900 12px system-ui;color:var(--acc);letter-spacing:.08em}
+.cqQuase>div span{font:italic 800 11px system-ui}
 .cq{display:flex;gap:10px;align-items:center;opacity:.5}.cq.ok{opacity:1}
 .cq i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#1c2634;font-weight:900;background:#2c3644;box-shadow:inset 0 0 0 3px var(--c)}
 #cqToast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:999;background:rgba(20,30,44,.94);padding:9px 20px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 13px Poppins,system-ui,sans-serif;color:var(--fg);box-shadow:0 6px 20px rgba(0,0,0,.4);pointer-events:none;max-width:92vw;text-align:center}
@@ -179,8 +204,12 @@ small.titC{font:600 11px Poppins,system-ui,sans-serif;margin-left:6px;opacity:.9
 #bolsoDlg h3{margin:0}#bolsoDlg .sub{margin:0;color:var(--dim);font-size:13px}
 .bdSec{width:100%;display:flex;flex-direction:column;gap:6px;align-items:center}.bdSec>b{font:italic 800 12px system-ui,sans-serif;letter-spacing:.1em;color:var(--dim)}
 .bdLinha{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.bdCar{border:0;cursor:pointer;width:96px;padding:8px 4px 6px;border-radius:14px;background:rgba(255,255,255,.07);color:var(--fg);display:flex;flex-direction:column;align-items:center;gap:2px;
- font:italic 800 12px system-ui,sans-serif;transition:transform .15s,background .2s}.bdCar:active{transform:scale(.94)}
+.bdCar{border:0;width:112px;padding:8px 4px 6px;border-radius:14px;background:rgba(255,255,255,.07);color:var(--fg);display:flex;flex-direction:column;align-items:center;gap:2px;
+ font:italic 800 12px system-ui,sans-serif;transition:background .2s}
+.bdChave{display:flex;border-radius:999px;background:#1c2634;padding:2px;gap:2px}.bdChave button{border:0;cursor:pointer;padding:5px 10px;border-radius:999px;background:none;color:var(--dim);font:italic 800 11px system-ui,sans-serif}
+.bdChave button.on{background:#e8ecf0;color:#1c2634}.bdCar.iso .bdChave button.on{background:#8cd23c}.bdChave button:disabled{opacity:.3;cursor:default}
+.bdPre{display:flex;gap:6px;justify-content:center}.bdP{border:0;cursor:pointer;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--fg);font:italic 800 12px system-ui,sans-serif;letter-spacing:.05em}
+.bdP.on{background:var(--acc);color:#1c2634}.bdIt.zero img{opacity:.35;filter:grayscale(1)}#bdFarm{transition:color .2s}#bdFarm.on{color:#8cd23c;font-weight:700}
 .bdCar img{height:58px}.bdCar small{font:600 10px Poppins,system-ui,sans-serif;color:var(--dim)}.bdCar.iso{background:rgba(120,200,60,.18)}
 .bdIt{width:110px;padding:8px 4px;border-radius:14px;background:rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;gap:4px}
 .bdIt img{height:46px}.bdIt small{font:600 10px Poppins,system-ui,sans-serif;color:var(--dim)}
@@ -365,10 +394,11 @@ details.info summary::-webkit-details-marker{display:none}details.info[open] sum
  <div class="linha" style="justify-content:flex-end"><button class="lp sec peq" id="cfNao" type="button">CANCELAR</button><button class="lp peq" id="cfSim" type="button">COMPRAR</button></div></div></div>
 <div id="veu"></div>
 <div id="bolsoDlg" hidden><div class="card"><h3>O QUE VOCÊ VAI LEVAR</h3><p class="sub" id="bdSub"></p>
+ <div class="bdPre" id="bdPre"></div>
  <div class="bdSec"><b>CARAMANHOLAS</b><div class="bdLinha" id="bdCars"></div></div>
  <div class="bdSec"><b>BOLSO</b><div class="bdLinha" id="bdBolso"></div></div>
- <p class="sub" id="bdFarm" hidden>Bolso vazio = tudo o que você pegar na estrada (banana do macaco, gel do furgão) fica no seu estoque. Bolso cheio (3) = vale na hora.</p>
- <div class="linha" style="justify-content:center"><button class="lp sec peq" id="bdVolta" type="button">VOLTAR</button><button class="lp sec peq" id="bdNada" type="button" hidden>IR SEM NADA</button><button class="lp peq" id="bdVai" type="button">PEDALAR</button></div></div></div>
+ <p class="sub" id="bdFarm" hidden>Bolso vazio = o que pegar na estrada fica seu.</p>
+ <div class="linha" style="justify-content:center"><button class="lp sec peq" id="bdVolta" type="button">VOLTAR</button><button class="lp peq" id="bdVai" type="button">PEDALAR</button></div></div></div>
 <div id="tut" hidden><div id="tutLuz"></div><div id="tutDedo" class="off"></div><div id="tutBox"></div><button id="tutPula" type="button">PULAR TUTORIAL</button></div>
 <div id="dica" hidden role="status"></div>
 <div id="nomeDlg" hidden><div class="card"><h3>SEU NOME</h3><p>Aparece nas classificações. Dá para trocar depois tocando nele na Central.</p>
@@ -481,7 +511,7 @@ const I18N={
  'CONTINUAR':'CONTINUE','ENCERRAR PEDALADA':'END RIDE','REINICIAR':'RESTART','AJUSTES':'SETTINGS','VOLTAR AO INÍCIO':'BACK TO START',
  'TELA CHEIA':'FULL SCREEN','SAIR DA TELA CHEIA':'EXIT FULL SCREEN','TELA CHEIA (não suportado)':'FULL SCREEN (not supported)',
  'PAUSA':'PAUSED','CAMPEÃO!':'CHAMPION!','COMPRAR?':'BUY?','CANCELAR':'CANCEL','COMPRAR':'BUY','FECHAR':'CLOSE','OK':'OK',
- 'O QUE VOCÊ VAI LEVAR':'WHAT ARE YOU TAKING?','CARAMANHOLAS':'BOTTLES','BOLSO':'POCKET','IR SEM NADA':'GO EMPTY',
+ 'O QUE VOCÊ VAI LEVAR':'WHAT ARE YOU TAKING?','CARAMANHOLAS':'BOTTLES','BOLSO':'POCKET','IR SEM NADA':'GO EMPTY','CHEIO':'FULL','LEVE':'LIGHT','VAZIO':'EMPTY','ISO':'ISO','PEDALAR VAZIO':'RIDE EMPTY','Bolso vazio = o que pegar na estrada fica seu.':'Empty pocket = whatever you pick up on the road is yours.',
  'Bolso vazio = tudo o que você pegar na estrada (banana do macaco, gel do furgão) fica no seu estoque. Bolso cheio (3) = vale na hora.':
   'Empty pocket = everything you pick up on the road (monkey bananas, van gels) goes to your stock. Full pocket (3) = it works on the spot.',
  'PULAR TUTORIAL':'SKIP TUTORIAL','SEU NOME':'YOUR NAME','Aparece nas classificações. Dá para trocar depois tocando nele na Central.':
@@ -513,7 +543,7 @@ const I18N={
   '2 bottles of 5 sips: free water, or a sports drink instead (up to 2 bottles). Before each ride you choose what to take (up to 3 bananas, up to 3 gels, 1 blue gel). Only what you use leaves your inventory; whatever you pick up on the road is yours.',
  'Só visual: não muda a força. Toque numa peça para PROVAR (mesmo sem moedas); o que já é seu, toque para usar.':
   'Cosmetic only: it doesn\'t change your power. Tap an item to TRY IT ON (even with no coins); tap what you already own to use it.',
- 'PROVANDO':'TRYING ON','TIRAR (VOLTAR AO MEU)':'TAKE OFF (BACK TO MINE)',
+ 'PROVANDO':'TRYING ON','pedaladas':'rides','vitórias':'wins','bananas':'bananas','géis':'gels','moedas':'coins','VELOCIDADE':'SPEED','POTÊNCIA':'POWER','QUILOMETRAGEM':'MILEAGE','FREQUÊNCIA':'FREQUENCY','GÉIS':'GELS','BANANAS':'BANANAS','ALTIMETRIA':'ELEVATION','PROVAS':'RACES','FORÇA':'STRENGTH','SECRETAS':'SECRET','LONGA DISTÂNCIA':'LONG DISTANCE','VITÓRIAS NO RACHÃO':'RACHÃO WINS','QUASE LÁ':'ALMOST THERE','Todos os níveis':'All levels','20 km numa pedalada':'20 km in one ride','Ganhe 10 bananas do macaco':'Get 10 bananas from the monkey','título':'title','TIRAR O QUE ESTOU PROVANDO':'TAKE OFF WHAT I\'M TRYING','✓ EM USO':'✓ IN USE','Só visual. Toque para provar; o que é seu, toque para usar.':'Looks only. Tap to try on; tap what you own to use it.','TIRAR (VOLTAR AO MEU)':'TAKE OFF (BACK TO MINE)',
  'Recompensa: fácil 10 · média 25 · difícil 50 · lendária 100 moedas (paga uma vez). Algumas dão título, itens ou peça exclusiva da Garagem.':
   'Reward: easy 10 · medium 25 · hard 50 · legendary 100 coins (paid once). Some give a title, items or an exclusive Garage item.',
  'MEU TÍTULO':'MY TITLE','Aparece embaixo do seu nome, na classificação, no compartilhar, e os rivais comentam.':
@@ -671,7 +701,7 @@ const I18N_P=[
  [/^(\d+)\. (.+)$/,'{0}. {1}'],[/^(\d+) subidas$/,'{0} climbs'],['pico {0}%','peak {0}%'],['pico {0} W','peak {0} W'],
  [/^(\d+) pontos para distribuir$/,'{0} points to spend'],[/^(\d+) pontos usados$/,'{0} points used'],['fadiga ×{0}','fatigue ×{0}'],['barra volta ×{0}','bar refill ×{0}'],['volta ×{0}','refill ×{0}'],
  ['Cada nível dá 1 ponto (máximo {0} por habilidade, nível {1}). Pode guardar pontos. Mudou de ideia?','Each level gives 1 point (max {0} per skill, level {1}). You can save points. Changed your mind?'],
- [/^(UNIFORME|QUADRO|RODAS|PELE) (.+)$/,'{1} {0}'],['FALTAM {0}','NEED {0} MORE'],['CONQUISTE {0}','UNLOCK {0}'],
+ [/^(UNIFORME|QUADRO|RODAS|PELE) (.+)$/,'{1} {0}'],['FALTAM {0}','NEED {0} MORE'],['TOM {0}','TONE {0}'],[/^(.+) (I|II|III|IV|V)$/,'{0} {1}'],['{0} / {1} {2}','{0} / {1} {2}'],['CONQUISTE {0}','UNLOCK {0}'],
  [/^TÍTULOS QUE FALTAM \((\d+)\)$/,'TITLES TO UNLOCK ({0})'],['Chegue à patente {0}','Reach the {0} rank'],
  [/^\+(\d+) gel azul$/,'+{0} blue gel'],[/^\+(\d+) géis azuis$/,'+{0} blue gels'],[/^\+(\d+) géis$/,'+{0} gels'],[/^\+(\d+) gel$/,'+{0} gel'],
  [/^\+(\d+) isotônicos?$/,'+{0} sports drink'],[/^\+(\d+) bananas?$/,'+{0} banana'],['título "{0}"','title "{0}"'],['peça exclusiva: {0}','exclusive item: {0}'],
@@ -746,7 +776,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='13/12/2026 10:39 build, portas, CR com fantasma, aura';
+const VERSAO='13/12/2026 11:21 telas: bolso, garagem, conquistas, botão em combustão';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -991,6 +1021,8 @@ function csLer(){const n=csNovo();try{const j=JSON.parse(localStorage.getItem(SA
   if(j.tut==null&&(j.livres>0||j.nivel>1||j.corridas>0||j.treinos>0))n.tut=1}}catch(e){}return n}   // 06/12: quem já jogava não ganha o tutorial à força
 function csSalvar(){try{localStorage.setItem(SAVE,JSON.stringify(CS))}catch(e){}}
 let CS=csLer();
+// 13/12 (dono): no modo GM, dinheiro infinito (repõe sempre que baixa de 500 mil)
+function gmGrana(){if(GM&&CS.moedas<500000){CS.moedas=999999;csSalvar()}}gmGrana();
 const meuNome=()=>CS.nome||'VOCÊ';
 // ---------- GARAGEM (28/11): só visual. Original = grátis; peça mais cara ≈ 10 h de jogo (regra do jogo antigo) ----------
 const GAR=[
@@ -1069,9 +1101,7 @@ const cqCorr=()=>CQF&&CQF.tipo!=='livre';   // fim de Rachão, Corrida ou etapa 
 const garComprou=()=>Object.keys(CS.gar.tem||{}).length;
 function cqPct(){const L=CONQ.filter(c=>c.cat!=='meta');return L.filter(c=>CS.conq[c.id]).length/L.length}
 const CONQ=[
- ['d1','dist','PRIMEIRAS PEDALADAS','Pedal Livre: 5 km','mf',()=>(cqVivo()&&MODO==='livre'&&cqDist()>=5)||CS.recLivre>=5],
- ['d2','dist','AQUECIMENTO CONCLUÍDO','10 km numa pedalada','f',()=>cqDist()>=10||CS.recLivre>=10],
- ['d3','dist','PRIMEIRO GIRO','30 km numa pedalada','f',()=>cqDist()>=30||CS.recLivre>=30],
+ ['d20','dist','PRIMEIRO GIRO','20 km numa pedalada','f',()=>cqDist()>=20||CS.recLivre>=20],
  ['d4','dist','MEIO CENTENÁRIO','50 km numa pedalada','m',()=>cqDist()>=50||CS.recLivre>=50],
  ['d5','dist','CENTURIÃO','100 km numa pedalada','d',()=>cqDist()>=100||CS.recLivre>=100],
  ['d6','dist','A ESTRADA É MINHA','150 km numa pedalada','l',()=>cqDist()>=150||CS.recLivre>=150],
@@ -1082,50 +1112,39 @@ const CONQ=[
  ['d11','dist','MAIS UMA VOLTA','Complete 10 pedaladas','f',()=>cqPed()>=10],
  ['d12','dist','FREQUENTADOR DA ESTRADA','Complete 50 pedaladas','m',()=>cqPed()>=50],
  ['d13','dist','MORADOR DA RODOVIA','Complete 250 pedaladas','l',()=>cqPed()>=250],
- ['v1','vel','PASSOU VOANDO','Alcance 40 km/h','mf',()=>cqVivo()&&CQS.maxV>=40],
  ['v2','vel','BALA DE PRATA','Alcance 50 km/h','f',()=>cqVivo()&&CQS.maxV>=50],
  ['v3','vel','SEM FREIOS','Alcance 60 km/h','m',()=>cqVivo()&&CQS.maxV>=60],
  ['v4','vel','FOGUETE HUMANO','Alcance 70 km/h','d',()=>cqVivo()&&CQS.maxV>=70],
  ['v5','vel','PÉ DE CHUMBO','Atinja 500 W','f',()=>cqVivo()&&CQS.maxW>=500],
  ['v6','vel','EXPLOSÃO DE POTÊNCIA','Atinja 800 W','m',()=>cqVivo()&&CQS.maxW>=800],
  ['v7','vel','MIL WATTS DE FÚRIA','Atinja 1.000 W','d',()=>cqVivo()&&CQS.maxW>=1000],
- ['s1','sub','COMEÇOU A SOFRER','Vença uma subida de 5%','mf',()=>cqVivo()&&CQS.subMax>=5],
  ['s2','sub','PERNA DE ESCALADOR','Vença uma subida de 8%','m',()=>cqVivo()&&CQS.subMax>=8],
  ['s3','sub','PAREDÃO','Vença uma subida de 10%','d',()=>cqVivo()&&CQS.subMax>=9.9],
  ['s4','sub','QUANTO MAIS SOBE...','Acumule 5.000 m de subida','m',()=>cqQ('elev')+(cqVivo()?S.ganho:0)>=5000],
  ['s5','sub','...MAIS ALTO CHEGA','Acumule 20.000 m de subida','l',()=>cqQ('elev')+(cqVivo()?S.ganho:0)>=20000],
- ['p1','pel','PEGUEI A RODA','Entre no vácuo de alguém','mf',()=>cqVivo()&&CQS.teveVac],
  ['p2','pel','PASSAGEIRO VIP','5 km no vácuo numa pedalada','m',()=>cqVivo()&&S.vacKm>=5],
  ['p3','pel','NA SOMBRA DOS GIGANTES','25 km no vácuo numa pedalada','d',()=>cqVivo()&&S.vacKm>=25],
- ['p4','pel','AMIGO DO MACACO','Ganhe uma banana do macaco','mf',()=>cqQ('macaco')>=1],
+ ['p4b','est','AMIGO DO MACACO','Ganhe 10 bananas do macaco','f',()=>cqQ('macaco')>=10,{p:()=>cqQ('macaco'),alvo:10}],
  ['p5','pel','NINGUÉM ME SEGURA','Vença um Rachão sem pegar vácuo','m',()=>cqRace('rachao')&&CQF.pos===1&&CQF.vacKm<.1],
- ['t1','sta','NA RESERVA','Fique com menos de 10% de stamina','mf',()=>cqVivo()&&CQS.minSta<10],
- ['t2','sta','ZERADO','Zere a stamina','m',()=>cqVivo()&&CQS.zerou],
+ ['t2','vel','ZERADO','Zere a stamina','f',()=>cqVivo()&&CQS.zerou],
  ['t3','sta','GESTÃO DE ENERGIA','30 km sem zerar a stamina','m',()=>cqVivo()&&!CQS.zerou&&cqDist()>=30],
  ['t4','sta','MOTOR DIESEL','70 km sem zerar a stamina','d',()=>cqVivo()&&!CQS.zerou&&cqDist()>=70],
  ['t5','sta','SEM SUPLEMENTOS','50 km sem itens (só água)','m',()=>cqVivo()&&!CQS.usou&&cqDist()>=50],
  ['t6','sta','SÓ NA RAÇA','100 km sem itens (só água)','l',()=>cqVivo()&&!CQS.usou&&cqDist()>=100],
- ['a1','ali','HORA DO LANCHE','Coma sua primeira banana','mf',()=>cqQ('banana')>=1],
  ['a2','ali','BANANA É VIDA','Coma 25 bananas','m',()=>cqQ('banana')>=25],
  ['a3','ali','REI DAS BANANAS','Coma 100 bananas','d',()=>cqQ('banana')>=100],
- ['a4','ali','HIDRATAÇÃO EM DIA','Tome 25 goles de água','f',()=>cqQ('agua')>=25],
- ['a5','ali','SEDE INFINITA','Tome 100 goles de água','m',()=>cqQ('agua')>=100],
- ['a6','ali','ENERGIA LÍQUIDA','Tome 25 goles de isotônico','m',()=>cqQ('iso')>=25],
+ ['a6','ali','ENERGIA LÍQUIDA','Tome 25 goles de isotônico','m',()=>cqQ('iso')>=25,{p:()=>cqQ('iso'),alvo:25}],
  ['a7','ali','GELZINHO SALVOU','Tome 10 géis','f',()=>cqQ('gel')>=10],
  ['a8','ali','FARMÁCIA AMBULANTE','Tome 100 géis','d',()=>cqQ('gel')>=100],
- ['a9','ali','VIDA EXTRA','Use um gel azul','f',()=>cqQ('azul')>=1],
- ['a10','ali','CARDÁPIO COMPLETO','Água, isotônico, banana e gel na mesma pedalada','f',()=>cqVivo()&&CQS.cons.agua&&CQS.cons.iso&&CQS.cons.banana&&CQS.cons.gel],
- ['r1','rac','ESTREIA VITORIOSA','Vença seu primeiro Rachão','mf',()=>cqQ('vitR')>=1],
+ ['r1','rac','ESTREIA VITORIOSA','Vença seu primeiro Rachão','f',()=>cqQ('vitR')>=1],
  ['r2','rac','TÁ GOSTANDO DE GANHAR','Vença 5 Rachões','m',()=>cqQ('vitR')>=5],
  ['r3','rac','COLECIONADOR DE VITÓRIAS','Vença 25 Rachões','d',()=>cqQ('vitR')>=25],
  ['r4','rac','IMBATÍVEL','Vença 100 Rachões','l',()=>cqQ('vitR')>=100],
- ['r5','rac','PÓDIO GARANTIDO','Pódio (top 3) em 10 Rachões','f',()=>cqQ('podR')>=10],
- ['r6','rac','QUASE LÁ','Termine um Rachão em 2º','f',()=>cqRace('rachao')&&CQF.pos===2],
- ['r7','rac','CASCA-GROSSA','Vença 5 Rachões seguidos','l',()=>cqQ('seqR')>=5],
+ ['r5','rac','PÓDIO GARANTIDO','Pódio (top 3) em 10 Rachões','f',()=>cqQ('podR')>=10,{p:()=>cqQ('podR'),alvo:10}],
+ ['r7','rac','CASCA-GROSSA','Vença 5 Rachões seguidos','l',()=>cqQ('seqR')>=5,{p:()=>cqQ('seqR'),alvo:5}],
  ['r8','rac','PRIMEIRA MEDALHA','Suba para a patente INTERMEDIÁRIO','f',()=>(CS.vitorias||0)>=1||CS.pat>=1],   // 02/12: a Corrida com rivais saiu (a patente sobe no Tour)
  ['r9','rac','SOBE DE PATENTE','Chegue à patente ESPORTE','m',()=>CS.pat>=2],
  ['r10','rac','NÍVEL MUNDIAL','Chegue à patente NÍVEL MUNDIAL','l',()=>CS.pat>=6],
- ['c1','tour','INSCRITO','Largue a 1ª etapa de um Tour','mf',()=>cqQ('etapas')>=1],
  ['c2','tour','VENCEDOR DE ETAPA','Vença uma etapa de Tour','f',()=>cqQ('vitEt')>=1],
  ['c3','tour','ATÉ O FIM','Complete as 5 etapas de um Tour','m',()=>cqQ('toursFim')>=1],
  ['c4','tour','CAMPEÃO','Vença a geral de um Tour','d',()=>cqQ('titulos')>=1],
@@ -1143,23 +1162,63 @@ const CONQ=[
  ['c10','tour','REGULAR','Pódio nas 5 etapas de um Tour','d',()=>cqQ('regular')>=1,{tit:'Regular'}],
  ['c11','tour','LANTERNA VERMELHA','Termine um Tour em último na geral','f',()=>cqQ('lanterna')>=1,{tit:'Lanterna Vermelha',sec:true}],
  ['e1','est','CARONA DE CAMINHÃO','2 km no vácuo do caminhão numa pedalada','m',()=>cqVivo()&&S.camKm>=2,{tit:'Caroneiro'}],
- ['e3','est','QUERIDINHO DA TORCIDA','Pegue 20 garrafas do torcedor','m',()=>cqQ('torc')>=20,{tit:'Queridinho da Torcida'}],
- ['e4','est','CAÇADOR DE FURGÃO','Pegue 10 géis do furgão','m',()=>cqQ('furgao')>=10,{m:0,inv:{gel:2}}],
- ['e5','est','RECORDISTA','Bata o seu recorde do Pedal Livre 5 vezes','d',()=>cqQ('recLivre')>=5,{tit:'Recordista'}],
+ ['e3','est','QUERIDINHO DA TORCIDA','Pegue 20 garrafas do torcedor','m',()=>cqQ('torc')>=20,{p:()=>cqQ('torc'),alvo:20,tit:'Queridinho da Torcida'}],
+ ['e4','est','CAÇADOR DE FURGÃO','Pegue 10 géis do furgão','m',()=>cqQ('furgao')>=10,{p:()=>cqQ('furgao'),alvo:10,m:0,inv:{gel:2}}],
+ ['e5','est','RECORDISTA','Bata o seu recorde do Pedal Livre 5 vezes','d',()=>cqQ('recLivre')>=5,{p:()=>cqQ('recLivre'),alvo:5,tit:'Recordista'}],
  ['h1','hab','MADRUGADOR','Pedale entre 5h e 7h da manhã','m',()=>cqQ('madruga')>=1,{tit:'Madrugador',sec:true}],
  ['h2','hab','CORUJA','Pedale entre meia-noite e 4h','m',()=>cqQ('coruja')>=1,{tit:'Coruja',sec:true}],
- ['h3','hab','PEDAL DE DOMINGO','Pedale em 4 domingos diferentes','m',()=>Object.keys(CS.dias.dom).length>=4,{tit:'Pedal de Domingo'}],
- ['h4','hab','SEM FOLGA','Pedale 7 dias seguidos','d',()=>(CS.dias.max||0)>=7,{tit:'Sem Folga',m:0,inv:{azul:1}}],
+ ['h3','hab','PEDAL DE DOMINGO','Pedale em 4 domingos diferentes','m',()=>Object.keys(CS.dias.dom).length>=4,{p:()=>Object.keys(CS.dias.dom).length,alvo:4,tit:'Pedal de Domingo'}],
+ ['h4','hab','SEM FOLGA','Pedale 7 dias seguidos','d',()=>(CS.dias.max||0)>=7,{p:()=>CS.dias.max||0,alvo:7,tit:'Sem Folga',m:0,inv:{azul:1}}],
  ['g1','gar','ESTILOSO','Compre sua primeira peça na Garagem','f',()=>garComprou()>=1],
  ['g2','gar','MONTADO','Uniforme, quadro e rodas fora do original ao mesmo tempo','m',()=>['uniforme','quadro','rodas'].every(k=>(CS.gar.uso||{})[k]&&CS.gar.uso[k]!=='orig'),{tit:'Bike de Vitrine'}],
  ['g3','gar','INFLUENCER','Use o COMPARTILHAR pela 1ª vez','f',()=>cqQ('share')>=1,{tit:'Influencer do Pedal',m:25}],
- ['m1','moe','PRIMEIRO TROCADO','Pegue uma moeda na pista','mf',()=>cqQ('moedaPista')>=1],
  ['m2','moe','COFRINHO CHEIO','Ganhe 1.000 moedas pedalando','m',()=>cqQ('moedas')>=1000],
  ['m3','moe','MAGNATA DO PEDAL','Ganhe 10.000 moedas pedalando','l',()=>cqQ('moedas')>=10000],
  ['mt1','meta','COLECIONADOR','25% das conquistas','m',()=>cqPct()>=.25,{tit:'Colecionador'}],
  ['mt2','meta','CAÇADOR DE MEDALHAS','50% das conquistas','d',()=>cqPct()>=.5,{tit:'Caçador de Medalhas',m:0,inv:{azul:1}}],
  ['mt3','meta','COMPLETISTA','Todas as outras conquistas','l',()=>cqPct()>=1,{tit:'Lenda do Time Trial',peca:'rodas:ouro'}]
 ].map(([id,cat,n,d,dif,ok,x])=>Object.assign({id,cat,n,d,dif,ok},x));
+// 13/12 (dono): conquistas em FAMÍLIAS com níveis (I, II, III…) e progresso; abas por tema
+const CQ_FAM=[
+ ['longa','LONGA DISTÂNCIA',['d20','d4','d5','d6'],()=>Math.max(CS.recLivre||0,cqDist()),[20,50,100,150],'km'],
+ ['quilo','QUILOMETRAGEM',['d7','d8','d9','d10'],()=>CS.kmTotal+cqDist(),[500,1000,5000,10000],'km'],
+ ['freq','FREQUÊNCIA',['d11','d12','d13'],()=>cqPed(),[10,50,250],'pedaladas'],
+ ['diesel','RESISTÊNCIA',['t3','t4'],null],['raca','SEM SUPLEMENTOS',['t5','t6'],null],
+ ['velo','VELOCIDADE',['v2','v3','v4'],null],['pot','POTÊNCIA',['v5','v6','v7'],null],['escal','ESCALADA',['s2','s3'],null],
+ ['alti','ALTIMETRIA',['s4','s5'],()=>cqQ('elev')+(cqVivo()?S.ganho:0),[5000,20000],'m'],['vacuo','VÁCUO',['p2','p3'],null],
+ ['vitR','VITÓRIAS NO RACHÃO',['r1','r2','r3','r4'],()=>cqQ('vitR'),[1,5,25,100],'vitórias'],['pat','PATENTE',['r8','r9','r10'],null],
+ ['bana','BANANAS',['a2','a3'],()=>cqQ('banana'),[25,100],'bananas'],['geis','GÉIS',['a7','a8'],()=>cqQ('gel'),[10,100],'géis'],
+ ['moe','MOEDAS',['m2','m3'],()=>cqQ('moedas'),[1000,10000],'moedas'],['meta','COLECIONADOR',['mt1','mt2','mt3'],()=>Math.round(cqPct()*100),[25,50,100],'%']];
+const CQ_ABAS=[['dist','DISTÂNCIA'],['forca','FORÇA'],['prov','PROVAS'],['tour','TOURS'],['est','ESTRADA'],['sec','SECRETAS']];
+const cqAba=c=>c.sec?'sec':({dist:'dist',sta:'dist',vel:'forca',sub:'forca',pel:'forca',rac:'prov',tour:'tour'})[c.cat]||'est';
+for(const [k,n,ids,p,al,un] of CQ_FAM)ids.forEach((id,i)=>{const c=CONQ.find(x=>x.id===id);if(!c)return;c.fam=k;c.famN=n;c.niv=i;if(p){c.p=p;c.alvo=al[i];c.un=un}});
+let CQ_ABA='dist';
+const ROM=['I','II','III','IV','V'],cqTem=c=>!!(CS.conq||{})[c.id];
+function cqBarra(v,al,un){const k=clamp(v/al,0,1);return `<div class="cqBar"><i style="width:${k*100}%"></i><span>${un==='%'?fmt(Math.min(v,al),0)+'% / '+al+'%':fmt(Math.min(v,al),0)+' / '+fmt(al,0)+(un?' '+un:'')}</span></div>`}
+function cqLinha(L){   // uma família (níveis) ou uma conquista sozinha
+ const ok=L.filter(cqTem).length,prox=L.find(c=>!cqTem(c)),c=prox||L[L.length-1],D=CQ_DIF[c.dif],seg=c.sec&&!cqTem(c),fam=L.length>1,rt=cqRecTxt(c);
+ let v=0;if(c.p&&prox){try{v=c.p()}catch(e){}}
+ const nome=fam?c.famN+(ok?' '+ROM[ok-1]:''):seg?'???':c.n;
+ const pips=fam?`<span class="cqPips">${L.map(x=>`<i class="${cqTem(x)?'on':''}" style="--c:${CQ_DIF[x.dif].c}"></i>`).join('')}</span>`:'';
+ const sub=!prox?(fam?'Todos os níveis':c.d):seg?'Conquista secreta':(fam?ROM[c.niv]+' · '+c.n+': ':'')+c.d;
+ return `<div class="cqF${!prox?' ok':''}"><i class="cqM" style="--c:${(!prox?D:CQ_DIF[c.dif]).c}">${!prox?'★':seg?'?':fam&&ok?ROM[ok-1]:''}</i>
+  <div class="cqC"><div class="cqT"><b>${esc(nome)}</b>${pips}</div><span>${esc(sub)}${prox&&!seg&&rt?' · '+esc(rt):''}</span>${prox&&c.p?cqBarra(v,c.alvo,c.un):''}</div></div>`}
+function cqGrupos(aba){const G=[],vis={};for(const c of CONQ){if(c.cat==='meta'||cqAba(c)!==aba)continue;if(c.fam){if(vis[c.fam])continue;vis[c.fam]=1;G.push(CONQ.filter(x=>x.fam===c.fam))}else G.push([c])}
+ return G.sort((a,b)=>(a.every(cqTem)?1:0)-(b.every(cqTem)?1:0))}   // as que faltam primeiro
+function cqHTML(){const tot=CONQ.filter(cqTem).length,h=[];
+ // QUASE LÁ: as 3 com mais progresso que ainda faltam
+ const qs=CONQ.filter(c=>!cqTem(c)&&c.p&&!c.sec&&(!c.fam||CONQ.find(x=>x.fam===c.fam&&!cqTem(x))===c)).map(c=>{let v=0;try{v=c.p()}catch(e){}return{c,k:v/c.alvo,v}}).filter(x=>x.k>0&&x.k<1).sort((a,b)=>b.k-a.k).slice(0,3);
+ const meta=CONQ.filter(c=>c.fam==='meta');
+ h.push(`<div class="card larga cqTopo"><div class="linha"><h3>CONQUISTAS</h3><span class="ac">${tot} de ${CONQ.length}</span></div>
+  <div class="xp"><i style="width:${tot/CONQ.length*100}%"></i></div>${cqLinha(meta)}
+  ${qs.length?`<div class="cqQuase"><b>QUASE LÁ</b>${qs.map(x=>`<div><span>${esc(x.c.fam?x.c.famN+' '+ROM[x.c.niv]:x.c.n)}</span>${cqBarra(x.v,x.c.alvo,x.c.un)}</div>`).join('')}</div>`:''}</div>`);
+ {const TL=titLista(),tem=TL.filter(x=>x.tem),falta=TL.filter(x=>!x.tem),at=meuTit();
+  h.push(`<div class="card larga"><div class="linha"><h3>MEU TÍTULO</h3><span class="ac">${tem.length} de ${TL.length}</span></div>
+   <div class="linha"><button class="chip" data-tit="" type="button" aria-pressed="${!at}">SEM TÍTULO</button>${tem.map(x=>`<button class="chip tit" data-tit="${esc(x.t)}" type="button" aria-pressed="${!!at&&at.t===x.t}" style="--c:${x.cor}">${esc(x.t)}</button>`).join('')}</div>
+   ${falta.length?`<details class="titFalta"><summary>TÍTULOS QUE FALTAM (${falta.length})</summary>${falta.map(x=>`<div><b>🔒 ${esc(x.t)}</b><span>${esc(x.como)}</span></div>`).join('')}</details>`:''}</div>`)}
+ const ab=CQ_ABAS.map(([k,n])=>{const L=CONQ.filter(c=>c.cat!=='meta'&&cqAba(c)===k);return `<button type="button" data-cqa="${k}" class="${k===CQ_ABA?'on':''}">${n}<small>${L.filter(cqTem).length}/${L.length}</small></button>`}).join('');
+ h.push(`<div class="card larga"><div class="cqAbas">${ab}</div><div class="cqs">${cqGrupos(CQ_ABA).map(cqLinha).join('')}</div></div>`);
+ return h}
 // títulos das conquistas que já existiam (28/11)
 const CQ_TIT={d5:'Centurião',d13:'Morador da Rodovia',v7:'Mil Watts',s3:'Cabrito',p3:'Papa-Vácuo',t6:'Na Raça',r4:'Dono do Rachão',
  c5:'Rei da Montanha',c6:'Flecha',c7:'Clássico',c8:'Tríplice Coroa',r10:'Nível Mundial',m3:'Magnata'};
@@ -1167,10 +1226,11 @@ for(const c of CONQ)if(CQ_TIT[c.id])c.tit=CQ_TIT[c.id];
 CONQ.find(c=>c.id==='c8').peca='quadro:ouro';
 const cqMoedas=c=>c.m!=null?c.m:CQ_DIF[c.dif].m;
 const CQ_ITN={banana:['banana','bananas'],gel:['gel','géis'],azul:['gel azul','géis azuis'],iso:['isotônico','isotônicos']};
-function cqRecTxt(c){const L=[],m=cqMoedas(c);if(m)L.push('+'+m+' moedas');
- if(c.inv)for(const k in c.inv)L.push('+'+c.inv[k]+' '+CQ_ITN[k][c.inv[k]>1?1:0]);
- if(c.tit)L.push('título "'+c.tit+'"');
+function cqRecTxt(c){const L=[],m=cqMoedas(c);
  if(c.peca){const[cat,id]=c.peca.split(':'),o=garOp(cat,id);if(o)L.push('peça exclusiva: '+o[1])}
+ if(c.tit)L.push('título "'+c.tit+'"');
+ if(c.inv)for(const k in c.inv)L.push('+'+c.inv[k]+' '+CQ_ITN[k][c.inv[k]>1?1:0]);
+ if(m)L.push('+'+m+' moedas');
  return L.join(' · ')}
 // ---------- TÍTULOS (28/11): vêm das conquistas e das patentes; troca na aba Conquistas; aparece na Central, na classificação, no compartilhar e na fala dos rivais
 const TIT_PAT={1:'Intermediário',2:'Esporte',3:'Elite',4:'Semiprofissional',5:'Estrela Nacional'};
@@ -1860,13 +1920,14 @@ function hud(u){
  const ph=46*u+6,ty=m+ph/2;botPausa={x:m-8*u,y:m-8*u,w:ph+16*u,h:ph+16*u};
  ctx.fillStyle='#fff';ctx.fillRect(m+ph*.18,m+ph*.24,ph*.15,ph*.52);ctx.fillRect(m+ph*.48,m+ph*.24,ph*.15,ph*.52);
  const fT=30*u;let x=m+ph+18*u;txt(relogio(tp*P.ts),x,ty+fT*.36,fT,'#fff','left',800);
- ctx.font='italic 800 '+fT+'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';x+=ctx.measureText(relogio(tp*P.ts)).width+18*u;
- if(MODO!=='crono'){ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(x,ty-fT*.36,2*u+.5,fT*.72);x+=20*u;   // contrarrelógio: sem moedas
-  const cr=13*u+2,tm=LAB()?'LAB':'+'+(S.moedasRun||0);moedaIc(ctx,x+cr,ty,cr,S.t*8);txt(tm,x+cr*2+10*u,ty+fT*.3,fT*.8,'#fff','left',800);
-  ctx.font='italic 800 '+(fT*.8)+'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';x+=cr*2+10*u+ctx.measureText(tm).width}
- const fimEsq=x;
- if(corr){const py=m+ph+26*u;txt(posAtual()+'º',m+4*u,py+12*u,34*u,'#f5c518','left',900);
-  ctx.font='italic 900 '+(34*u)+'px system-ui,sans-serif';txt('de '+(NPCS.length+1),m+4*u+ctx.measureText(posAtual()+'º').width+8*u,py+10*u,20*u,'#fff','left',700)}
+ // 13/12 (dono, PC): o relógio e as moedas empurravam o texto do meio a cada número → reserva fixa para o relógio e moedas numa linha embaixo
+ ctx.font='italic 800 '+fT+'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';x+=Math.max(ctx.measureText('00:00:00').width,ctx.measureText(relogio(tp*P.ts)).width)+18*u;
+ const fimEsq=x;let mx=m+4*u,my=m+ph+26*u;
+ if(corr){const py=my;txt(posAtual()+'º',m+4*u,py+12*u,34*u,'#f5c518','left',900);
+  ctx.font='italic 900 '+(34*u)+'px system-ui,sans-serif';const wp=ctx.measureText(posAtual()+'º').width,de='de '+(NPCS.length+1);txt(de,m+4*u+wp+8*u,py+10*u,20*u,'#fff','left',700);
+  ctx.font='italic 700 '+(20*u)+'px system-ui,sans-serif';mx=m+4*u+wp+8*u+ctx.measureText(de).width+18*u}
+ if(MODO!=='crono'){const cr=11*u+2,tm=LAB()?'LAB':'+'+(S.moedasRun||0),f2=22*u;   // contrarrelógio: sem moedas
+  moedaIc(ctx,mx+cr,my+4*u,cr,S.t*8);txt(tm,mx+cr*2+8*u,my+4*u+f2*.36,f2,'#fff','left',800)}
  // ── topo centro: distância (amarela) • recorde / meta; altimetria logo abaixo
  const km=Math.max(0,(S.x-S.x0)/1000),livre=MODO==='livre',recL=LAB()?0:CS.recLivre,cro=MODO==='crono',meta=corr||cro?PROVA.km:P.dist,
   bw=Math.min(W*.34,560*u),rec=recorde(),nomeM={livre:'Pedal Livre',rachao:'Rachão',corrida:PROVA.tipo==='etapa'?'Etapa '+((PROVA.etapa||0)+1):'Corrida',crono:'Contrarrelógio'}[MODO]||'';
@@ -1894,18 +1955,41 @@ function hud(u){
   if(S.pw>5){const rg=ctx.createRadialGradient(bX,bYr,br*.9,bX,bYr,br*(1.35+.45*forte+.1*pu));rg.addColorStop(0,cs(gl));rg.addColorStop(1,cs(0));
    ctx.fillStyle=rg;ctx.beginPath();ctx.arc(bX,bYr,br*(1.9+.2*pu),0,7);ctx.fill()}
   ctx.beginPath();ctx.arc(bX,bYr,br,0,7);ctx.fillStyle='rgba(28,38,52,.5)';ctx.fill();
+  // 13/12 (dono): COMBUSTÃO no lugar do líquido — línguas de fogo que tremulam, mais altas e agitadas com mais força
   if(S.auraL>.01){ctx.save();ctx.beginPath();ctx.arc(bX,bYr,br-2*u,0,7);ctx.clip();
-   const yT=bYr+br-2*br*S.auraL,gq=ctx.createLinearGradient(0,bYr+br,0,yT);gq.addColorStop(0,cs(.05));gq.addColorStop(.7,cs(.45+.2*forte));gq.addColorStop(1,cs(.85));
-   ctx.fillStyle=gq;ctx.beginPath();ctx.moveTo(bX-br,bYr+br);for(let i=0;i<=16;i++){const xx=bX-br+2*br*i/16;ctx.lineTo(xx,yT+Math.sin(i*.9+S.t*(5+8*forte))*(2+3*forte)*u)}
-   ctx.lineTo(bX+br,bYr+br);ctx.closePath();ctx.fill();ctx.restore()}
+   const yT=bYr+br-2*br*S.auraL,base=bYr+br,t=S.t,vel=4+8*forte;
+   // corpo: degradê com a borda ondulando devagar
+   const g=ctx.createLinearGradient(0,base,0,yT-br*.1);g.addColorStop(0,cs(.18));g.addColorStop(.6,cs(.5+.2*forte));g.addColorStop(1,cs(.72));
+   ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(bX-br,base);for(let i=0;i<=20;i++){const xx=bX-br+2*br*i/20;ctx.lineTo(xx,yT+(Math.sin(i*.7+t*vel)*.5+Math.sin(i*1.9-t*vel*1.4)*.5)*br*(.03+.04*forte))}
+   ctx.lineTo(bX+br,base);ctx.closePath();ctx.fill();
+   // chamas: bolhas que nascem na superfície, sobem, encolhem e somem (mais e mais rápidas com mais força)
+   const FG=S.fogo=S.fogo||[];let nasc=dtA*(16+50*forte+14*S.auraL);while(nasc>0){if(Math.random()<nasc)FG.push({x:bX-br*.95+Math.random()*br*1.9,y:yT+br*.06*Math.random(),
+     r:br*(.1+.09*Math.random())*(1+.6*forte),v:br*(.9+1.6*forte)*(.7+.6*Math.random()),t:0,d:.35+.35*Math.random(),f:Math.random()*6});nasc--}
+   ctx.globalCompositeOperation='lighter';
+   for(let i=FG.length-1;i>=0;i--){const q=FG[i];q.t+=dtA;if(q.t>=q.d){FG.splice(i,1);continue}const k=1-q.t/q.d,yy=q.y-q.v*q.t,xx=q.x+Math.sin(q.t*9+q.f)*br*.05,rr=q.r*(.35+.65*k);
+    const rg=ctx.createRadialGradient(xx,yy,0,xx,yy,rr);rg.addColorStop(0,cs(.55*k));rg.addColorStop(1,cs(0));ctx.fillStyle=rg;ctx.beginPath();ctx.arc(xx,yy,rr,0,7);ctx.fill()}
+   if(FG.length>140)FG.splice(0,FG.length-140);
+   ctx.globalCompositeOperation='source-over';
+   const gb=ctx.createLinearGradient(0,base,0,base-br*.7);gb.addColorStop(0,'rgba(255,255,255,'+(.18+.3*forte)+')');gb.addColorStop(1,'rgba(255,255,255,0)');   // brasa quente embaixo
+   ctx.fillStyle=gb;ctx.fillRect(bX-br,base-br*.7,2*br,br*.7);ctx.restore()}
   ctx.lineWidth=4*u+1;ctx.strokeStyle=S.hold?cs(1):'rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(bX,bYr,br,0,7);ctx.stroke();
+  // 13/12 (dono): ANEL DE ACELERAÇÃO na metade de cima (o polegar cobre a de baixo): enche com os watts; marquinha no FTP; zona do ritmo (80–100%) marcada
+  {const rr2=br+13*u,lw2=7*u+1,a0=Math.PI,aa=k=>a0+Math.PI*clamp(k,0,1),kF=.62,kZ=.62*.8;
+   S.anelL=S.anelL==null?lv:S.anelL+(lv-S.anelL)*Math.min(1,dtA*18);
+   ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=4*u;ctx.lineCap='round';ctx.lineWidth=lw2;
+   ctx.strokeStyle='rgba(20,28,40,.45)';ctx.beginPath();ctx.arc(bX,bYr,rr2,a0,2*Math.PI);ctx.stroke();ctx.shadowBlur=0;
+   ctx.lineCap='butt';ctx.strokeStyle='rgba(255,255,255,.22)';ctx.beginPath();ctx.arc(bX,bYr,rr2,aa(kZ),aa(kF));ctx.stroke();   // zona do ritmo
+   if(S.anelL>.005){ctx.lineCap='round';ctx.strokeStyle=cs(.95);ctx.beginPath();ctx.arc(bX,bYr,rr2,a0,aa(S.anelL));ctx.stroke();
+    const ap=aa(S.anelL),px=bX+Math.cos(ap)*rr2,py=bY2=bYr+Math.sin(ap)*rr2;ctx.shadowColor=cs(1);ctx.shadowBlur=(8+10*forte)*u;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px,py,lw2*.42,0,7);ctx.fill();ctx.shadowBlur=0}
+   const af=aa(kF);ctx.strokeStyle='#fff';ctx.lineWidth=2.5*u+.5;ctx.lineCap='round';ctx.beginPath();   // marquinha do FTP
+   ctx.moveTo(bX+Math.cos(af)*(rr2-lw2*.9),bYr+Math.sin(af)*(rr2-lw2*.9));ctx.lineTo(bX+Math.cos(af)*(rr2+lw2*.9),bYr+Math.sin(af)*(rr2+lw2*.9));ctx.stroke();ctx.restore()}
   // sprint (perto do topo): faíscas sobem do botão
   S.auraP=S.auraP||[];if(lv>.8&&S.hold&&Math.random()<dtA*40*(lv-.75)*4)S.auraP.push({x:bX+(Math.random()-.5)*br*1.4,y:bYr-br*.6,v:(60+90*Math.random())*u,t:0,d:.5+.4*Math.random()});
   S.auraP=S.auraP.filter(q=>(q.t+=dtA)<q.d);for(const q of S.auraP){const k=1-q.t/q.d;ctx.fillStyle=cs(.9*k);ctx.beginPath();ctx.arc(q.x+Math.sin(q.t*14+q.d*9)*4*u,q.y-q.v*q.t,(2.2*k+.6)*u,0,7);ctx.fill()}
   ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=6*u;raio(bX,bYr,br*.95,'#fff');ctx.restore()}
  const pctA=S.pw/F*100,corP=pctA>150?'#ff3b30':pctA>120?'#ff7a2b':pctA>100?'#f5c518':'#fff';   // 12/12: branco até o FTP, amarelo, laranja, vermelho
- txt(fmt(pctA,0)+'%',bX,bYr-br-54*u,42*u*(1+.14*clamp((pctA-100)/80,0,1)),corP,'center',900);HUDR.pct={x:bX-80*u,y:bYr-br-96*u,w:160*u,h:92*u};
- txt(fmt(S.pw,0)+' w',bX,bYr-br-16*u,30*u,'#fff','center',900);
+ txt(fmt(pctA,0)+'%',bX,bYr-br-72*u,42*u*(1+.14*clamp((pctA-100)/80,0,1)),corP,'center',900);HUDR.pct={x:bX-80*u,y:bYr-br-114*u,w:160*u,h:92*u};
+ txt(fmt(S.pw,0)+' w',bX,bYr-br-34*u,30*u,'#fff','center',900);   // 13/12: subiram para dar lugar ao anel
  // ── itens embaixo à esquerda (02/12, dono): cada um num retângulo pequeno; usou = preto e branco e a cor volta em relógio (13/12, estilo WoW)
  botItens=[];const lista=ITEM.filter(I=>S.it[I.id]>0);let ih=40*u+6,ig=8*u;   // 02/12: itens menores
  const itW=n=>n*(ih*.84+ig)-ig;
@@ -1991,9 +2075,12 @@ function hud(u){
  // vácuo: aviso em cima do ciclista
  if(S.vac>.05){const a=clamp(S.vac/.3,0,1),{bx,cw}=CAMV,y=CAMV.yc-cw*1.15;ctx.globalAlpha=.35+.65*a;
   ctx.save();ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=4*u;txt('VÁCUO −'+Math.round(S.vac*100)+'%',bx,y+12*u,13*u+3,'#d8f4ff','center',800);ctx.restore();ctx.globalAlpha=1}
- if(CQ_TOAST&&performance.now()-CQ_TOAST.t<3200){const a=clamp((3200-(performance.now()-CQ_TOAST.t))/400,0,1),c=CQ_TOAST.c,tx='🏅 '+c.n+(cqMoedas(c)?'  +'+cqMoedas(c):'')+(c.tit?'  · título':'');
-  ctx.globalAlpha=a;ctx.font='600 '+(15*u+5)+'px '+FONTE_FALA;const tw2=ctx.measureText(tx).width+34*u;pilula(W/2-tw2/2,H*.3-22*u,tw2,34*u+4,'rgba(20,30,44,.86)');
-  ctx.fillStyle=CQ_DIF[c.dif].c;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tx,W/2,H*.3-5*u+2);ctx.textBaseline='alphabetic';ctx.globalAlpha=1}
+ if(CQ_TOAST&&performance.now()-CQ_TOAST.t<3600){const ag=(performance.now()-CQ_TOAST.t)/1000,a=clamp(Math.min(ag*5,(3.6-ag)*2.5),0,1),c=CQ_TOAST.c,   // 13/12 (dono): selinho no canto esquerdo, embaixo do relógio/moedas
+   t1='🏅 '+tr(c.n),t2=[c.tit?tr('título')+' “'+c.tit+'”':'',cqMoedas(c)?'+'+cqMoedas(c):''].filter(Boolean).join(' · '),x0=22*u+10-(1-a)*40*u,y0=22*u+10+46*u+6+64*u,f1=13*u+3,f2=10*u+3;
+  ctx.save();ctx.globalAlpha=a;ctx.font='italic 900 '+f1+'px system-ui,sans-serif';let tw2=ctx.measureText(t1).width;ctx.font='600 '+f2+'px Poppins,system-ui,sans-serif';tw2=Math.max(tw2,ctx.measureText(t2).width)+26*u;
+  const hh=t2?f1+f2+16*u:f1+14*u;pilula(x0,y0,tw2,hh,'rgba(20,30,44,.86)');ctx.fillStyle=CQ_DIF[c.dif].c;ctx.fillRect(x0+6*u,y0+6*u,3*u,hh-12*u);
+  ctx.textAlign='left';ctx.textBaseline='top';ctx.font='italic 900 '+f1+'px system-ui,sans-serif';ctx.fillStyle=CQ_DIF[c.dif].c;ctx.fillText(t1,x0+15*u,y0+7*u);
+  if(t2){ctx.font='600 '+f2+'px Poppins,system-ui,sans-serif';ctx.fillStyle='#d9e2ea';ctx.fillText(t2,x0+15*u,y0+9*u+f1)}ctx.textBaseline='alphabetic';ctx.restore()}
  if(S.cpar&&S.t-S.cpar.t<3.2){const ag=S.t-S.cpar.t,al=clamp(Math.min(ag*6,(3.2-ag)*2),0,1);ctx.save();ctx.globalAlpha=al;const fz=30*u*(1+.15*Math.exp(-ag*8));
   ctx.font='italic 900 '+fz+'px system-ui,sans-serif';const mw=ctx.measureText(S.cpar.txt).width+44*u;pilula(W/2-mw/2,H*.3-fz*.95,mw,fz*1.35,S.cpar.bom?'rgba(30,120,60,.88)':'rgba(170,40,32,.88)');
   txt(S.cpar.txt,W/2,H*.3,fz,'#fff','center',900);ctx.restore()}
@@ -2323,36 +2410,47 @@ function bolsoInicial(modo,esc){const o=esc?bolsoDe(esc):LAB()?{agua:P.aguaQ,iso
  return o}
 // 02/12: escolha da tela do bolso → itens da pedalada (goles de cada garrafa somados)
 function bolsoDe(e){const nI=e.cars.filter(c=>c==='iso').length,b=ECO.bolso;return{agua:(ECO.cars-nI)*b.agua,iso:nI*b.iso,banana:e.banana,gel:e.gel,azul:e.azul}}
-function bolsoPadrao(modo){const I=CS.inv,u=CS.bolso||{cars:['agua','agua'],banana:3,gel:3,azul:1};let iso=0;
+const INVB=()=>LAB()?{iso:99,banana:99,gel:99,azul:99}:CS.inv;   // 13/12: no LAB o GM testa a tela do bolso com estoque à vontade
+function bolsoPadrao(modo){const I=INVB(),u=CS.bolso||{cars:['agua','agua'],banana:3,gel:3,azul:1};let iso=0;
  const cars=(u.cars||['agua','agua']).map(c=>c==='iso'&&iso<I.iso?(iso++,'iso'):'agua'),corr=modo==='corrida';
  return{cars,banana:corr?0:Math.min(u.banana,I.banana,ECO.bolso.banana),gel:Math.min(u.gel,I.gel,ECO.bolso.gel),azul:corr?0:Math.min(u.azul,I.azul,ECO.bolso.azul)}}
 let BD=null;
 function abreBolso(modo,op){BD={modo,op,e:bolsoPadrao(modo)};renderBolso();document.getElementById('bolsoDlg').hidden=false;somUi('abre')}
-function renderBolso(){const {e,modo}=BD,I=CS.inv,corr=modo==='corrida',nI=e.cars.filter(c=>c==='iso').length;
- document.getElementById('bdFarm').hidden=document.getElementById('bdNada').hidden=modo!=='livre';
+// 13/12 (dono): tela do bolso refeita — atalhos CHEIO · LEVE · VAZIO, chave ÁGUA | ISO em cada garrafa, um botão só para largar
+function bolsoPreset(p){const I=INVB(),corr=BD.modo==='corrida',b=ECO.bolso,e={cars:['agua','agua'],banana:0,gel:0,azul:0};
+ if(p==='cheio'){let iso=0;e.cars=e.cars.map(()=>iso<I.iso?(iso++,'iso'):'agua');e.banana=corr?0:Math.min(I.banana,b.banana);e.gel=Math.min(I.gel,b.gel);e.azul=corr?0:Math.min(I.azul,b.azul)}
+ if(p==='leve'){e.banana=corr?0:Math.min(I.banana,1);e.gel=Math.min(I.gel,1)}
+ return e}
+const bolsoIgual=(a,b)=>a.cars.join()===b.cars.join()&&['banana','gel','azul'].every(k=>a[k]===b[k]);
+const bolsoVazio=e=>!e.banana&&!e.gel&&!e.azul&&e.cars.every(c=>c==='agua');
+function renderBolso(){const {e,modo}=BD,I=INVB(),corr=modo==='corrida',nI=e.cars.filter(c=>c==='iso').length,livre=modo==='livre';
  document.getElementById('bdSub').textContent=({livre:'Pedal Livre',rachao:'Rachão',corrida:PROVA&&PROVA.tipo==='etapa'?'Etapa do Tour':'Corrida'}[modo]||'')+' · o que não usar volta para o estoque';
- document.getElementById('bdCars').innerHTML=e.cars.map((c,i)=>`<button class="bdCar ${c}" type="button" data-c="${i}"><img src="elementos/${c}_5.webp" alt="">${c==='iso'?'ISOTÔNICO':'ÁGUA'}<small>${c==='iso'?'toque: água':I.iso-nI>0?'toque: isotônico':I.iso?'sem iso sobrando':'grátis · iso na Loja'}</small></button>`).join('');
+ const PR=[['cheio','CHEIO'],['leve','LEVE']].concat(livre?[['vazio','VAZIO']]:[]);
+ document.getElementById('bdPre').innerHTML=PR.map(([p,n])=>`<button type="button" class="bdP${bolsoIgual(e,bolsoPreset(p))?' on':''}" data-p="${p}">${n}</button>`).join('');
+ document.getElementById('bdCars').innerHTML=e.cars.map((c,i)=>{const podeIso=c==='iso'||I.iso-nI>0;return`<div class="bdCar ${c}"><img src="elementos/${c}_5.webp" alt="">
+  <div class="bdChave"><button type="button" data-c="${i}" data-t="agua" class="${c==='agua'?'on':''}">ÁGUA</button><button type="button" data-c="${i}" data-t="iso" class="${c==='iso'?'on':''}" ${podeIso?'':'disabled'}>ISO</button></div>
+  <small>${c==='iso'?'tem '+I.iso:podeIso?'grátis':I.iso?'sem iso sobrando':'iso na Loja'}</small></div>`}).join('');
  const L=[['banana','BANANA'],['gel','GEL'],['azul','GEL AZUL']].filter(([id])=>!(corr&&id!=='gel'));
- document.getElementById('bdBolso').innerHTML=L.map(([id,n])=>{const mx=Math.min(I[id],ECO.bolso[id]);return`<div class="bdIt"><img src="elementos/${id}.webp" alt="">
+ document.getElementById('bdBolso').innerHTML=L.map(([id,n])=>{const mx=Math.min(I[id],ECO.bolso[id]);return`<div class="bdIt${e[id]?'':' zero'}"><img src="elementos/${id}.webp" alt="">
   <div class="bdQt"><button type="button" data-i="${id}" data-d="-1" ${e[id]<=0?'disabled':''} aria-label="menos">−</button><b>${e[id]}</b><button type="button" data-i="${id}" data-d="1" ${e[id]>=mx?'disabled':''} aria-label="mais">+</button></div>
-  <small>${n} · tem ${I[id]}</small></div>`}).join('')}
-document.getElementById('bdCars').onclick=ev=>{const b=ev.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c,e=BD.e,nI=e.cars.filter(c=>c==='iso').length;
- if(e.cars[i]==='iso')e.cars[i]='agua';else if(CS.inv.iso-nI>0)e.cars[i]='iso';else{somUi('nao');return}somUi('tic');renderBolso()};
+  <small>${n} · tem ${LAB()?'∞':I[id]}</small></div>`}).join('');
+ const fm=document.getElementById('bdFarm');fm.hidden=!livre;fm.classList.toggle('on',bolsoVazio(e));
+ document.getElementById('bdVai').textContent=livre&&bolsoVazio(e)?'PEDALAR VAZIO':'PEDALAR'}
+document.getElementById('bdPre').onclick=ev=>{const b=ev.target.closest('[data-p]');if(!b)return;BD.e=bolsoPreset(b.dataset.p);somUi('tic');renderBolso()};
+document.getElementById('bdCars').onclick=ev=>{const b=ev.target.closest('[data-c]');if(!b||b.disabled)return;const i=+b.dataset.c,e=BD.e;if(e.cars[i]===b.dataset.t)return;
+ if(b.dataset.t==='agua')e.cars[i]='agua';else if(INVB().iso-e.cars.filter(c=>c==='iso').length>0)e.cars[i]='iso';else{somUi('nao');return}somUi('tic');renderBolso()};
 document.getElementById('bdBolso').onclick=ev=>{const b=ev.target.closest('[data-i]');if(!b||b.disabled)return;const id=b.dataset.i,e=BD.e;
- e[id]=clamp(e[id]+(+b.dataset.d),0,Math.min(CS.inv[id],ECO.bolso[id]));somUi(+b.dataset.d>0?'tic':'tac');renderBolso()};
+ e[id]=clamp(e[id]+(+b.dataset.d),0,Math.min(INVB()[id],ECO.bolso[id]));somUi(+b.dataset.d>0?'tic':'tac');renderBolso()};
 document.getElementById('bdVolta').onclick=()=>{document.getElementById('bolsoDlg').hidden=true;BD=null;somUi('tac')};
-// 06/12 (dono): sair sem nada no bolso = farmar (o que pegar na estrada fica no estoque). Não troca a última escolha salva.
-document.getElementById('bdNada').onclick=()=>{if(!BD||trava('bd'))return;const {modo,op}=BD;document.getElementById('bolsoDlg').hidden=true;BD=null;somUi('vai');
- comecarJa(modo,Object.assign({},op,{bolso:{cars:['agua','agua'],banana:0,gel:0,azul:0}}))};
+// sair com o bolso vazio = farmar (o que pegar na estrada fica no estoque); essa escolha não vira a "última escolha" do PEDALAR AGORA
 document.getElementById('bdVai').onclick=()=>{if(!BD||trava('bd'))return;const {modo,op,e}=BD;document.getElementById('bolsoDlg').hidden=true;BD=null;
- CS.bolso={cars:e.cars.slice(),banana:e.banana,gel:e.gel,azul:e.azul};csSalvar();somUi('vai');comecarJa(modo,Object.assign({},op,{bolso:e}))};
+ if(!LAB()&&!(modo==='livre'&&bolsoVazio(e))){CS.bolso={cars:e.cars.slice(),banana:e.banana,gel:e.gel,azul:e.azul};csSalvar()}somUi('vai');comecarJa(modo,Object.assign({},op,{bolso:e}))};
 const patAtual=()=>ECO.patentes[Math.min(CS.pat,ECO.patentes.length-1)];
 // 02/12: antes de qualquer atividade, a tela do bolso (o GM no LAB pula)
-function comecar(modo,op){if(MODO!=='abertura')return;
+function comecar(modo,op){if(MODO!=='abertura')return;gmGrana();
  if(modo==='rachao'){const ap=op&&op.aposta||CS.aposta;if(!LAB()&&CS.moedas<ap)return}
  if(modo==='crono')return comecarJa('crono',{km:op&&op.km||CS.crKm||50});   // 02/12: itens de graça, sem a tela do bolso
  if(modo==='livre'&&!LAB()&&!(op&&op.escolhe))return comecarJa('livre',Object.assign({},op,{bolso:bolsoPadrao('livre')}));   // 06/12: PEDALAR AGORA sai direto; pela Central escolhe o bolso   // 02/12 (dono): Pedal Livre sai direto com a última escolha
- if(LAB())return comecarJa(modo,op);
  if(modo==='corrida'){const C=op&&op.etapa?campAtivo():null;PROVA=C?{km:C.km,aposta:0,tipo:'etapa',etapa:C.etapa}:{km:patAtual().km,aposta:0,tipo:'corrida'}}
  abreBolso(modo,op)}
 function veu(a=.8,dur=.9){const v=document.getElementById('veu');v.style.transition='none';v.style.opacity=a;void v.offsetWidth;v.style.transition='opacity '+dur+'s ease-out';v.style.opacity=0}
@@ -2460,7 +2558,7 @@ function vaiAba(dir){const L=abasLista(),i=L.indexOf(abaAtual),j=i+dir;if(j<0||j
 centralEl.querySelectorAll('.aba').forEach(b=>b.onclick=()=>{if(abaAtual===b.dataset.aba)return;abaAtual=b.dataset.aba;renderCentral();conteudo.scrollTop=0;whoosh(.05,.3,600,1800)});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const imgItem=id=>id==='reset'?'':`<img src="elementos/${GARRAFA(id)?id+'_5':id}.webp" alt="">`;
-function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};if(abaAtual!=='pedalar')PORTA=null;if(abaAtual!=='habil'){PLANO_B={};TAL_VER=null}   // saiu da Garagem: tira o que estava provando
+function renderCentral(){gmGrana();if(abaAtual!=='garagem')GAR_PROVA={};if(abaAtual!=='pedalar')PORTA=null;if(abaAtual!=='habil'){PLANO_B={};TAL_VER=null}   // saiu da Garagem: tira o que estava provando
  document.getElementById('cMoedas').textContent=fmt(CS.moedas,0);
  document.getElementById('cNivel').textContent='NÍVEL '+CS.nivel;
  {const t=meuTit();document.getElementById('cNome').innerHTML=esc(meuNome())+'<i>✎</i>'+(t?`<small style="color:${t.cor}">${esc(t.t)}</small>`:'')}
@@ -2554,25 +2652,9 @@ function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};if(abaAtual!=='ped
     <p>${it.d}</p><div class="linha"><span>${tem}</span><button class="lp peq" data-compra="${it.id}" type="button" style="margin-left:auto" ${pode?'':'disabled'}>COMPRAR</button></div></div>`)});
   h.push(`<div class="card larga"><p>2 caramanholas de 5 goles: água grátis, ou isotônico no lugar (até 2 garrafas). Antes de cada pedalada você escolhe o que levar
    (banana até 3, gel até 3, 1 gel azul). Só sai do inventário o que você usar; o que pegar na estrada fica seu.</p></div>`)}
- else if(abaAtual==='garagem'){
-  h.push(`<div class="card larga garPrev"><canvas id="garCv" width="640" height="300" aria-label="Seu ciclista"></canvas>
-   <div class="garLado">${garProvaHTML()||'<p>Só visual: não muda a força. Toque numa peça para PROVAR (mesmo sem moedas); o que já é seu, toque para usar.</p>'}</div></div>`);
-  GAR.forEach(C=>{const u=garUso(C.k)[0],pv=GAR_PROVA[C.k];
-   h.push(`<div class="card${C.k==='uniforme'?' larga':''}"><div class="linha"><h3>${C.n}</h3><span style="color:var(--dim)">${C.d}</span></div><div class="linha">${C.op.map(o=>{
-    const tem=garTem(C.k,o[0]),cor=C.k==='rodas'?'':`<i class="sw" style="background:${o[2]||(C.k==='pele'?'#e2ad7e':'#f4f6f8')}"></i>`;
-    return `<button class="chip gar${pv===o[0]?' prova':''}" data-gar="${C.k}:${o[0]}" type="button" aria-pressed="${!pv&&u===o[0]}">${cor}${o[1]?esc(o[1]):''}${tem?'':o[4]?' 🔒':` <i class="moeda"></i>${fmt(o[3],0)}`}</button>`}).join('')}</div></div>`)})}
+ else if(abaAtual==='garagem')h.push(garHTML());
  else if(abaAtual==='hist')h.push(...histHTML());
- else{CS.conq=CS.conq||{};const tot=CONQ.filter(c=>CS.conq[c.id]).length;
-  h.push(`<div class="card larga"><div class="linha"><h3>CONQUISTAS</h3><span class="ac">${tot} de ${CONQ.length}</span></div>
-   <div class="xp"><i style="width:${tot/CONQ.length*100}%"></i></div><p>Recompensa: fácil 10 · média 25 · difícil 50 · lendária 100 moedas (paga uma vez). Algumas dão título, itens ou peça exclusiva da Garagem.</p></div>`);
-  {const TL=titLista(),tem=TL.filter(x=>x.tem),falta=TL.filter(x=>!x.tem),at=meuTit();
-   h.push(`<div class="card larga"><div class="linha"><h3>MEU TÍTULO</h3><span class="ac">${tem.length} de ${TL.length}</span></div>
-    <p>Aparece embaixo do seu nome, na classificação, no compartilhar, e os rivais comentam.</p>
-    <div class="linha"><button class="chip" data-tit="" type="button" aria-pressed="${!at}">SEM TÍTULO</button>${tem.map(x=>`<button class="chip tit" data-tit="${esc(x.t)}" type="button" aria-pressed="${!!at&&at.t===x.t}" style="--c:${x.cor}">${esc(x.t)}</button>`).join('')}</div>
-    ${falta.length?`<details class="titFalta"><summary>TÍTULOS QUE FALTAM (${falta.length})</summary>${falta.map(x=>`<div><b>🔒 ${esc(x.t)}</b><span>${esc(x.como)}</span></div>`).join('')}</details>`:''}</div>`)}
-  CQ_CAT.forEach(([k,n])=>{const L=CONQ.filter(c=>c.cat===k);
-   h.push(`<div class="card larga"><div class="linha"><h3>${n}</h3><span style="color:var(--dim)">${L.filter(c=>CS.conq[c.id]).length}/${L.length}</span></div><div class="cqs">${L.map(c=>{const ok=CS.conq[c.id],D=CQ_DIF[c.dif];
-    const esc2=c.sec&&!ok,rt=cqRecTxt(c);return `<div class="cq${ok?' ok':''}"><i style="--c:${D.c}">${ok?'★':esc2?'?':''}</i><div><b>${esc2?'???':c.n}</b><span>${esc2?'Conquista secreta':c.d} · ${D.n.toLowerCase()}${esc2?'':rt?' · '+rt:''}</span></div></div>`}).join('')}</div></div>`)})}
+ else{CS.conq=CS.conq||{};h.push(...cqHTML())}
  const nova=abaAtual!==ULT_ABA;ULT_ABA=abaAtual;conteudo.classList.toggle('entra',nova);
  conteudo.innerHTML=h.join('');
  if(nova){[...conteudo.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,8)));if(abaAtual!=='pedalar'&&(abaAtual!=='habil'||CS.pontos>0))setTimeout(()=>dica(abaAtual),350)}
@@ -2604,6 +2686,8 @@ function renderCentral(){if(abaAtual!=='garagem')GAR_PROVA={};if(abaAtual!=='ped
  conteudo.querySelectorAll('[data-gar]').forEach(b=>b.onclick=()=>{const[cat,id]=b.dataset.gar.split(':');garEscolhe(cat,id)});
  conteudo.querySelectorAll('[data-garc]').forEach(b=>b.onclick=()=>{const[cat,id]=b.dataset.garc.split(':');garCompra(cat,id)});
  const gt=document.getElementById('garTira');if(gt)gt.onclick=()=>{GAR_PROVA={};renderCentral()};
+ conteudo.querySelectorAll('[data-cqa]').forEach(b=>b.onclick=()=>{CQ_ABA=b.dataset.cqa;somUi('tic');const st=conteudo.scrollTop;renderCentral();conteudo.scrollTop=st});
+ conteudo.querySelectorAll('[data-gcat]').forEach(b=>b.onclick=()=>{GAR_CAT=b.dataset.gcat;somUi('tic');renderCentral()});
  if(abaAtual==='garagem')garPrevia()}
 // garagem: comprar (confere o saldo na hora) e já usar; o que é seu só troca
 function garEscolhe(cat,id){const o=garOp(cat,id);if(!o||trava('g'+cat+id))return;
@@ -2616,11 +2700,35 @@ function garCompra(cat,id){const o=garOp(cat,id);if(!o||o[4]||garTem(cat,id)||tr
    ()=>{if(garTem(cat,id)||CS.moedas<o[3])return;CS.moedas-=o[3];CS.gar.tem[cat+':'+id]=1;som('moeda');vibra(VIB.compra);CS.gar.uso[cat]=id;delete GAR_PROVA[cat];csSalvar();cqChecar(false,true);renderCentral()})}
 // prévia: o seu ciclista parado com as peças escolhidas. 28/11: quadro 6 (pé em cima; no quadro 0 a coroa preta cobria o pé)
 const GAR_Q=6;
-function garPrevia(){const c=document.getElementById('garCv');if(!c)return;const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
- const PJf=folhasJogador(garCores(true)),im=PJf?PJf.ped:SPR;if(!ok(SPR)){setTimeout(garPrevia,300);return}
- const k=Math.min(c.width/FW,(c.height-10)/FH),w=FW*k,h=FH*k;g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(c.width/2,PE*k+4,w*.42,h*.035,0,0,7);g.fill();
- const sv=ox;ox=g;g.save();g.translate(c.width/2,4+PE*k);rodasGiram(k,0,0,garRodas(true),false,'atras');g.restore();ox=sv;
- g.drawImage(im,GAR_Q*FW,0,FW,FH,c.width/2-w/2,4,w,h)}
+// 13/12 (dono: "layout estranho"): GARAGEM estilo loja de skin — ciclista grande pedalando à esquerda com a ação da peça; à direita, abas e grade de amostras
+let GAR_CAT='uniforme';
+const garNome=(C,o)=>o[1]||(C.k==='pele'&&o[0]!=='orig'?'TOM '+o[0].slice(1):C.n);
+function garAmostra(C,o){if(C.k==='rodas'){const t=o[2],b=[3,7,12,12,12][t];return `<i class="amR${t===3?' disco':''}${t===4?' ouro':''}" style="border-width:${b}px"></i>`}
+ const c=o[2]||(C.k==='pele'?'linear-gradient(135deg,#f3cfa6 50%,#9b6338 50%)':'#f4f6f8');return `<i class="amC" style="background:${c}"></i>`}
+function garHTML(){const C=GAR.find(c=>c.k===GAR_CAT)||GAR[0],u=garUso(C.k)[0],pv=GAR_PROVA[C.k],sel=pv||u,o=garOp(C.k,sel)||C.op[0],tem=garTem(C.k,sel);
+ let acao;
+ if(!pv)acao=`<span class="garOk">✓ EM USO</span>`;
+ else if(o[4]){const q=CONQ.find(c=>c.id===o[4]);acao=`<button class="lp peq" type="button" disabled>🔒 CONQUISTE ${esc(q?q.n:'')}</button>`}
+ else{const falta=o[3]-CS.moedas;acao=`<button class="lp peq" data-garc="${C.k}:${sel}" type="button" ${falta>0&&!LAB()?'disabled':''}>${falta>0&&!LAB()?'FALTAM '+fmt(falta,0):'COMPRAR'} <i class="moeda"></i>${fmt(o[3],0)}</button>`}
+ const nProva=Object.keys(GAR_PROVA).length;
+ return `<div class="card larga garN"><div class="garV"><canvas id="garCv" width="560" height="300" aria-label="Seu ciclista"></canvas>
+  <div class="garInfo"><small>${esc(C.n)}</small><b>${esc(garNome(C,o))}</b>${acao}${nProva?`<button class="chip" id="garTira" type="button">TIRAR O QUE ESTOU PROVANDO</button>`:''}</div></div>
+  <div class="garD"><div class="garTabs">${GAR.map(c=>{const ou=garUso(c.k,true);return `<button type="button" data-gcat="${c.k}" class="${c.k===C.k?'on':''}">${garAmostra(c,ou)}${esc(c.n)}${GAR_PROVA[c.k]?'<em>•</em>':''}</button>`}).join('')}</div>
+  <div class="garGrid">${C.op.map(x=>{const t=garTem(C.k,x[0]),uso=u===x[0],pr=pv===x[0];
+   const tag=uso?'<span class="tg ok">✓</span>':t?'':x[4]?'<span class="tg">🔒</span>':`<span class="tg"><i class="moeda"></i>${x[3]>=1000?fmt(x[3]/1000,x[3]%1000?1:0)+'k':x[3]}</span>`;
+   return `<button type="button" class="garT${uso?' uso':''}${pr?' prova':''}${!t?' nao':''}" data-gar="${C.k}:${x[0]}">${garAmostra(C,x)}${tag}<small>${esc(garNome(C,x))}</small></button>`}).join('')}</div>
+  <p class="garNota">Só visual. Toque para provar; o que é seu, toque para usar.</p></div></div>`}
+let garAnim=0;
+function garPrevia(){if(garAnim)return;const tick=()=>{const c=document.getElementById('garCv');if(!c||centralEl.hidden){garAnim=0;return}garDesenha(c,performance.now()/1000);garAnim=requestAnimationFrame(tick)};garAnim=requestAnimationFrame(tick)}
+function garDesenha(c,t){const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
+ const PJf=folhasJogador(garCores(true)),im=PJf?PJf.ped:SPR;if(!ok(SPR))return;
+ const k=Math.min(c.width*.8/FW,(c.height-34)/FH),w=FW*k,h=FH*k,y0=10,yc=y0+PE*k;
+ // estradinha andando
+ g.fillStyle='#2a333f';g.fillRect(0,yc+2,c.width,c.height-yc);g.fillStyle='rgba(255,255,255,.55)';const off=(t*260)%80;
+ for(let x=-off;x<c.width;x+=80)g.fillRect(x,yc+14,40,4);
+ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(c.width/2,yc+3,w*.42,h*.035,0,0,7);g.fill();
+ const q=Math.floor(t*NQ*1.2)%NQ,sv=ox;ox=g;g.save();g.translate(c.width/2,y0+PE*k);rodasGiram(k,0,0,garRodas(true),false,'atras');g.restore();
+ g.drawImage(im,q*FW,0,FW,FH,c.width/2-w/2,y0,w,h);g.save();g.translate(c.width/2,y0+PE*k);rodasGiram(k,t*14,8,garRodas(true),true,'frente');g.restore();ox=sv}
 // botões embaixo da prévia: o que está provando, com COMPRAR (ou quanto falta)
 function garProvaHTML(){const L=Object.entries(GAR_PROVA).map(([cat,id])=>[cat,id,garOp(cat,id),GAR.find(c=>c.k===cat)]).filter(x=>x[2]);
  if(!L.length)return'';
