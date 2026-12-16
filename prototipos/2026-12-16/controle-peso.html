@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Protótipo: segurar e soltar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;touch-action:none}
+canvas{display:block;width:100vw;height:100vh}
+#modos{position:fixed;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+#modos button,#aj{background:#000;color:#fff;border:1.5px solid #fff;border-radius:20px;padding:7px 12px;font:700 12px system-ui;letter-spacing:.04em}
+#modos button.on{background:#fff;color:#000}
+#aj{position:fixed;top:10px;right:10px;z-index:2}
+#painel{position:fixed;top:50px;right:10px;width:290px;background:#000;border:1.5px solid #fff;border-radius:12px;padding:12px;z-index:3;font-size:12px;max-height:80vh;overflow:auto}
+#painel label{display:block;margin:8px 0 2px}#painel input{width:100%}
+#painel[hidden]{display:none}
+#v{position:fixed;left:10px;bottom:4px;font:11px system-ui;opacity:.6;z-index:2}
+</style></head><body>
+<div id="v">protótipo 16/12/2026 · FTP 250 W</div>
+<div id="modos"><button data-m="hoje">HOJE (ímã)</button><button data-m="fraco" class="on">ÍMÃ FRACO</button></div>
+<button id="aj">AJUSTES</button>
+<div id="painel" hidden></div>
+<canvas id="c"></canvas>
+<script>
+// Protótipo do controle (16/12/2026): só o botão, o anel, o % e a barra. Preto e branco.
+// HOJE  = como está no jogo: soltou pedalando, o ímã segura os watts no cruzeiro do ritmo dos toques.
+// FRACO = proposta: soltou, os watts descem DEVAGAR até um piso; segurar sobe com PESO (mais devagar quanto mais alto).
+const F=250,M=83;
+const A={fracoSobe:1.5,fracoMeia:1.5,fracoTeto:105,fracoPiso:20,gasApos:1,acimaMeia:1.2,semMeia:1.2,semSobe:90};
+const AJ=[['fracoSobe','Ímã fraco: segurando, metade do caminho até o teto em (s)',.3,4,.1],['fracoMeia','Ímã fraco: soltou, metade do caminho até o piso em (s)',.3,4,.1],
+ ['fracoTeto','Ímã fraco: teto segurando (% FTP)',70,130,5],['fracoPiso','Ímã fraco: piso soltando (% FTP)',0,80,5],['gasApos','Segurando direto mais que (s) = gás/sprint',.3,3,.1],
+ ['acimaMeia','Acima do FTP: soltou, metade cai em (s)',.3,3,.1]];
+let modo='fraco',hold=false,pw=0,v=0,bar=100,t=0,holdT=0,tqUlt=-9,cad=0,soltouT=0,hist=[],dist=0,anel=0,anelE=0,pulso=0;
+const CADT=[[0,0],[.5,.5],[1,.76],[2,.98],[3,1.1],[4,1.16]];
+function cadF(r){for(let i=1;i<CADT.length;i++)if(r<=CADT[i][0]){const[a,fa]=CADT[i-1],[b,fb]=CADT[i];return fa+(fb-fa)*(r-a)/(b-a)}return 1.16}
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),dec=(x,alvo,meia,dt)=>alvo+(x-alvo)*Math.exp(-dt*Math.LN2/meia);
+function aperta(){if(hold)return;hold=true;holdT=0;pulso=1;const iv=t-tqUlt,r=Math.min(4,iv>.05?1/iv:4);tqUlt=t;cad=iv>3?Math.min(r,.5):cad*.45+r*.55;if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}}
+function solta(){if(!hold)return;hold=false;soltouT=t}
+function passo(dt){t+=dt;const r=pw/F;
+ if(hold){holdT+=dt;
+  if(modo==='fraco'&&holdT<A.gasApos&&r<A.fracoTeto/100+.02){pw=dec(pw,F*A.fracoTeto/100,A.fracoSobe,dt)}   // peso: sobe rumo ao teto, cada vez mais devagar perto dele
+  else if(modo==='sem')pw+=F*A.semSobe/100*(1+.3*holdT)*dt;
+  else pw+=F*.5*(1+.6*holdT)*(r<.85?1:1/(1+Math.pow(r/.85,3))+(1-1/(1+Math.pow(r/.85,3)))*cl(holdT-1,0,1)*2.5)*dt}   // como o jogo: resistência acima de ~85%, segurando vence
+ else{const parou=t-soltouT>2.5;
+  if(modo==='hoje'){const C=F*.8*cadF(Math.min(cad,1/Math.max(.01,t-tqUlt)));
+   if(!parou&&C>0){if(pw>C)pw=dec(pw,C,Math.min(3*Math.pow(Math.max(.1,r),-.5),.8),dt);else pw=dec(pw,C,1.2,dt)}else pw=dec(pw,0,.8,dt)}
+  else if(modo==='fraco'){const piso=F*A.fracoPiso/100;
+   if(r>1)pw=dec(pw,F,A.acimaMeia,dt);                 // acima do FTP cai mais rápido até o FTP
+   else if(parou)pw=dec(pw,0,A.fracoMeia*.6,dt);       // parou de tocar de vez: a bike vai parando
+   else if(pw>piso)pw=dec(pw,piso,A.fracoMeia,dt)}      // pedalando: desce devagar rumo ao piso
+  else pw=dec(pw,0,A.semMeia,dt)}
+ pw=cl(pw,0,1100);if(pw<2&&!hold)pw=0;
+ // barra (só para sentir): segurando desce mais com mais watts; solto volta
+ if(hold)bar-=(2+6*Math.pow(r,1.5))*dt;else bar+=7*dt;bar=cl(bar,0,100);if(bar<=0)pw=Math.min(pw,F*.85);
+ // velocidade no plano (física simples, com inércia)
+ const fr=M*9.81*.004+.5*1.2*.34*v*v,ac=(.97*pw/Math.max(v,2)-fr)/(M+6);v=Math.max(0,v+ac*dt);dist+=v*dt;
+ hist.push(pw);if(hist.length>600)hist.shift();
+ // anel: apertou sobe até os watts, soltou desce até 35% deles
+ anelE=hold?anelE+(1-anelE)*Math.min(1,dt*Math.LN2/.06):anelE*Math.exp(-dt*Math.LN2/.3);pulso=Math.max(0,pulso-dt*5)}
+const c=document.getElementById('c'),x=c.getContext('2d');let W,H,u;
+function tam(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);u=Math.min(W,H)/400}
+addEventListener('resize',tam);tam();
+function txt(s,X,Y,sz,al='center',w=800,cor='#fff'){x.font=w+' '+sz+'px system-ui,sans-serif';x.textAlign=al;x.textBaseline='middle';x.fillStyle=cor;x.fillText(s,X,Y)}
+function desenha(){x.fillStyle='#000';x.fillRect(0,0,W,H);const r=pw/F;
+ // estrada: traços passando com a velocidade
+ const yR=H*.26;x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.moveTo(0,yR);x.lineTo(W,yR);x.stroke();
+ x.lineWidth=4;const pas=80*u,off=(dist*12*u)%pas;for(let X=-off;X<W;X+=pas){x.beginPath();x.moveTo(X,yR+18*u);x.lineTo(X+36*u,yR+18*u);x.stroke()}
+ txt((v*3.6).toFixed(1)+' km/h',W*.5,yR-24*u,26*u);
+ // gráfico dos últimos 10 s (linha do FTP tracejada)
+ const gx=16*u,gy=H*.46,gw=Math.min(W*.55,W-2*(Math.min(70*u,H*.16)+60*u)),gh=H*.3;x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1;x.strokeRect(gx,gy,gw,gh);
+ const y=p=>gy+gh-gh*cl(p/(F*1.6),0,1);x.setLineDash([6,6]);x.beginPath();x.moveTo(gx,y(F));x.lineTo(gx+gw,y(F));x.stroke();x.setLineDash([]);
+ txt('FTP',gx+gw+4,y(F),11*u,'left',600);txt('últimos 10 s',gx,gy-10*u,11*u,'left',600,'rgba(255,255,255,.6)');
+ x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();hist.forEach((p,i)=>{const X=gx+gw*(i/600),Y=y(p);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();
+ // botão + anel
+ const br=Math.min(70*u,H*.16),bX=W-br-40*u,bY=H-br-36*u,rr=br+14*u,lw=8*u;
+ const lv=r<=1?.62*r:.62+.38*Math.pow(cl((r-1)/(1100/F-1),0,1),.6),lvA=lv*(.35+.65*anelE);anel+=(lvA-anel)*.3;
+ x.lineCap='round';x.lineWidth=lw;x.strokeStyle='rgba(255,255,255,.2)';x.beginPath();x.arc(bX,bY,rr,Math.PI,2*Math.PI);x.stroke();
+ if(pulso>.01){x.strokeStyle='rgba(255,255,255,'+(.5*pulso*pulso)+')';x.lineWidth=lw*.5;x.beginPath();x.arc(bX,bY,rr+lw*(.8+1.6*(1-pulso)),Math.PI,2*Math.PI);x.stroke()}
+ if(anel>.005){x.strokeStyle='#fff';x.lineWidth=lw;x.beginPath();x.arc(bX,bY,rr,Math.PI,Math.PI*(1+cl(anel,0,1)));x.stroke()}
+ const af=Math.PI*1.62;x.lineWidth=3*u;x.beginPath();x.moveTo(bX+Math.cos(af)*(rr-lw),bY+Math.sin(af)*(rr-lw));x.lineTo(bX+Math.cos(af)*(rr+lw),bY+Math.sin(af)*(rr+lw));x.stroke();
+ x.beginPath();x.arc(bX,bY,br,0,7);x.fillStyle=hold?'#fff':'#000';x.fill();x.lineWidth=3*u;x.strokeStyle='#fff';x.stroke();
+ txt('SEGURE',bX,bY,15*u,'center',900,hold?'#000':'#fff');
+ txt(Math.round(r*100)+'%',bX,bY-br-70*u,44*u);txt(Math.round(pw)+' w',bX,bY-br-32*u,26*u,'center',700);
+ // barra de stamina
+ const bw=gw,bx=16*u,by=H-30*u;x.fillStyle='rgba(255,255,255,.2)';x.fillRect(bx,by,bw,10*u);x.fillStyle='#fff';x.fillRect(bx,by,bw*bar/100,10*u);
+ txt({hoje:'HOJE: soltou pedalando, o ímã segura no cruzeiro do ritmo',fraco:'ÍMÃ FRACO: soltou, desce devagar · segurar sobe com peso',sem:'SEM ÍMÃ: soltou, cai rápido · segurar sobe rápido'}[modo],gx,yR+46*u,12*u,'left',600,'rgba(255,255,255,.75)')}
+let ult=performance.now();function loop(n){const dt=Math.min(.05,(n-ult)/1000);ult=n;passo(dt);desenha();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+const dentro=e=>!e.target.closest('button,#painel');
+addEventListener('pointerdown',e=>{if(dentro(e)){e.preventDefault();aperta()}});addEventListener('pointerup',solta);addEventListener('pointercancel',solta);
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat){e.preventDefault();aperta()}});addEventListener('keyup',e=>{if(e.code==='Space')solta()});
+document.querySelectorAll('#modos button').forEach(b=>b.onclick=()=>{modo=b.dataset.m;document.querySelectorAll('#modos button').forEach(o=>o.classList.toggle('on',o===b))});
+const pn=document.getElementById('painel');document.getElementById('aj').onclick=()=>{pn.hidden=!pn.hidden};
+pn.innerHTML=AJ.map(([k,n,a,b,s])=>`<label>${n}: <b id="o_${k}">${A[k]}</b></label><input type="range" min="${a}" max="${b}" step="${s}" value="${A[k]}" data-k="${k}">`).join('');
+pn.querySelectorAll('input').forEach(i=>i.oninput=()=>{A[i.dataset.k]=+i.value;document.getElementById('o_'+i.dataset.k).textContent=i.value});
+</script></body></html>
