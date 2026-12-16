@@ -540,7 +540,7 @@ const I18N={
  'Só você e o relógio.':'Just you and the clock.',
  'Sem recorde ainda':'No record yet',
  'Aposte e dispute':'Bet and race','Escolha e dispute':'Pick and race','ARRASTE PARA VER MAIS':'SCROLL FOR MORE','DISTÂNCIA':'DISTANCE','APOSTA':'BET','ETAPAS':'STAGES','MODO · MOEDAS E XP':'MODE · COINS AND XP','MODO · CONTRA O RELÓGIO · SÓ XP':'MODE · AGAINST THE CLOCK · XP ONLY',
- 'Rivais mais fracos que você':'Rivals weaker than you','levam menos itens':'carry fewer items','Rivais do seu nível':'Rivals at your level','tudo liberado: até 3 itens, gel azul e vácuo de caminhão':'anything goes: up to 3 items, blue gel and truck draft','tudo liberado':'anything goes','Qualquer um: sempre 2–3 bem fortes, às vezes complô':'Anyone: always 2–3 very strong, sometimes a team plot',
+ 'Rivais mais fracos que você':'Rivals weaker than you','Rivais um pouco mais fracos que você':'Rivals a bit weaker than you','Rivais do seu nível':'Rivals at your level','tudo liberado: até 3 itens, gel azul e vácuo de caminhão':'anything goes: up to 3 items, blue gel and truck draft','tudo liberado':'anything goes','Qualquer um: sempre 2–3 bem fortes, às vezes complô':'Anyone: always 2–3 very strong, sometimes a team plot',
  'APOSTA · 1º 5× · 2º 2× · 3º DEVOLVE':'BET · 1ST 5× · 2ND 2× · 3RD REFUND','14 rivais':'14 rivals',
  'Caminhão de banana, furgão do gel, torcedor com água e moedas na pista. Sair com o bolso vazio = o que pegar na estrada fica no seu estoque.':'Banana truck, gel van, fans with water and coins on the road. Leave with an empty pocket = what you pick up goes to your stock.','3 categorias. Só o Aberto vale moedas.':'3 categories. Only the Open pays coins.',
  '14 rivais. Só o Aberto vale moedas.':'14 rivals. Only the Open pays coins.','SÓ XP':'XP ONLY','só XP':'XP only','FIM DE SEMANA':'WEEKEND','REGULARES':'REGULARS','ABERTO':'OPEN','complô':'team plot','Categoria':'Category',
@@ -721,11 +721,11 @@ const I18N={
  // tutorial e dicas (texto puro)
  'Pedalar':'Ride','Sua força':'Your power','Controle':'Control','Stamina':'Stamina','Cansaço':'Fatigue','Pelotão':'Peloton','Entre no pelotão':'Get in the peloton',
  'Torcedor':'Fan','Itens':'Items','Caminhão de banana':'Banana truck','Caminhão':'Truck','Furgão do gel':'Gel van','Gel':'Gel','Altimetria':'Elevation','Sprint':'Sprint',
- 'Isso. Soltou, a força volta para o seu ritmo.':'That\'s it. Let go and your power settles back to your pace.','Perfeito. Esse é o seu ritmo.':'Perfect. That\'s your pace.','Sentiu? Lá dentro dá para ir rápido gastando pouco.':'Feel that? In there you go fast for less effort.',
+ 'Isso. Soltou, a força vai caindo devagar.':'That\'s it. Let go and your power slowly drops.','Perfeito. Esse é o seu ritmo.':'Perfect. That\'s your pace.','Sentiu? Lá dentro dá para ir rápido gastando pouco.':'Feel that? In there you go fast for less effort.',
  'Passe pelo torcedor.':'Ride past the fan.','Cada item tem uma recarga antes de usar de novo.':'Each item has a cooldown before you can use it again.',
  'Cole atrás do caminhão até a barrinha encher.':'Stay right behind the truck until the little bar fills.','+1 banana no bolso. Guarde para quando precisar.':'+1 banana in your pocket. Save it for when you need it.',
  'Passe por cima do gel.':'Ride over the gel.','+1 gel. Ele tira boa parte do cansaço.':'+1 gel. It takes away a good chunk of fatigue.',
- 'Não solte. Segure até o topo.':'Don\'t let go. Hold to the top.','BRUUUM. Viu o quanto gasta? Soltou, a força volta ao seu ritmo.':'VROOOM. See how much it costs? Let go and you drop back to your pace.','Pronto. Dica: no pelotão, fique na roda: a barra volta mais rápido.':'Done. Tip: in the bunch, stay on a wheel: your bar refills faster.'
+ 'Não solte. Segure até o topo.':'Don\'t let go. Hold to the top.','BRUUUM. Viu o quanto gasta? Soltou, a força cai.':'VROOOM. See how much it costs? Let go and your power drops.','Pronto. Dica: no pelotão, fique na roda: a barra volta mais rápido.':'Done. Tip: in the bunch, stay on a wheel: your bar refills faster.'
 };
 // ---------- frases com números ou nomes: {0},{1}… são trechos que também passam pela tradução ----------
 const I18N_P=[
@@ -776,9 +776,9 @@ const I18N_HTML={
  '<b>HABILIDADES</b> Você tem pontos! Toque no + para ficar mais forte.':'<b>SKILLS</b> You have points! Tap + to get stronger.',
  '<b>CONQUISTAS</b> Algumas dão título e peça exclusiva na Garagem.':'<b>ACHIEVEMENTS</b> Some give a title and an exclusive Garage item.',
  '<b>HISTÓRICO</b> Suas últimas 10 pedaladas. Toque numa para ver tudo.':'<b>HISTORY</b> Your last 10 rides. Tap one to see everything.',
- '<em>Segure</em> o dedo em qualquer lugar da tela (ou Espaço). É o seu <em>acelerador</em>: quanto mais segura, mais força.':'<em>Hold</em> your finger anywhere on the screen (or Space). It\'s your <em>throttle</em>: the longer you hold, the more power.',
+ '<em>Segure</em> o dedo em qualquer lugar da tela (ou Espaço): a força sobe. Quanto mais alto, <em>mais pesado</em> fica subir.':'<em>Hold</em> your finger anywhere on the screen (or Space): your power rises. The higher it goes, the <em>heavier</em> it gets.',
  'Esse número é a sua força em <em>% do FTP</em>. 100% é o máximo que você aguenta por uma hora. Passar muito disso cobra caro.':'This number is your power in <em>% of FTP</em>. 100% is the most you can hold for an hour. Going way above it costs a lot.',
- 'Vá dando <em>toques leves</em>, como pedaladas: a força fica no seu ritmo. Toque mais longo sobe. <em>Parou de tocar, parou de pedalar.</em>':'Keep giving <em>light taps</em>, like pedal strokes: your power stays at your pace. Longer taps go up. <em>Stop tapping and you stop pedaling.</em>',
+ '<em>Segure e solte</em> no seu ritmo, como pedaladas, para ficar entre 80% e 110%. Segurou mais, sobe; soltou mais, cai. <em>Parou de tocar, parou de pedalar.</em>':'<em>Hold and release</em> at your own rhythm, like pedal strokes, to stay between 80% and 110%. Hold longer, it rises; release longer, it drops. <em>Stop tapping and you stop pedaling.</em>',
  'A barra amarela é a sua <em>stamina</em>. Apertou, ela desce; soltou, ela respira e volta. Quanto mais força, mais ela afunda e menos volta.':'The yellow bar is your <em>stamina</em>. Press and it drops; let go and it breathes back. The more power, the deeper it sinks and the less it comes back.',
  'O vermelho é o <em>cansaço</em>: cresce com o tempo e com força alta, e não volta sozinho. Encheu? Quebrou.':'The red is <em>fatigue</em>: it grows over time and with high power, and it doesn\'t come back on its own. Full? You crack.',
  'Um <em>pelotão</em> à frente. Atrás dos outros o vento é bem menor: quanto mais gente na sua frente, mais você <em>economiza</em>.':'A <em>peloton</em> up ahead. Behind other riders there\'s much less wind: the more riders in front of you, the more you <em>save</em>.',
@@ -829,7 +829,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='15/12/2026 23:37 Rachão: texto tudo liberado (itens, gel azul, vácuo de caminhão)';
+const VERSAO='15/12/2026 23:46 Rachão FDS com itens + tutorial do ímã fraco';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -1077,9 +1077,10 @@ const ECO={xpKm:.6,xpVac:.5,xpRec:20,moedaKm:.35,moedaVac:.2,moedaRec:20,aband:.
  prova:{xpKm:1,xpRec:15,rachaoKm:1,xpPos:[150,100,75,45,45,45,30,30,30,30,20,20,20,20,20],pos:[50,35,25,15,15,15,10,10,10,10,6,6,6,6,6],
   aposta:{op:[100,250,500],mult:{1:5,2:2,3:1}},km:[30,50,80,100],libera:{30:0,50:2,80:4,100:6},
   // 16/12 (dono): Rachão em 3 categorias, todas liberadas em qualquer nível e qualquer distância. Só o ABERTO tem aposta (e moedas).
-  // f: força dos rivais × o seu FTP · dope: doping (×NPCK.corr.dope, bolso cheio, gel azul) · xp: multiplicador do XP
+  // f: força dos rivais × o seu FTP · dope: FTP ×NPCK.corr.dope (escondido) · xp: multiplicador do XP
+  // 16/12 (dono): Rachão é tudo liberado em TODAS as categorias — bolso cheio (até 3 itens) e gel azul. O Fim de Semana é mais fácil só pela força (sem o ×1,2).
   // fortes: no Aberto sempre 2–3 bem fortes · complo: chance de 3–4 trabalharem para um líder (sprinter no plano, escalador na serra)
-  rcat:{fds:{n:'FIM DE SEMANA',f:[.7,.95],dope:false,xp:.8},reg:{n:'REGULARES',f:[.9,1.1],dope:true,xp:1},
+  rcat:{fds:{n:'FIM DE SEMANA',f:[.88,1.05],dope:false,xp:.8},reg:{n:'REGULARES',f:[.9,1.1],dope:true,xp:1},
    aberto:{n:'ABERTO',f:[.7,1.4],dope:true,xp:1.2,ap:true,fortes:[2,3],forteF:[1.2,1.5],complo:.4,greg:[3,4],serra:23}},
   // XP do Rachão = km × colocação × categoria (+ recorde): 1º ×2 · 2º ×1,7 · 3º ×1,5 · 4–5 ×1,25 · 6–10 ×1 · 11–15 ×0,8
   rxpPos:[2,1.7,1.5,1.25,1.25,1,1,1,1,1,.8,.8,.8,.8,.8],itensCorrida:['agua','iso','gel']},
@@ -1881,7 +1882,7 @@ function rachaoGrade(F){const C=rachCat(),n=NPCK.corr.n,L=LB(),nomes=NOMES.slice
  const nf=C.fortes?Math.round(mr(C.fortes[0],C.fortes[1]+.99)-.49):0;NPCS=[];
  for(let i=0;i<n;i++){const tp=pick(Object.keys(TIPOS)),k=i<nf?mr(C.forteF[0],C.forteF[1]):mr(C.f[0],C.f[1]);
   NPCS.push(npcNovo({nome:nomes[i],tipo:tp,ftp:F*k*dp,pace:mr(.78,.86),x:S.x+(i%5-2)*L*.9+(Math.floor(i/5)-1)*L*1.2,v:S.v,papel:'corrida',
-   bolso:npcBolso(C.dope),azul:C.dope,agr:mr(.4,1.6),lane:.1+((i*7)%5)*.08}))}
+   bolso:npcBolso(true),azul:true,agr:mr(.4,1.6),lane:.1+((i*7)%5)*.08}))}
  PROVA.serra=subidaPorKm(S.x,PROVA.km);PROVA.complo=null;
  // complô: o líder é do tipo que a pista favorece (escalador na serra, sprinter no plano), um dos mais fortes; 3–4 trabalham para ele
  if(C.complo&&Math.random()<C.complo){const tl=PROVA.serra>=C.serra?'escalador':'sprinter',ord=NPCS.slice().sort((a,b)=>b.ftp-a.ftp),ld=ord[0];
@@ -2706,7 +2707,7 @@ function renderCentral(){gmGrana();if(abaAtual!=='garagem')GAR_PROVA={};if(abaAt
    <button class="lp" data-modo="livre" data-escolhe="1" type="button">ESCOLHER O BOLSO</button></div></div>`);
   if(PORTA==='rachao'){const A=ECO.prova.aposta.op,RC=ECO.prova.rcat;if(!A.includes(CS.aposta))CS.aposta=A[0];if(!RC[CS.rachaoCat])CS.rachaoCat='reg';
   if(!ECO.prova.km.includes(CS.rachaoKm))CS.rachaoKm=30;const C=RC[CS.rachaoCat],semG=C.ap&&!LAB()&&CS.moedas<CS.aposta;
-  const RTXT={fds:'Rivais mais fracos que você · levam menos itens',reg:'Rivais do seu nível · tudo liberado: até 3 itens, gel azul e vácuo de caminhão',aberto:'Qualquer um: sempre 2–3 bem fortes, às vezes complô · tudo liberado'};
+  const RTXT={fds:'Rivais um pouco mais fracos que você · tudo liberado',reg:'Rivais do seu nível · tudo liberado: até 3 itens, gel azul e vácuo de caminhão',aberto:'Qualquer um: sempre 2–3 bem fortes, às vezes complô · tudo liberado'};
   h.push(`<div class="card larga"><div class="rCats">${Object.keys(RC).map(k=>`<button class="rCat" data-rcat="${k}" type="button" aria-pressed="${CS.rachaoCat===k}">
     <b>${RC[k].n}${RC[k].ap?'<i class="moeda"></i>':''}</b><small>${RTXT[k]}</small><em>${RC[k].ap?'APOSTA · 1º 5× · 2º 2× · 3º DEVOLVE':'SÓ XP'}</em></button>`).join('')}</div>
    <div class="rVai"><div class="grp"><span>DISTÂNCIA</span>${ECO.prova.km.map(k=>`<button class="chip" data-rkm="${k}" type="button" aria-pressed="${CS.rachaoKm===k}">${k} km</button>`).join('')}</div>
@@ -3038,9 +3039,9 @@ function tutPelotao(){const L=LB(),cores=coresNovas(),x0=tutFrente()+30,base=FTP
 function tutCam(){if(EV.cam)return;veiculoNovo('caminhao');EV.cam.max=1}
 function tutFurgao(){if(EV.cam)return;veiculoNovo('furgao')}
 const TUT_P=[
- {k:'segura',jaVale:1,quando:()=>TUT.real>.8,alvo:TUT_R.raio,dedo:'segura',tit:'Pedalar',txt:'<em>Segure</em> o dedo em qualquer lugar da tela (ou Espaço). É o seu <em>acelerador</em>: quanto mais segura, mais força.',feito:()=>S.hold,depois:'Isso. Soltou, a força volta para o seu ritmo.'},
+ {k:'segura',jaVale:1,quando:()=>TUT.real>.8,alvo:TUT_R.raio,dedo:'segura',tit:'Pedalar',txt:'<em>Segure</em> o dedo em qualquer lugar da tela (ou Espaço): a força sobe. Quanto mais alto, <em>mais pesado</em> fica subir.',feito:()=>S.hold,depois:'Isso. Soltou, a força vai caindo devagar.'},
  {k:'ftp',quando:()=>TUT.dt>1.6,alvo:TUT_R.pct,tit:'Sua força',txt:'Esse número é a sua força em <em>% do FTP</em>. 100% é o máximo que você aguenta por uma hora. Passar muito disso cobra caro.'},
- {k:'ftp2',solto:1,quando:()=>TUT.dt>.3,tit:'Controle',txt:'Vá dando <em>toques leves</em>, como pedaladas: a força fica no seu ritmo. Toque mais longo sobe. <em>Parou de tocar, parou de pedalar.</em>',meta:3,conta:()=>{const p=S.pw/FTPv()*100;return p>=80&&p<=110},limite:30,depois:'Perfeito. Esse é o seu ritmo.'},
+ {k:'ftp2',solto:1,quando:()=>TUT.dt>.3,tit:'Controle',txt:'<em>Segure e solte</em> no seu ritmo, como pedaladas, para ficar entre 80% e 110%. Segurou mais, sobe; soltou mais, cai. <em>Parou de tocar, parou de pedalar.</em>',meta:3,conta:()=>{const p=S.pw/FTPv()*100;return p>=80&&p<=110},limite:30,depois:'Perfeito. Esse é o seu ritmo.'},
  {k:'stamina',quando:()=>TUT.dt>1,alvo:TUT_R.bar,tit:'Stamina',txt:'A barra amarela é a sua <em>stamina</em>. Apertou, ela desce; soltou, ela respira e volta. Quanto mais força, mais ela afunda e menos volta.'},
  {k:'vermelho',quando:()=>TUT.dt>.6,alvo:TUT_R.bar,tit:'Cansaço',txt:'O vermelho é o <em>cansaço</em>: cresce com o tempo e com força alta, e não volta sozinho. Encheu? Quebrou.'},
  {k:'vacuo',prep:tutPelotao,quando:()=>{const ns=tutNpcs();return ns.length>=3&&Math.max(...ns.map(n=>tutX(n.x)))<W*.8},alvo:TUT_R.npc,tit:'Pelotão',txt:'Um <em>pelotão</em> à frente. Atrás dos outros o vento é bem menor: quanto mais gente na sua frente, mais você <em>economiza</em>.'},
@@ -3063,7 +3064,7 @@ const TUT_P=[
   txt:'O número no canto é a <em>rampa</em>. Aqui o peso conta: dose a força para não torrar a stamina.'},
  {k:'sprint',quando:()=>TUT.dt>3&&rampa(S.x)<2&&barra()>=Math.min(60,S.teto*.8)&&!S.hold,alvo:TUT_R.raio,dedo:'segura',tit:'Sprint',
   txt:'Com a barra cheia, <em>segure direto</em> e não solte: a força vai até o topo. Custa caro: use para pegar uma roda ou no final. Tente agora.',feito:()=>S.hold},
- {k:'sprint2',solto:1,quando:()=>true,tit:'Sprint',txt:'Não solte. Segure até o topo.',feito:()=>S.pw>=Math.min(FTPv()*2.5,B().pMax*.8),limite:16,depois:'BRUUUM. Viu o quanto gasta? Soltou, a força volta ao seu ritmo.'}];
+ {k:'sprint2',solto:1,quando:()=>true,tit:'Sprint',txt:'Não solte. Segure até o topo.',feito:()=>S.pw>=Math.min(FTPv()*2.5,B().pMax*.8),limite:16,depois:'BRUUUM. Viu o quanto gasta? Soltou, a força cai.'}];
 {const _u=usar;usar=function(id){const a=S.it&&S.it[id];_u(id);if(TUT&&S.it&&S.it[id]!==a)TUT.usou=true}}
 function tutLiga(){TUT={i:0,at:null,prep:{},real:0,dt:0,usou:false,hintT:0,tUlt:S.t,fim:false};tutEl.hidden=false;tutEsconde();
  if(EV){EV.proxCam=EV.furgaoX=EV.proxTorc=EV.proxEnc=1e12}   // nada aleatório: o tutorial chama cada coisa na hora dela
