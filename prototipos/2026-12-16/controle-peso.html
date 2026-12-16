@@ -15,7 +15,7 @@ canvas{display:block;width:100vw;height:100vh}
 #painel[hidden]{display:none}
 #v{position:fixed;left:10px;bottom:4px;font:11px system-ui;opacity:.6;z-index:2}
 </style></head><body>
-<div id="v">protótipo 16/12/2026 · FTP 250 W</div>
+<div id="v">protótipo 16/12/2026 v3 · FTP 250 W</div>
 <div id="modos"><button data-m="hoje">HOJE (ímã)</button><button data-m="fraco" class="on">ÍMÃ FRACO</button></div>
 <button id="aj">AJUSTES</button>
 <div id="painel" hidden></div>
@@ -25,13 +25,13 @@ canvas{display:block;width:100vw;height:100vh}
 // HOJE  = como está no jogo: soltou pedalando, o ímã segura os watts no cruzeiro do ritmo dos toques.
 // FRACO = proposta: soltou, os watts descem DEVAGAR até um piso; segurar sobe com PESO (mais devagar quanto mais alto).
 const F=250,M=83;
-const A={fracoSobe:1.5,fracoMeia:1.5,fracoTeto:105,fracoPiso:20,gasApos:1,durIni:60,durFim:110,dur:1,acimaMeia:1.2,semMeia:1.2,semSobe:90};
-const AJ=[['fracoSobe','Ímã fraco: segurando, metade do caminho até o teto em (s)',.3,4,.1],['fracoMeia','Ímã fraco: soltou, metade do caminho até o piso em (s)',.3,4,.1],
- ['fracoTeto','Ímã fraco: teto segurando (% FTP)',70,130,5],['fracoPiso','Ímã fraco: piso soltando (% FTP)',0,80,5],['gasApos','Segurando direto mais que (s) = gás/sprint',.3,3,.1],
- ['durIni','Fica pesado a partir de (% FTP)',30,100,5],['durFim','…pesado no máximo em (% FTP)',60,150,5],
- ['dur','Dureza do peso (0 = sem)',0,3,.1],
- ['acimaMeia','Acima do FTP: soltou, metade cai em (s)',.3,3,.1]];
-let modo='fraco',hold=false,pw=0,v=0,bar=100,t=0,holdT=0,tqUlt=-9,cad=0,soltouT=0,hist=[],dist=0,anel=0,anelE=0,pulso=0;
+const A={sobe:60,pesoEm:80,pesoExp:3,pesoMin:.12,embalo:.5,piso:20,desce:1.5,desceDur:2.5,durIni:60,durFim:110,teto0:85};
+const AJ=[['sobe','Segurando: subida no começo (% FTP/s)',10,150,5],['pesoEm','Peso: a subida cai pela metade em (% FTP)',40,150,5],
+ ['pesoExp','Peso: quão de repente ele chega',1,6,.5],['pesoMin','Peso: o mínimo que ainda sobe (parte)',0,.5,.01],
+ ['embalo','Embalo: segurando direto, a subida cresce (× t²)',0,2,.05],['piso','Soltou: os watts descem até (% FTP)',0,80,5],
+ ['desce','Soltou: metade do caminho em (s), nos watts baixos',.3,4,.1],['desceDur','Soltou: quanto mais rápido escapa nos watts altos',0,6,.5],
+ ['durIni','Watts altos começam em (% FTP)',30,100,5],['durFim','…e chegam ao máximo em (% FTP)',60,200,5],['teto0','Stamina vazia: teto (% FTP)',50,100,5]];
+let pwV=0,modo='fraco',hold=false,pw=0,v=0,bar=100,t=0,holdT=0,tqUlt=-9,cad=0,soltouT=0,hist=[],dist=0,anel=0,anelE=0,pulso=0;
 const CADT=[[0,0],[.5,.5],[1,.76],[2,.98],[3,1.1],[4,1.16]];
 function cadF(r){for(let i=1;i<CADT.length;i++)if(r<=CADT[i][0]){const[a,fa]=CADT[i-1],[b,fb]=CADT[i];return fa+(fb-fa)*(r-a)/(b-a)}return 1.16}
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),dec=(x,alvo,meia,dt)=>alvo+(x-alvo)*Math.exp(-dt*Math.LN2/meia);
@@ -40,22 +40,22 @@ function aperta(){if(hold)return;hold=true;holdT=0;pulso=1;const iv=t-tqUlt,r=Ma
 function solta(){if(!hold)return;hold=false;soltouT=t}
 function passo(dt){t+=dt;const r=pw/F;
  if(hold){holdT+=dt;
-  if(modo==='fraco'&&holdT<A.gasApos&&r<A.fracoTeto/100+.02){pw=dec(pw,F*A.fracoTeto/100,A.fracoSobe*(1+2*A.dur*pesado(r)),dt)}   // 16/12: quanto mais alto, mais devagar sobe   // peso: sobe rumo ao teto, cada vez mais devagar perto dele
-  else if(modo==='sem')pw+=F*A.semSobe/100*(1+.3*holdT)*dt;
+  if(modo==='fraco'){   // 16/12 v3: UM modelo só, sem "estourar": segurando sobe com peso (cada vez mais devagar quanto mais alto) e o embalo cresce suave com o tempo segurando
+   const w=Math.max(A.pesoMin,1/(1+Math.pow(r/(A.pesoEm/100),A.pesoExp)));pw+=F*A.sobe/100*w*(1+A.embalo*holdT*holdT)*dt}
   else pw+=F*.5*(1+.6*holdT)*(r<.85?1:1/(1+Math.pow(r/.85,3))+(1-1/(1+Math.pow(r/.85,3)))*cl(holdT-1,0,1)*2.5)*dt}   // como o jogo: resistência acima de ~85%, segurando vence
  else{const parou=t-soltouT>2.5;
   if(modo==='hoje'){const C=F*.8*cadF(Math.min(cad,1/Math.max(.01,t-tqUlt)));
    if(!parou&&C>0){if(pw>C)pw=dec(pw,C,Math.min(3*Math.pow(Math.max(.1,r),-.5),.8),dt);else pw=dec(pw,C,1.2,dt)}else pw=dec(pw,0,.8,dt)}
-  else if(modo==='fraco'){const piso=F*A.fracoPiso/100;
-   if(r>1)pw=dec(pw,F,A.acimaMeia,dt);                 // acima do FTP cai mais rápido até o FTP
-   else if(parou)pw=dec(pw,0,A.fracoMeia*.6,dt);       // parou de tocar de vez: a bike vai parando
-   else if(pw>piso)pw=dec(pw,piso,A.fracoMeia/(1+2.5*A.dur*pesado(r)),dt)}      // pedalando: desce devagar rumo ao piso; 16/12: quanto mais alto, mais rápido escapa
-  else pw=dec(pw,0,A.semMeia,dt)}
+  else if(modo==='fraco'){const parou=t-soltouT>2.5,piso=parou?0:F*A.piso/100;   // soltou: desce rumo ao piso, mais rápido quanto mais alto (não para no FTP)
+   if(pw>piso)pw=dec(pw,piso,A.desce/(1+A.desceDur*pesado(r)),dt)}
+  }
  pw=cl(pw,0,1100);if(pw<2&&!hold)pw=0;
  // barra (só para sentir): segurando desce mais com mais watts; solto volta
- if(hold)bar-=(2+6*Math.pow(r,1.5))*dt;else bar+=7*dt;bar=cl(bar,0,100);if(bar<=0)pw=Math.min(pw,F*.85);
+ if(hold)bar-=(.6+12*Math.pow(Math.max(0,r-.7),1.2))*dt;else bar+=8*dt;bar=cl(bar,0,100);
+ const teto=F*(A.teto0/100+(1100/F-A.teto0/100)*Math.pow(bar/100,.5));if(pw>teto)pw=dec(pw,teto,.25,dt);
  // velocidade no plano (física simples, com inércia)
  const fr=M*9.81*.004+.5*1.2*.34*v*v,ac=(.97*pw/Math.max(v,2)-fr)/(M+6);v=Math.max(0,v+ac*dt);dist+=v*dt;
+ pwV=dec(pwV,pw,.35,dt);   // número na tela: suave (o anel e o gráfico mostram o vai e vem)
  hist.push(pw);if(hist.length>600)hist.shift();
  // anel: apertou sobe até os watts, soltou desce até 35% deles
  anelE=hold?anelE+(1-anelE)*Math.min(1,dt*Math.LN2/.06):anelE*Math.exp(-dt*Math.LN2/.3);pulso=Math.max(0,pulso-dt*5)}
@@ -82,10 +82,10 @@ function desenha(){x.fillStyle='#000';x.fillRect(0,0,W,H);const r=pw/F;
  const af=Math.PI*1.62;x.lineWidth=3*u;x.beginPath();x.moveTo(bX+Math.cos(af)*(rr-lw),bY+Math.sin(af)*(rr-lw));x.lineTo(bX+Math.cos(af)*(rr+lw),bY+Math.sin(af)*(rr+lw));x.stroke();
  x.beginPath();x.arc(bX,bY,br,0,7);x.fillStyle=hold?'#fff':'#000';x.fill();x.lineWidth=3*u;x.strokeStyle='#fff';x.stroke();
  txt('SEGURE',bX,bY,15*u,'center',900,hold?'#000':'#fff');
- txt(Math.round(r*100)+'%',bX,bY-br-70*u,44*u);txt(Math.round(pw)+' w',bX,bY-br-32*u,26*u,'center',700);
+ txt(Math.round(pwV/F*100)+'%',bX,bY-br-70*u,44*u);txt(Math.round(pwV)+' w',bX,bY-br-32*u,26*u,'center',700);
  // barra de stamina
- const bw=gw,bx=16*u,by=H-30*u;x.fillStyle='rgba(255,255,255,.2)';x.fillRect(bx,by,bw,10*u);x.fillStyle='#fff';x.fillRect(bx,by,bw*bar/100,10*u);
- txt({hoje:'HOJE: soltou pedalando, o ímã segura no cruzeiro do ritmo',fraco:'ÍMÃ FRACO: soltou, desce devagar · segurar sobe com peso',sem:'SEM ÍMÃ: soltou, cai rápido · segurar sobe rápido'}[modo],gx,yR+46*u,12*u,'left',600,'rgba(255,255,255,.75)')}
+ const bw=gw,bx=16*u,by=gy+gh+40*u;txt('STAMINA '+Math.round(bar)+'%'+(bar<15?' · VAZIA: teto baixo':''),bx,by-12*u,12*u,'left',700);x.strokeStyle='#fff';x.lineWidth=1.5;x.strokeRect(bx,by,bw,14*u);x.fillStyle='#fff';x.fillRect(bx,by,bw*bar/100,14*u);
+ txt({hoje:'HOJE: soltou pedalando, o ímã segura no cruzeiro do ritmo',fraco:'ÍMÃ FRACO: segurar sobe com peso · soltou, desce',sem:'SEM ÍMÃ: soltou, cai rápido · segurar sobe rápido'}[modo],gx,yR+46*u,12*u,'left',600,'rgba(255,255,255,.75)')}
 let ult=performance.now();function loop(n){const dt=Math.min(.05,(n-ult)/1000);ult=n;passo(dt);desenha();requestAnimationFrame(loop)}requestAnimationFrame(loop);
 const dentro=e=>!e.target.closest('button,#painel');
 addEventListener('pointerdown',e=>{if(dentro(e)){e.preventDefault();aperta()}});addEventListener('pointerup',solta);addEventListener('pointercancel',solta);
