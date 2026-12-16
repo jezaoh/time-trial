@@ -323,6 +323,49 @@ details.info summary::-webkit-details-marker{display:none}details.info[open] sum
  background:linear-gradient(160deg,rgba(30,40,58,.72),rgba(12,18,30,.8));color:#dfe6ee;border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
  padding:11px 20px;border-radius:18px;font:500 13px/1.5 Poppins,system-ui,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.4);cursor:pointer;animation:tlSobe .45s cubic-bezier(.2,1.3,.4,1) both;text-align:center}
 #dica[hidden]{display:none}#dica b{font:600 10px Poppins,system-ui,sans-serif;letter-spacing:.24em;color:var(--acc);margin-right:8px}
+/* 16/12 (dono): telas da Central cabendo no celular deitado — botão principal sempre à vista, largura antes de altura, aviso de "tem mais" */
+.hBt{flex:none;border:0;cursor:pointer;width:40px;height:34px;font:900 22px/1 system-ui;color:var(--fg);background:#1c2634;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%)}
+#cOpcoes{font-size:19px}
+body.gm #central footer.gm-so{display:flex}
+#cMaisW{position:relative;height:0;margin-top:-12px}
+#cMais{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:2;border:0;cursor:pointer;font:italic 800 11px system-ui,sans-serif;letter-spacing:.12em;
+ padding:6px 16px;border-radius:999px;color:#1c2634;background:var(--acc);box-shadow:0 4px 14px rgba(0,0,0,.5);animation:cMaisP 1.6s ease-in-out infinite}
+#cMais[hidden]{display:none}
+@keyframes cMaisP{50%{transform:translateX(-50%) translateY(3px)}}
+#conteudo.temMais{-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),rgba(0,0,0,.25));mask-image:linear-gradient(#000 calc(100% - 46px),rgba(0,0,0,.25))}
+#central:not([hidden])~#dica{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+#conteudo .card>.lp,#conteudo .card .linha>.lp{align-self:flex-start}
+#conteudo .card .linha>.lp.peq{padding:8px 15px;font-size:13px}
+.portaTopo{background:none;clip-path:none;padding:0}.portaTopo h3{font-size:17px}
+.modoL{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}.modoL>div{flex:1 1 260px;display:flex;flex-direction:column;gap:6px}
+.modoL>.lp{margin-left:auto}
+/* Rachão: categorias lado a lado + linha de largada */
+.rCats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rCat{border:0;cursor:pointer;text-align:left;color:var(--fg);padding:10px 12px;display:flex;flex-direction:column;gap:3px;background:#33404f;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);transition:transform .15s,background .2s}
+.rCat b{font:italic 900 15px system-ui,sans-serif;letter-spacing:.04em;display:flex;gap:6px;align-items:center}.rCat b .moeda{width:15px;height:15px}
+.rCat small{font-size:11.5px;line-height:1.3;opacity:.85}.rCat em{font:800 10px system-ui;font-style:normal;letter-spacing:.08em;opacity:.7}
+.rCat[aria-pressed=true]{background:var(--acc);color:#1c2634}.rCat:active{transform:scale(.97)}
+.rVai{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}.rVai .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rVai .grp>span{font:italic 800 10px system-ui;letter-spacing:.1em;color:var(--dim)}
+.rVai>.lp{margin-left:auto}
+@media (max-width:620px){.rCats{grid-template-columns:1fr}}
+/* Habilidades: cabeçalho fino, habilidades primeiro, barras de pontos na horizontal */
+.bHead{padding-top:8px;padding-bottom:10px}.bHead .linha{gap:8px 14px}.bHead h3{font-size:15px}.bHead .bTit{font-size:18px}.bHead .xp{flex:1 1 120px;min-width:100px}
+.arvT{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;padding:0 6px;box-sizing:border-box}
+.arv{padding:8px 4px 10px;gap:5px}.arv .tal{width:28px;height:28px;font-size:14px}
+.pv{flex-direction:row;width:100%;padding:0 6px;box-sizing:border-box}.pv i{flex:1;width:auto;height:7px}
+.arv .ef{min-height:0}
+.talLeg{margin:0;font-size:11px}.talLeg i{width:20px;height:20px;font-size:11px}
+/* Loja: cartões mais baixos */
+.lojaC{gap:5px}.lojaC img{height:40px!important}.lojaC h3{font-size:15px}.lojaC p{font-size:12px;line-height:1.3}.lojaC .lp.peq{padding:7px 16px;font-size:13px}
+/* Conquistas: total e título lado a lado */
+.cqDois{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}.cqDois>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+@media (max-width:620px){.cqDois{grid-template-columns:1fr}}
+/* contador da pausa */
+#conta{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;pointer-events:none;
+ font:italic 900 min(34vh,180px)/1 system-ui,sans-serif;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.55),0 0 2px #000}
+#conta[hidden]{display:none}#conta.pula{animation:contaP .9s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes contaP{0%{transform:scale(1.8);opacity:0}25%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:scale(.85);opacity:0}}
 /* CARREGANDO: ciclista pedalando enquanto as imagens chegam */
 #carga{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#fff;color:#2a2d31;transition:opacity .6s}
 #carga.fora{opacity:0;pointer-events:none}
@@ -344,9 +387,10 @@ details.info summary::-webkit-details-marker{display:none}details.info[open] sum
 </div>
 
 <section id="central" hidden aria-label="Central do Ciclista">
- <header><h1>CENTRAL DO <b>CICLISTA</b></h1>
+ <header><button class="hBt" id="cVoltar" type="button" aria-label="VOLTAR">‹</button><h1>CENTRAL DO <b>CICLISTA</b></h1>
   <button class="nomeBt" id="cNome" type="button" aria-label="Trocar o nome"></button>
-  <div class="saldo"><span id="cNivel"></span><span><i class="moeda"></i><b id="cMoedas">0</b></span></div></header>
+  <div class="saldo"><span id="cNivel"></span><span><i class="moeda"></i><b id="cMoedas">0</b></span></div>
+  <button class="hBt" id="cOpcoes" type="button" aria-label="SOM E OPÇÕES">⚙</button></header>
  <nav class="abas" role="tablist">
   <button class="aba" role="tab" data-aba="pedalar" type="button">PEDALAR</button>
   <button class="aba" role="tab" data-aba="habil" type="button">HABILIDADES</button>
@@ -356,8 +400,8 @@ details.info summary::-webkit-details-marker{display:none}details.info[open] sum
   <button class="aba" role="tab" data-aba="hist" type="button">HISTÓRICO</button>
  </nav>
  <div id="conteudo"></div>
- <footer><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="lp sec peq" id="cVoltar" type="button">VOLTAR</button>
-  <button class="lp sec peq" id="cOpcoes" type="button">SOM E OPÇÕES</button></span>
+ <div id="cMaisW"><button id="cMais" type="button" hidden>▼ ARRASTE PARA VER MAIS</button></div>
+ <footer class="gm-so"><span></span>
   <span class="gm-so" style="color:var(--dim);font-size:12px">GM:
    <button class="bt" id="gmMoedas" type="button">+500 moedas</button>
    <button class="bt" id="gmNivel" type="button">+1 nível</button>
@@ -403,6 +447,7 @@ details.info summary::-webkit-details-marker{display:none}details.info[open] sum
  <div class="linha" style="justify-content:center"><button class="lp sec peq" id="bdVolta" type="button">VOLTAR</button><button class="lp peq" id="bdVai" type="button">PEDALAR</button></div></div></div>
 <div id="tut" hidden><div id="tutLuz"></div><div id="tutDedo" class="off"></div><div id="tutBox"></div><button id="tutPula" type="button">PULAR TUTORIAL</button></div>
 <div id="dica" hidden role="status"></div>
+<div id="conta" hidden aria-live="assertive"></div>
 <div id="nomeDlg" hidden><div class="card"><h3>SEU NOME</h3><p>Aparece nas classificações. Dá para trocar depois tocando nele na Central.</p>
  <input id="nomeIn" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SEU NOME">
  <div class="linha" style="justify-content:flex-end"><button class="lp sec peq" id="nomeNao" type="button">CANCELAR</button><button class="lp peq" id="nomeOk" type="button">OK</button></div></div></div>
@@ -494,7 +539,10 @@ const I18N={
  '5 etapas. Vencer sobe de patente.':'5 stages. Winning ranks you up.',
  'Só você e o relógio.':'Just you and the clock.',
  'Sem recorde ainda':'No record yet',
- 'Aposte e dispute':'Bet and race','Escolha e dispute':'Pick and race','3 categorias. Só o Aberto vale moedas.':'3 categories. Only the Open pays coins.',
+ 'Aposte e dispute':'Bet and race','Escolha e dispute':'Pick and race','ARRASTE PARA VER MAIS':'SCROLL FOR MORE','DISTÂNCIA':'DISTANCE','APOSTA':'BET','ETAPAS':'STAGES','MODO · MOEDAS E XP':'MODE · COINS AND XP','MODO · CONTRA O RELÓGIO · SÓ XP':'MODE · AGAINST THE CLOCK · XP ONLY',
+ 'Rivais mais fracos que você':'Rivals weaker than you','sem doping':'no doping','Rivais do seu nível':'Rivals at your level','doping liberado':'doping allowed','Qualquer um: sempre 2–3 bem fortes, às vezes complô':'Anyone: always 2–3 very strong, sometimes a team plot',
+ 'APOSTA · 1º 5× · 2º 2× · 3º DEVOLVE':'BET · 1ST 5× · 2ND 2× · 3RD REFUND','14 rivais':'14 rivals',
+ 'Caminhão de banana, furgão do gel, torcedor com água e moedas na pista. Sair com o bolso vazio = o que pegar na estrada fica no seu estoque.':'Banana truck, gel van, fans with water and coins on the road. Leave with an empty pocket = what you pick up goes to your stock.','3 categorias. Só o Aberto vale moedas.':'3 categories. Only the Open pays coins.',
  '14 rivais. Só o Aberto vale moedas.':'14 rivals. Only the Open pays coins.','SÓ XP':'XP ONLY','só XP':'XP only','FIM DE SEMANA':'WEEKEND','REGULARES':'REGULARS','ABERTO':'OPEN','complô':'team plot','Categoria':'Category',
  'Rivais mais fracos que você, sem doping. Vale só XP.':'Rivals weaker than you, no doping. XP only.','Rivais do seu nível, doping liberado. Vale só XP.':'Rivals at your level, doping allowed. XP only.',
  'Qualquer um aparece: sempre 2–3 bem fortes, às vezes um complô para um líder. Aposta: 1º leva 5×, 2º 2×, 3º devolve.':'Anyone can show up: always 2–3 very strong riders, sometimes a team working for a leader. Bet: 1st wins 5×, 2nd 2×, 3rd gets it back.',
@@ -696,7 +744,7 @@ const I18N_P=[
  ['RACHÃO {0} km','RACHÃO {0} km'],['RACHÃO {0} KM','RACHÃO {0} KM'],['RACHÃO {0} {1} km','RACHÃO {0} {1} km'],['RACHÃO {0} {1} KM','RACHÃO {0} {1} KM'],['{0} W/kg em {1} km','{0} W/kg in {1} km'],['CORRIDA {0} km','RACE {0} km'],['próxima: {0}','next: {0}'],
  ['Acabou o fôlego no km {0}','Out of gas at km {0}'],['tem {0}','you have {0}'],['Você tem {0}','You have {0}'],
  [/^([\d.,−+]+) moedas$/,'{0} coins'],[/^\+([\d.,]+) moedas recebidas$/,'+{0} coins received'],['Pedale {0} km hoje','Ride {0} km today'],
- ['Melhor colocação no {0} km:','Best finish at {0} km:'],['APOSTAR {0} E LARGAR','BET {0} AND START'],['LARGAR {0} KM','START {0} KM'],
+ ['Melhor colocação no {0} km:','Best finish at {0} km:'],['melhor colocação no {0} km:','best finish at {0} km:'],['5 etapas de {0} km com os mesmos 14 rivais: ganha quem somar menos tempo. Campeão sobe de patente.','5 stages of {0} km with the same 14 rivals: lowest total time wins. The champion ranks up.'],['APOSTAR {0} E LARGAR','BET {0} AND START'],['LARGAR {0} KM','START {0} KM'],
  ['Sem rivais, sem caminhão, sem torcedor. Pista sempre igual e o mesmo ciclista para todos (FTP {0} W). Itens de graça. Dá XP, não dá moedas.',
   'No rivals, no truck, no fans. Same course every time and the same rider for everyone (FTP {0} W). Free items. Gives XP, no coins.'],
  ['+{0} m de subida','+{0} m climbing'],['água {0} goles','water {0} sips'],['isotônico {0} goles','sports drink {0} sips'],[/^gel (\d+)$/,'gel {0}'],
@@ -781,7 +829,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='15/12/2026 23:19 Rachão em 3 categorias, XP por km, categoria do pedal por W/kg';
+const VERSAO='15/12/2026 23:36 telas da Central cabendo na tela + contador 3-2-1 na pausa';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -1252,13 +1300,13 @@ function cqHTML(){const tot=CONQ.filter(cqTem).length,h=[];
  // QUASE LÁ: as 3 com mais progresso que ainda faltam
  const qs=CONQ.filter(c=>!cqTem(c)&&c.p&&!c.sec&&(!c.fam||CONQ.find(x=>x.fam===c.fam&&!cqTem(x))===c)).map(c=>{let v=0;try{v=c.p()}catch(e){}return{c,k:v/c.alvo,v}}).filter(x=>x.k>0&&x.k<1).sort((a,b)=>b.k-a.k).slice(0,3);
  const meta=CONQ.filter(c=>c.fam==='meta');
- h.push(`<div class="card larga cqTopo"><div class="linha"><h3>CONQUISTAS</h3><span class="ac">${tot} de ${CONQ.length}</span></div>
+ const cqA=`<div><div class="linha"><h3>CONQUISTAS</h3><span class="ac">${tot} de ${CONQ.length}</span></div>
   <div class="xp"><i style="width:${tot/CONQ.length*100}%"></i></div>${cqLinha(meta)}
-  ${qs.length?`<div class="cqQuase"><b>QUASE LÁ</b>${qs.map(x=>`<div><span>${esc(x.c.fam?x.c.famN+' '+ROM[x.c.niv]:x.c.n)}</span>${cqBarra(x.v,x.c.alvo,x.c.un)}</div>`).join('')}</div>`:''}</div>`);
+  ${qs.length?`<div class="cqQuase"><b>QUASE LÁ</b>${qs.map(x=>`<div><span>${esc(x.c.fam?x.c.famN+' '+ROM[x.c.niv]:x.c.n)}</span>${cqBarra(x.v,x.c.alvo,x.c.un)}</div>`).join('')}</div>`:''}</div>`;
  {const TL=titLista(),tem=TL.filter(x=>x.tem),falta=TL.filter(x=>!x.tem),at=meuTit();
-  h.push(`<div class="card larga"><div class="linha"><h3>MEU TÍTULO</h3><span class="ac">${tem.length} de ${TL.length}</span></div>
+  h.push(`<div class="card larga cqTopo"><div class="cqDois">${cqA}<div><div class="linha"><h3>MEU TÍTULO</h3><span class="ac">${tem.length} de ${TL.length}</span></div>
    <div class="linha"><button class="chip" data-tit="" type="button" aria-pressed="${!at}">SEM TÍTULO</button>${tem.map(x=>`<button class="chip tit" data-tit="${esc(x.t)}" type="button" aria-pressed="${!!at&&at.t===x.t}" style="--c:${x.cor}">${esc(x.t)}</button>`).join('')}</div>
-   ${falta.length?`<details class="titFalta"><summary>TÍTULOS QUE FALTAM (${falta.length})</summary>${falta.map(x=>`<div><b>🔒 ${esc(x.t)}</b><span>${esc(x.como)}</span></div>`).join('')}</details>`:''}</div>`)}
+   ${falta.length?`<details class="titFalta"><summary>TÍTULOS QUE FALTAM (${falta.length})</summary>${falta.map(x=>`<div><b>🔒 ${esc(x.t)}</b><span>${esc(x.como)}</span></div>`).join('')}</details>`:''}</div></div></div>`)}
  const ab=CQ_ABAS.map(([k,n])=>{const L=CONQ.filter(c=>c.cat!=='meta'&&cqAba(c)===k);return `<button type="button" data-cqa="${k}" class="${k===CQ_ABA?'on':''}">${n}<small>${L.filter(cqTem).length}/${L.length}</small></button>`}).join('');
  h.push(`<div class="card larga"><div class="cqAbas">${ab}</div><div class="cqs">${cqGrupos(CQ_ABA).map(cqLinha).join('')}</div></div>`);
  return h}
@@ -2373,9 +2421,16 @@ function somTick(){if(!AC)return;const t=AC.currentTime,kmh=S.v*3.6,on=P.som>.5,
   RESP.fl.frequency.setTargetAtTime(ex>.05?600+500*ex:ci>0?1300:700,t,.04);RESP.g.gain.setTargetAtTime(Math.max(a*P.resp*.32*env,ex*ex*(S.expA||.5)*P.expira*.5),t,.03)}
  if(LP.caminhao){const c=EV&&EV.cam,d=c&&cor?Math.abs(CAMV.bx+(c.d-S.x)*CAMV.sk+c.tw/2-CAMV.bx):1e9;LP.caminhao.g.gain.setTargetAtTime(clamp(1-d/(W*.9),0,1)*.7,t,.2)}}
 const pausaEl=document.getElementById('pausa');
-function abrePausa(t='PAUSA',sub=''){pausado=true;document.getElementById('pTit').textContent=t;document.getElementById('pSub').textContent=sub;
+function abrePausa(t='PAUSA',sub=''){if(typeof contaPara==='function')contaPara();pausado=true;document.getElementById('pTit').textContent=t;document.getElementById('pSub').textContent=sub;
  document.getElementById('continuar').hidden=S.fim;document.getElementById('encerrar').hidden=S.fim;pausaEl.hidden=false;dedos.clear();teclado=false;atualizaHold()}
-function fechaPausa(){pausaEl.hidden=true;pausado=false;ult=performance.now()}
+// 16/12 (dono): CONTINUAR no meio da pedalada = 3, 2, 1 antes de andar (o dedo na tela não conta até o fim). Reiniciar/LAB voltam na hora.
+let CONTA=null;const contaEl=document.getElementById('conta');
+function contaPara(){if(CONTA){CONTA.forEach(clearTimeout);CONTA=null}contaEl.hidden=true}
+function fechaPausa(conta){pausaEl.hidden=true;contaPara();
+ if(conta!==true||MODO==='abertura'||S.fim){pausado=false;ult=performance.now();return}
+ const n=(k)=>{contaEl.hidden=false;contaEl.textContent=k;contaEl.classList.remove('pula');void contaEl.offsetWidth;contaEl.classList.add('pula');somUi('tic');vibra(10)};
+ CONTA=[0,1000,2000].map((d,i)=>setTimeout(()=>n(3-i),d));
+ CONTA.push(setTimeout(()=>{contaEl.hidden=true;CONTA=null;dedos.clear();teclado=false;atualizaHold();pausado=false;ult=performance.now();somUi('abre')},3000))}
 const dedos=new Set();let teclado=false;
 function dtA0(){const d=Math.min(.05,Math.max(0,S.t-(S.numT==null?S.t:S.numT)));S.numT=S.t;return d}
 function vibra(ms){if(typeof CFG!=='undefined'&&!CFG.vib)return;if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
@@ -2392,7 +2447,7 @@ addEventListener('keydown',e=>{somLiga();if(!document.getElementById('nomeDlg').
  if(e.code==='Space'&&!pausado){e.preventDefault();teclado=true;atualizaHold()}
  for(const I of ITEM)if(e.code===I.k||e.code==='Numpad'+I.k.slice(5))usar(I.id);
  if(e.code==='KeyF')telaCheia();
- if(e.code==='Escape'||e.code==='KeyP'){pausado?(!S.fim&&fechaPausa()):abrePausa()}});
+ if(e.code==='Escape'||e.code==='KeyP'){if(CONTA)return;pausado?(!S.fim&&fechaPausa(true)):abrePausa()}});
 addEventListener('keyup',e=>{if(e.code==='Space'){teclado=false;atualizaHold()}});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 // ---------------------------------------------------------------------------------------------
@@ -2431,7 +2486,7 @@ cE.oninput=()=>{CFG.efeitos=+cE.value;cfgAplica()};cV.onchange=()=>{CFG.vib=cV.c
 document.getElementById('opFechar').onclick=()=>{opEl.hidden=true};
 document.getElementById('opTut').onclick=()=>{CS.tut=0;csSalvar();opEl.hidden=true;if(MODO==='abertura'&&INTRO.botoes){fechaCentral(true);comecar('livre')}else dicaMostra('<b>TUTORIAL</b> Ele volta na próxima pedalada livre.')};
 document.getElementById('opcoesP').onclick=abreOpcoes;document.getElementById('cOpcoes').onclick=abreOpcoes;
-document.getElementById('continuar').onclick=fechaPausa;
+document.getElementById('continuar').onclick=()=>fechaPausa(true);
 document.getElementById('abrir').onclick=()=>{painel.hidden=false};
 document.getElementById('fechar').onclick=()=>{painel.hidden=true};
 document.getElementById('abrirB').onclick=()=>{document.getElementById('build').hidden=false};
@@ -2584,9 +2639,13 @@ const conteudo=document.getElementById('conteudo');let abaAtual='pedalar';
 // trava contra toque duplo: a mesma ação não repete em menos de 300 ms
 const TRAVA={},trava=k=>{const n=performance.now();if(n-(TRAVA[k]||0)<300)return true;TRAVA[k]=n;return false};
 let ULT_ABA=null;
+// 16/12: pílula "▼ ARRASTE PARA VER MAIS" + borda apagada enquanto houver conteúdo abaixo; tocar rola uma tela
+function cMaisVer(){const c=conteudo,m=c.scrollHeight-c.scrollTop-c.clientHeight>24;c.classList.toggle('temMais',m);document.getElementById('cMais').hidden=!m}
 function abreCentral(aba,quieto){if(MODO!=='abertura')return;abaAtual=aba||abaAtual;ULT_ABA=null;const ab=centralEl.hidden;centralEl.hidden=false;mostraInicio(false);renderCentral();conteudo.scrollTop=0;if(ab&&!quieto)whoosh()}
 function fechaCentral(quieto){const ab=!centralEl.hidden;centralEl.hidden=true;GAR_PROVA={};if(MODO==='abertura'&&INTRO.botoes)mostraInicio(true);if(ab&&!quieto&&MODO==='abertura')whoosh(.08,.4,2200,420)}
 document.getElementById('cVoltar').onclick=()=>fechaCentral();
+conteudo.addEventListener('scroll',cMaisVer,{passive:true});addEventListener('resize',()=>{if(!centralEl.hidden)cMaisVer()});
+document.getElementById('cMais').onclick=()=>conteudo.scrollBy({top:conteudo.clientHeight*.8,behavior:'smooth'});
 // NOME DO JOGADOR (28/11): pedido na 1ª vez que toca em PEDALAR AGORA/CENTRAL; troca tocando nele na Central
 const nomeEl=document.getElementById('nomeDlg'),nomeIn=document.getElementById('nomeIn');let nomeDepois=null;
 function pedeNome(depois,forca){if(CS.nome&&!forca){depois&&depois();return}nomeDepois=depois||null;nomeIn.value=CS.nome||'';
@@ -2641,32 +2700,30 @@ function renderCentral(){gmGrana();if(abaAtual!=='garagem')GAR_PROVA={};if(abaAt
     <span class="pIc">${PORTA_IC[k]}</span><b>${n}</b><small>${d}</small><span class="pSt">${st}</span>${dest===k?'<span class="pNx">PRÓXIMO</span>':''}</button>`).join('')}</div>`);
    h.push(`<div class="card larga pats"><span class="selo">PATENTE</span><div class="escada">${ECO.patentes.map((q,i)=>`<span class="${i<CS.pat?'ok':i===CS.pat?'ag':''}">${q.n}</span>`).join('')}</div>
     <p>${CS.pat<ECO.patentes.length-1?trHTML('Vença a geral de um <b>Tour</b> para subir de patente: a próxima libera Rachão e Tours mais longos.'):'Patente máxima!'}</p></div>`)}
-  if(PORTA==='livre')h.push(`<div class="card"><span class="selo">MODO</span><h3>PEDAL LIVRE</h3><p>Estrada sem fim, até quebrar.</p>
+  if(PORTA==='livre')h.push(`<div class="card larga"><div class="modoL"><div><span class="selo">MODO · MOEDAS E XP</span><p>Estrada sem fim, até quebrar.</p>
    <p>Recorde: <span class="ac">${CS.recLivre?fmt(CS.recLivre,1)+' km':'—'}</span></p>
-   ${info('Caminhão de banana, furgão do gel, torcedor com água e moedas na pista. Antes de largar você escolhe o bolso; sair sem nada = o que pegar na estrada fica no seu estoque. PEDALAR AGORA, na tela de entrada, sai direto com a última escolha.')}
-   <button class="lp peq" data-modo="livre" data-escolhe="1" type="button">ESCOLHER O BOLSO</button></div>`);
+   <p>Caminhão de banana, furgão do gel, torcedor com água e moedas na pista. Sair com o bolso vazio = o que pegar na estrada fica no seu estoque.</p></div>
+   <button class="lp" data-modo="livre" data-escolhe="1" type="button">ESCOLHER O BOLSO</button></div></div>`);
   if(PORTA==='rachao'){const A=ECO.prova.aposta.op,RC=ECO.prova.rcat;if(!A.includes(CS.aposta))CS.aposta=A[0];if(!RC[CS.rachaoCat])CS.rachaoCat='reg';
   if(!ECO.prova.km.includes(CS.rachaoKm))CS.rachaoKm=30;const C=RC[CS.rachaoCat],semG=C.ap&&!LAB()&&CS.moedas<CS.aposta;
-  const RTXT={fds:'Rivais mais fracos que você, sem doping. Vale só XP.',reg:'Rivais do seu nível, doping liberado. Vale só XP.',
-   aberto:'Qualquer um aparece: sempre 2–3 bem fortes, às vezes um complô para um líder. Aposta: 1º leva 5×, 2º 2×, 3º devolve.'};
-  h.push(`<div class="card"><span class="selo">MODO · ${C.ap?'APOSTA 5×':'SÓ XP'}</span><h3>RACHÃO</h3><p>14 rivais. Só o Aberto vale moedas.</p>
-   <div class="linha">${Object.keys(RC).map(k=>`<button class="chip" data-rcat="${k}" type="button" aria-pressed="${CS.rachaoCat===k}">${RC[k].n}${RC[k].ap?' <i class="moeda"></i>':''}</button>`).join('')}</div>
-   <p>${RTXT[CS.rachaoCat]}</p>
-   <div class="linha">${ECO.prova.km.map(k=>`<button class="chip" data-rkm="${k}" type="button" aria-pressed="${CS.rachaoKm===k}">${k} km</button>`).join('')}</div>
-   ${C.ap?`<div class="linha">${A.map(a=>`<button class="chip" data-ap="${a}" type="button" aria-pressed="${CS.aposta===a}"><i class="moeda"></i>${a}</button>`).join('')}</div>`:''}
-   <p>Melhor colocação no ${CS.rachaoKm} km: <span class="ac">${CS.melhorPos[CS.rachaoKm]?CS.melhorPos[CS.rachaoKm]+'º':'—'}</span></p>
-   <button class="lp peq" data-modo="rachao" type="button" ${semG?'disabled':''}>${semG?'SEM MOEDAS':C.ap?'APOSTAR '+CS.aposta+' E LARGAR':'LARGAR '+CS.rachaoKm+' KM'}</button></div>`)}
+  const RTXT={fds:'Rivais mais fracos que você · sem doping',reg:'Rivais do seu nível · doping liberado',aberto:'Qualquer um: sempre 2–3 bem fortes, às vezes complô'};
+  h.push(`<div class="card larga"><div class="rCats">${Object.keys(RC).map(k=>`<button class="rCat" data-rcat="${k}" type="button" aria-pressed="${CS.rachaoCat===k}">
+    <b>${RC[k].n}${RC[k].ap?'<i class="moeda"></i>':''}</b><small>${RTXT[k]}</small><em>${RC[k].ap?'APOSTA · 1º 5× · 2º 2× · 3º DEVOLVE':'SÓ XP'}</em></button>`).join('')}</div>
+   <div class="rVai"><div class="grp"><span>DISTÂNCIA</span>${ECO.prova.km.map(k=>`<button class="chip" data-rkm="${k}" type="button" aria-pressed="${CS.rachaoKm===k}">${k} km</button>`).join('')}</div>
+    ${C.ap?`<div class="grp"><span>APOSTA</span>${A.map(a=>`<button class="chip" data-ap="${a}" type="button" aria-pressed="${CS.aposta===a}"><i class="moeda"></i>${a}</button>`).join('')}</div>`:''}
+    <button class="lp" data-modo="rachao" type="button" ${semG?'disabled':''}>${semG?'SEM MOEDAS':C.ap?'APOSTAR '+CS.aposta+' E LARGAR':'LARGAR '+CS.rachaoKm+' KM'}</button></div>
+   <p style="font-size:12px">14 rivais · melhor colocação no ${CS.rachaoKm} km: <span class="ac">${CS.melhorPos[CS.rachaoKm]?CS.melhorPos[CS.rachaoKm]+'º':'—'}</span></p></div>`)}
   // 02/12 (dono): CONTRARRELÓGIO no lugar da Corrida com rivais
   if(PORTA==='crono'){if(!CRONO.mapas[CS.crKm])CS.crKm=50;const mp=CRONO.mapas[CS.crKm],it=mp.itens,
     itTxt=[it.agua&&`água ${it.agua} goles`,it.iso&&`isotônico ${it.iso} goles`,it.gel&&`gel ${it.gel}`].filter(Boolean).join(' · ');
    const sub=k=>{let h2=0;for(const q of crSegs(k)){if(q.g>0)h2+=q.len*q.g/100}return Math.round(h2/10)*10};
-   h.push(`<div class="card"><span class="selo">MODO · CONTRA O RELÓGIO</span><h3>CONTRARRELÓGIO</h3><p>Só você e o relógio.</p>
+   h.push(`<div class="card larga"><span class="selo">MODO · CONTRA O RELÓGIO · SÓ XP</span>
     ${info(`Sem rivais, sem caminhão, sem torcedor. Pista sempre igual e o mesmo ciclista para todos (FTP ${CRONO.ftp} W). Itens de graça. Dá XP, não dá moedas.`)}
-    <div class="linha">${Object.keys(CRONO.mapas).map(k=>`<button class="chip" data-crkm="${k}" type="button" aria-pressed="${CS.crKm==k}">${k} km</button>`).join('')}</div>
+    <div class="linha">${Object.keys(CRONO.mapas).map(k=>`<button class="chip" data-crkm="${k}" type="button" aria-pressed="${CS.crKm==k}">${k} km</button>`).join('')}<button class="lp" data-modo="crono" type="button" style="margin-left:auto">LARGAR ${CS.crKm} KM</button></div>
     <p>${CS.crKm} km · +${fmt(sub(CS.crKm),0)} m de subida · ${itTxt}</p>
     <p>Seu recorde: <span class="ac">${crRec(CS.crKm)?relogio(crRec(CS.crKm)):'—'}</span></p>${crFantDe(CS.crKm)?'<p>O fantasma do seu recorde corre com você.</p>':''}
     <div class="meds">${CRONO.med[CS.crKm].map((t,i)=>{const tem=(CS.crMed||{})[CS.crKm]>=i;return`<span class="${tem?'tem':''}" style="--mc:${CRONO.medCor[i]}"><i></i>${CRONO.medN[i]}<small>${relogio(t)}</small></span>`}).join('')}</div>
-    <button class="lp peq" data-modo="crono" type="button">LARGAR ${CS.crKm} KM</button></div>`)}
+    </div>`)}
   // TOURS (dentro de Corrida): em andamento ou os 3 para se inscrever
   const C=campAtivo();
   if(PORTA!=='tours'){}else if(C){const D=campDef(C.id),G=campGeral(C),eu=G.find(x=>x.eu);
@@ -2678,29 +2735,29 @@ function renderCentral(){gmGrana();if(abaAtual!=='garagem')GAR_PROVA={};if(abaAt
      <button class="lp sec peq" data-tourver="${D.id}" type="button">${TOUR_VER===D.id?'FECHAR ETAPAS':'VER ETAPAS'}</button>
      <button class="lp sec peq" data-desiste="1" type="button">DESISTIR</button></div></div>`);if(TOUR_VER===D.id)h.push(campVerHTML(D.id))}
   else{const p=campInsc();
+   h.push(`<p class="larga" style="grid-column:1/-1;margin:-4px 0 0;color:var(--dim);font-size:13px">5 etapas de ${patAtual().km} km com os mesmos 14 rivais: ganha quem somar menos tempo. Campeão sobe de patente.</p>`);
    CAMP.lista.forEach(D=>{const sem=!LAB()&&CS.moedas<p,tit=cqQ('tit_'+D.id);
-    h.push(`<div class="card"><span class="selo">TOUR · ${D.esp.toUpperCase()}</span><h3>${D.n}</h3><p>${D.d} 5 etapas de ${patAtual().km} km, os mesmos 14 rivais; ganha quem somar menos tempo.</p>
-     <p>Inscrição <span class="ac">${fmt(p,0)}</span> · campeão leva ${fmt(p*CAMP.premio[0],0)} e sobe de patente${tit?' · <span class="ac">🏆 ×'+tit+'</span>':''}</p>
+    h.push(`<div class="card"><span class="selo">TOUR · ${D.esp.toUpperCase()}</span><h3>${D.n}</h3><p style="font-size:12.5px">${D.d}</p>
+     <p style="font-size:12.5px">Inscrição <span class="ac">${fmt(p,0)}</span> · campeão leva ${fmt(p*CAMP.premio[0],0)}${tit?' · <span class="ac">🏆 ×'+tit+'</span>':''}</p>
      <div class="linha"><button class="lp peq" data-tour="${D.id}" type="button" ${sem?'disabled':''}>${sem?'SEM MOEDAS':'INSCREVER'}</button>
-     <button class="lp sec peq" data-tourver="${D.id}" type="button">${TOUR_VER===D.id?'FECHAR':'VER ETAPAS'}</button></div></div>`)});
+     <button class="lp sec peq" data-tourver="${D.id}" type="button">${TOUR_VER===D.id?'FECHAR':'ETAPAS'}</button></div></div>`)});
    if(TOUR_VER&&campDef(TOUR_VER))h.push(campVerHTML(TOUR_VER))}
 }
  else if(abaAtual==='habil'){   // 13/12 (dono): tela de BUILD estilo talentos do WoW: 5 árvores, marco aos 10, painel "na estrada" ao vivo, planeja e CONFIRMA
   const s0=CS.sk,s={};for(const k in s0)s[k]=s0[k]+(PLANO_B[k]||0);const usPl=Object.values(PLANO_B).reduce((a,b)=>a+b,0),livres=CS.pontos-usPl;
   const nx=xpNec(CS.nivel),fim=CS.nivel>=ECO.nivelMax,tit=buildTit(s),M0=buildMed(s0),M1=buildMed(s);
-  h.push(`<div class="card larga bHead"><div class="linha"><span class="selo">SUA BUILD</span><b class="bTit">${tit}</b>
-   <span style="margin-left:auto" class="ac">${livres} ponto${livres===1?'':'s'} para distribuir</span></div>
-   <div class="linha"><h3>NÍVEL ${CS.nivel}</h3><span style="margin-left:auto;color:var(--dim)">${fim?'nível máximo':fmt(CS.xp,0)+' / '+fmt(nx,0)+' XP'}</span></div>
-   <div class="xp"><i style="width:${fim?100:clamp(CS.xp/nx*100,0,100)}%"></i></div>
+  h.push(`<div class="card larga bHead"><div class="linha"><span class="selo">SUA BUILD</span><b class="bTit">${tit}</b><h3>NÍVEL ${CS.nivel}</h3>
+   <div class="xp"><i style="width:${fim?100:clamp(CS.xp/nx*100,0,100)}%"></i></div><span style="color:var(--dim);font-size:12px">${fim?'nível máximo':fmt(CS.xp,0)+' / '+fmt(nx,0)+' XP'}</span>
+   ${usPl?`<button class="lp peq" data-bconf="1" type="button" style="margin-left:auto">CONFIRMAR BUILD</button><button class="lp sec peq" data-bdesf="1" type="button">DESFAZER</button>`:`<span style="margin-left:auto" class="ac">${livres} ponto${livres===1?'':'s'} para distribuir</span>`}</div>
    ${LAB()?'<p class="ac">GM: o LAB está ligado — na pedalada vale a BUILD dos ajustes, não esta.</p>':''}</div>`);
-  h.push(`<div class="card larga"><p class="talLeg"><i>★</i><span><b>TALENTO</b> Chegue a ${ECO.maxAtr} pontos numa habilidade e ganhe um bônus especial. Toque na ★ para ver qual.</span></p><div class="arvs">${ATR.map(a=>{const l0=s0[a.k],l=s[a.k],T=TAL[a.k],on=l>=ECO.maxAtr;
-   return`<div class="arv"><button class="tal ${on?'on':''} ${TAL_VER===a.k?'ver':''}" data-tal="${a.k}" type="button" aria-label="${T.n}">★</button><small class="talN ${on?'on':''}">${T.n}</small>
+  h.push(`<div class="card larga"><div class="arvs">${ATR.map(a=>{const l0=s0[a.k],l=s[a.k],T=TAL[a.k],on=l>=ECO.maxAtr;
+   return`<div class="arv"><div class="arvT"><h4>${a.n}</h4><span class="bN">${l}/${ECO.maxAtr}</span></div>
     <div class="pv">${Array.from({length:ECO.maxAtr},(_,i)=>`<i class="${i<l0?'on':i<l?'pl':''}"></i>`).join('')}</div>
-    <h4>${a.n}</h4><span class="bN">${l}/${ECO.maxAtr}</span><span class="ef">${buildEf(a.k,M1)}</span>
+    <span class="ef">${buildEf(a.k,M1)}</span>
     <div class="bBt"><button class="mais menos" data-bmenos="${a.k}" type="button" ${(PLANO_B[a.k]||0)>0?'':'disabled'} aria-label="−1 ${a.n}">−</button>
-    <button class="mais" data-bmais="${a.k}" type="button" ${livres>0&&l<ECO.maxAtr?'':'disabled'} aria-label="+1 ${a.n}">+</button></div></div>`}).join('')}</div>
-   ${TAL_VER?`<p class="talInfo"><b>${ATR.find(a=>a.k===TAL_VER).n} · ${TAL[TAL_VER].n}</b> ${TAL[TAL_VER].d} ${s[TAL_VER]>=ECO.maxAtr?'<span class="ac">ATIVO</span>':'Libera com '+ECO.maxAtr+' pontos.'}</p>`:''}
-   ${usPl?`<div class="linha"><button class="lp peq" data-bconf="1" type="button">CONFIRMAR BUILD</button><button class="lp sec peq" data-bdesf="1" type="button">DESFAZER</button></div>`:''}</div>`);
+    <button class="mais" data-bmais="${a.k}" type="button" ${livres>0&&l<ECO.maxAtr?'':'disabled'} aria-label="+1 ${a.n}">+</button></div>
+    <div class="arvT" style="justify-content:center"><button class="tal ${on?'on':''} ${TAL_VER===a.k?'ver':''}" data-tal="${a.k}" type="button" aria-label="${T.n}">★</button><small class="talN ${on?'on':''}">${T.n}</small></div></div>`}).join('')}</div>
+   ${TAL_VER?`<p class="talInfo"><b>${ATR.find(a=>a.k===TAL_VER).n} · ${TAL[TAL_VER].n}</b> ${TAL[TAL_VER].d} ${s[TAL_VER]>=ECO.maxAtr?'<span class="ac">ATIVO</span>':'Libera com '+ECO.maxAtr+' pontos.'}</p>`:`<p class="talLeg"><i>★</i><span><b>TALENTO</b> Chegue a ${ECO.maxAtr} pontos numa habilidade e ganhe um bônus especial. Toque na ★ para ver qual.</span></p>`}</div>`);
   const dif=(a,b,c,un,inv)=>{const d=b-a,bom=inv?d<0:d>0;return`<div><small>${c}</small><b>${un(b)}</b>${Math.abs(d)>1e-6?`<em class="${bom?'up':'dn'}">${d>0?'+':'−'}${un(Math.abs(d)).replace(/^[+−]/,'')}</em>`:''}</div>`};
   h.push(`<div class="card larga"><span class="selo">NA ESTRADA</span><div class="estr">
    ${dif(M0.ftp,M1.ftp,'FTP',v=>fmt(v,0)+' W')}${dif(M0.plano,M1.plano,'Plano no seu ritmo',v=>fmt(v,1)+' km/h')}${dif(M0.sub,M1.sub,'Subida de 6%',v=>fmt(v,1)+' km/h')}
@@ -2709,7 +2766,7 @@ function renderCentral(){gmGrana();if(abaAtual!=='garagem')GAR_PROVA={};if(abaAt
  else if(abaAtual==='loja'){const usados=Object.values(CS.sk).reduce((a,b)=>a+b,0);
   ECO.loja.forEach(it=>{const tem=it.id==='reset'?`${usados} ponto${usados===1?'':'s'} usado${usados===1?'':'s'}`:'Você tem '+(CS.inv[it.id]||0),
     pode=CS.moedas>=it.p&&(it.id!=='reset'||usados>0);
-   h.push(`<div class="card"><div class="linha">${imgItem(it.id)}<div><h3>${it.n}</h3><span class="ac">${fmt(it.p,0)} moedas</span></div></div>
+   h.push(`<div class="card lojaC"><div class="linha">${imgItem(it.id)}<div><h3>${it.n}</h3><span class="ac">${fmt(it.p,0)} moedas</span></div></div>
     <p>${it.d}</p><div class="linha"><span>${tem}</span><button class="lp peq" data-compra="${it.id}" type="button" style="margin-left:auto" ${pode?'':'disabled'}>COMPRAR</button></div></div>`)});
   h.push(`<div class="card larga"><p>2 caramanholas de 5 goles: água grátis, ou isotônico no lugar (até 2 garrafas). Antes de cada pedalada você escolhe o que levar
    (banana até 3, gel até 3, 1 gel azul). Só sai do inventário o que você usar; o que pegar na estrada fica seu.</p></div>`)}
@@ -2717,7 +2774,7 @@ function renderCentral(){gmGrana();if(abaAtual!=='garagem')GAR_PROVA={};if(abaAt
  else if(abaAtual==='hist')h.push(...histHTML());
  else{CS.conq=CS.conq||{};h.push(...cqHTML())}
  const nova=abaAtual!==ULT_ABA;ULT_ABA=abaAtual;conteudo.classList.toggle('entra',nova);
- conteudo.innerHTML=h.join('');
+ conteudo.innerHTML=h.join('');requestAnimationFrame(cMaisVer);setTimeout(cMaisVer,600);
  if(nova){[...conteudo.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,8)));if(abaAtual!=='pedalar'&&(abaAtual!=='habil'||CS.pontos>0))setTimeout(()=>dica(abaAtual),350)}
  conteudo.querySelectorAll('.hRun').forEach(c=>c.onclick=()=>{c.classList.toggle('on');somUi(c.classList.contains('on')?'abre':'tac')});
  conteudo.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{if(trava('m'))return;comecar(b.dataset.modo,b.dataset.escolhe?{escolhe:true}:undefined)});
