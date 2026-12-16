@@ -294,6 +294,7 @@ details.info summary::-webkit-details-marker{display:none}details.info[open] sum
 .meta .xp{height:8px}
 /* TUTORIAL da 1ª vez: escurece, acende o que importa e espera a ação */
 #tut{position:fixed;inset:0;z-index:20;pointer-events:none}#tut[hidden]{display:none}
+body.pausa #tut,body.pausa #dica{visibility:hidden}   /* 16/12: na pausa o tutorial não tapa o CONTINUAR */
 #tut.toca{pointer-events:auto;cursor:pointer}
 #tutLuz{position:absolute;border-radius:50%;box-shadow:0 0 0 200vmax rgba(6,10,20,.66);transition:left .45s cubic-bezier(.2,1,.3,1),top .45s cubic-bezier(.2,1,.3,1),width .45s,height .45s,border-radius .45s,box-shadow .45s,opacity .3s}
 #tutLuz::after{content:'';position:absolute;inset:-6px;border-radius:inherit;border:1.5px solid rgba(245,197,24,.9);box-shadow:0 0 18px rgba(245,197,24,.35);animation:tutAnel 1.6s ease-out infinite}
@@ -540,7 +541,9 @@ const I18N={
  'Só você e o relógio.':'Just you and the clock.',
  'Sem recorde ainda':'No record yet',
  'Aposte e dispute':'Bet and race','Escolha e dispute':'Pick and race','ARRASTE PARA VER MAIS':'SCROLL FOR MORE','DISTÂNCIA':'DISTANCE','APOSTA':'BET','ETAPAS':'STAGES','MODO · MOEDAS E XP':'MODE · COINS AND XP','MODO · CONTRA O RELÓGIO · SÓ XP':'MODE · AGAINST THE CLOCK · XP ONLY',
- 'Rivais mais fracos que você':'Rivals weaker than you','Rivais um pouco mais fracos que você':'Rivals a bit weaker than you','Rivais do seu nível':'Rivals at your level','tudo liberado: até 3 itens, gel azul e vácuo de caminhão':'anything goes: up to 3 items, blue gel and truck draft','tudo liberado':'anything goes','Qualquer um: sempre 2–3 bem fortes, às vezes complô':'Anyone: always 2–3 very strong, sometimes a team plot',
+ 'Rivais mais fracos que você':'Rivals weaker than you','Rivais um pouco mais fracos que você':'Rivals a bit weaker than you','Corrida clandestina: vale tudo para todo mundo — itens, gel azul e vácuo de caminhão. A categoria só muda quem aparece e se tem aposta.':'Underground race: anything goes for everyone — items, blue gel and truck draft. The category only changes who shows up and whether there\'s a bet.',
+ 'Esse aí passou <em>voando</em>! Com a barra cheia, <em>segure direto</em> e não solte: a força vai até o topo. Cole na roda dele.':'That one just <em>flew</em> past! With a full bar, <em>hold straight</em> and don\'t let go: power climbs to the top. Get on his wheel.',
+ 'Não solte! Cole na roda dele.':'Don\'t let go! Get on his wheel.','BRUUUM! Pegou a roda. Viu o quanto gasta? Soltou, a força cai.':'VROOOM! You caught the wheel. See how much it costs? Let go and your power drops.','Rivais do seu nível':'Rivals at your level','tudo liberado: até 3 itens, gel azul e vácuo de caminhão':'anything goes: up to 3 items, blue gel and truck draft','tudo liberado':'anything goes','Qualquer um: sempre 2–3 bem fortes, às vezes complô':'Anyone: always 2–3 very strong, sometimes a team plot',
  'APOSTA · 1º 5× · 2º 2× · 3º DEVOLVE':'BET · 1ST 5× · 2ND 2× · 3RD REFUND','14 rivais':'14 rivals',
  'Caminhão de banana, furgão do gel, torcedor com água e moedas na pista. Sair com o bolso vazio = o que pegar na estrada fica no seu estoque.':'Banana truck, gel van, fans with water and coins on the road. Leave with an empty pocket = what you pick up goes to your stock.','3 categorias. Só o Aberto vale moedas.':'3 categories. Only the Open pays coins.',
  '14 rivais. Só o Aberto vale moedas.':'14 rivals. Only the Open pays coins.','SÓ XP':'XP ONLY','só XP':'XP only','FIM DE SEMANA':'WEEKEND','REGULARES':'REGULARS','ABERTO':'OPEN','complô':'team plot','Categoria':'Category',
@@ -829,7 +832,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='15/12/2026 23:46 Rachão FDS com itens + tutorial do ímã fraco';
+const VERSAO='16/12/2026 00:15 tutorial: sprint caçando um rival, pausa sem tapar, dicas mais longas';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -2422,12 +2425,12 @@ function somTick(){if(!AC)return;const t=AC.currentTime,kmh=S.v*3.6,on=P.som>.5,
   RESP.fl.frequency.setTargetAtTime(ex>.05?600+500*ex:ci>0?1300:700,t,.04);RESP.g.gain.setTargetAtTime(Math.max(a*P.resp*.32*env,ex*ex*(S.expA||.5)*P.expira*.5),t,.03)}
  if(LP.caminhao){const c=EV&&EV.cam,d=c&&cor?Math.abs(CAMV.bx+(c.d-S.x)*CAMV.sk+c.tw/2-CAMV.bx):1e9;LP.caminhao.g.gain.setTargetAtTime(clamp(1-d/(W*.9),0,1)*.7,t,.2)}}
 const pausaEl=document.getElementById('pausa');
-function abrePausa(t='PAUSA',sub=''){if(typeof contaPara==='function')contaPara();pausado=true;document.getElementById('pTit').textContent=t;document.getElementById('pSub').textContent=sub;
+function abrePausa(t='PAUSA',sub=''){if(typeof contaPara==='function')contaPara();pausado=true;document.body.classList.add('pausa');document.getElementById('pTit').textContent=t;document.getElementById('pSub').textContent=sub;
  document.getElementById('continuar').hidden=S.fim;document.getElementById('encerrar').hidden=S.fim;pausaEl.hidden=false;dedos.clear();teclado=false;atualizaHold()}
 // 16/12 (dono): CONTINUAR no meio da pedalada = 3, 2, 1 antes de andar (o dedo na tela não conta até o fim). Reiniciar/LAB voltam na hora.
 let CONTA=null;const contaEl=document.getElementById('conta');
 function contaPara(){if(CONTA){CONTA.forEach(clearTimeout);CONTA=null}contaEl.hidden=true}
-function fechaPausa(conta){pausaEl.hidden=true;contaPara();
+function fechaPausa(conta){pausaEl.hidden=true;contaPara();document.body.classList.remove('pausa');
  if(conta!==true||MODO==='abertura'||S.fim){pausado=false;ult=performance.now();return}
  const n=(k)=>{contaEl.hidden=false;contaEl.textContent=k;contaEl.classList.remove('pula');void contaEl.offsetWidth;contaEl.classList.add('pula');somUi('tic');vibra(10)};
  CONTA=[0,1000,2000].map((d,i)=>setTimeout(()=>n(3-i),d));
@@ -2515,7 +2518,7 @@ btCheia.onclick=telaCheia;
 const inicioEl=document.getElementById('inicio'),centralEl=document.getElementById('central');
 function mostraInicio(v){inicioEl.classList.toggle('fora',!v);inicioEl.querySelectorAll('button').forEach(b=>b.disabled=!v)}
 function novaDemo(intro){MODO='abertura';DESCE=true;EV=null;NPCS=[];reiniciar();S.v=11.5;INTRO.t=intro?0:INTRO.dur;INTRO.botoes=false;mostraInicio(false);
- document.getElementById('fim').hidden=true;pausaEl.hidden=true;pausado=false;ult=performance.now();if(typeof tutSai==='function')tutSai(false);if(typeof fimPara==='function')fimPara()}
+ document.getElementById('fim').hidden=true;pausaEl.hidden=true;pausado=false;document.body.classList.remove('pausa');if(typeof contaPara==='function')contaPara();ult=performance.now();if(typeof tutSai==='function')tutSai(false);if(typeof fimPara==='function')fimPara()}
 function bolsoInicial(modo,esc){const o=esc?bolsoDe(esc):LAB()?{agua:P.aguaQ,iso:P.isoQ,banana:P.bananaQ,gel:P.gelQ,azul:1}:
  (()=>{const I=CS.inv,b=ECO.bolso;return{agua:b.agua,iso:I.iso>0?b.iso:0,banana:Math.min(I.banana,b.banana),gel:Math.min(I.gel,b.gel),azul:Math.min(I.azul,b.azul)}})();
  if(modo==='corrida')for(const k in o)if(!ECO.prova.itensCorrida.includes(k))o[k]=0;   // corrida oficial: só água, isotônico e gel
@@ -2707,8 +2710,8 @@ function renderCentral(){gmGrana();if(abaAtual!=='garagem')GAR_PROVA={};if(abaAt
    <button class="lp" data-modo="livre" data-escolhe="1" type="button">ESCOLHER O BOLSO</button></div></div>`);
   if(PORTA==='rachao'){const A=ECO.prova.aposta.op,RC=ECO.prova.rcat;if(!A.includes(CS.aposta))CS.aposta=A[0];if(!RC[CS.rachaoCat])CS.rachaoCat='reg';
   if(!ECO.prova.km.includes(CS.rachaoKm))CS.rachaoKm=30;const C=RC[CS.rachaoCat],semG=C.ap&&!LAB()&&CS.moedas<CS.aposta;
-  const RTXT={fds:'Rivais um pouco mais fracos que você · tudo liberado',reg:'Rivais do seu nível · tudo liberado: até 3 itens, gel azul e vácuo de caminhão',aberto:'Qualquer um: sempre 2–3 bem fortes, às vezes complô · tudo liberado'};
-  h.push(`<div class="card larga"><div class="rCats">${Object.keys(RC).map(k=>`<button class="rCat" data-rcat="${k}" type="button" aria-pressed="${CS.rachaoCat===k}">
+  const RTXT={fds:'Rivais um pouco mais fracos que você',reg:'Rivais do seu nível',aberto:'Qualquer um: sempre 2–3 bem fortes, às vezes complô'};
+  h.push(`<div class="card larga"><p style="font-size:12.5px">Corrida clandestina: vale tudo para todo mundo — itens, gel azul e vácuo de caminhão. A categoria só muda quem aparece e se tem aposta.</p><div class="rCats">${Object.keys(RC).map(k=>`<button class="rCat" data-rcat="${k}" type="button" aria-pressed="${CS.rachaoCat===k}">
     <b>${RC[k].n}${RC[k].ap?'<i class="moeda"></i>':''}</b><small>${RTXT[k]}</small><em>${RC[k].ap?'APOSTA · 1º 5× · 2º 2× · 3º DEVOLVE':'SÓ XP'}</em></button>`).join('')}</div>
    <div class="rVai"><div class="grp"><span>DISTÂNCIA</span>${ECO.prova.km.map(k=>`<button class="chip" data-rkm="${k}" type="button" aria-pressed="${CS.rachaoKm===k}">${k} km</button>`).join('')}</div>
     ${C.ap?`<div class="grp"><span>APOSTA</span>${A.map(a=>`<button class="chip" data-ap="${a}" type="button" aria-pressed="${CS.aposta===a}"><i class="moeda"></i>${a}</button>`).join('')}</div>`:''}
@@ -3049,7 +3052,7 @@ const TUT_P=[
   vigia:()=>{if(!NPCS.some(n=>n.tut&&n.x>S.x)){TUT.re=(TUT.re||0)+1;if(TUT.re>90){TUT.re=0;NPCS=NPCS.filter(n=>!n.tut);tutPelotao()}}else TUT.re=0},depois:'Sentiu? Lá dentro dá para ir rápido gastando pouco.'},
  {k:'torcedor',prep:()=>{EV.torcs.push({d:tutFrente()+60,ok:false,fase:0})},quando:()=>{const r=TUT_R.torc();return!!r&&r.x<W*.66},alvo:TUT_R.torc,tit:'Torcedor',txt:'Passe perto e ele te dá <em>água</em>. Se a garrafa estiver cheia, você bebe na hora.'},
  {k:'torcedor2',solto:1,quando:()=>TUT.dt>.2,tit:'Torcedor',txt:'Passe pelo torcedor.',feito:()=>!!TUT.torcOk,limite:30},
- {k:'agua',quando:()=>TUT.dt>1.5,pula:()=>!botItens.length,alvo:TUT_R.item,dedo:'toca',tit:'Itens',txt:'Água, banana e gel tiram cansaço e devolvem stamina. <em>Toque na água</em> para dar um gole.',feito:()=>TUT.usou,depois:'Cada item tem uma recarga antes de usar de novo.'},
+ {k:'agua',quando:()=>TUT.dt>1.5,pula:()=>!botItens.length,alvo:TUT_R.item,dedo:'toca',tit:'Itens',txt:'Água, banana e gel tiram cansaço e devolvem stamina. <em>Toque na água</em> para dar um gole.',feito:()=>TUT.usou,limite:25,depois:'Cada item tem uma recarga antes de usar de novo.'},
  {k:'caminhao',quando:()=>{if(TUT.dt>4)tutCam();const c=EV.cam;return!!c&&c.tipo==='caminhao'&&(c.fase==='segue'||c.fase==='joga')&&tutX(c.d)<W*.7},alvo:TUT_R.cam,tit:'Caminhão de banana',
   txt:'Fique colado atrás dele até a barrinha encher: o macaco joga uma <em>banana</em> pra você. E o vácuo dele é dos bons.'},
  {k:'caminhao2',solto:1,quando:()=>TUT.dt>.2,tit:'Caminhão',txt:'Cole atrás do caminhão até a barrinha encher.',feito:()=>!!TUT.pegouBan,limite:90,
@@ -3062,9 +3065,16 @@ const TUT_P=[
   txt:'Esse é o desenho dos <em>próximos 10 km</em>. A bolinha é você. Vem aí uma <em>subida</em>: chegue nela com stamina sobrando.'},
  {k:'subida',quando:()=>rampa(S.x)>=3,alvo:TUT_R.rampa,tit:'Subida',
   txt:'O número no canto é a <em>rampa</em>. Aqui o peso conta: dose a força para não torrar a stamina.'},
- {k:'sprint',quando:()=>TUT.dt>3&&rampa(S.x)<2&&barra()>=Math.min(60,S.teto*.8)&&!S.hold,alvo:TUT_R.raio,dedo:'segura',tit:'Sprint',
-  txt:'Com a barra cheia, <em>segure direto</em> e não solte: a força vai até o topo. Custa caro: use para pegar uma roda ou no final. Tente agora.',feito:()=>S.hold},
- {k:'sprint2',solto:1,quando:()=>true,tit:'Sprint',txt:'Não solte. Segure até o topo.',feito:()=>S.pw>=Math.min(FTPv()*2.5,B().pMax*.8),limite:16,depois:'BRUUUM. Viu o quanto gasta? Soltou, a força cai.'}];
+ // 16/12 (dono): o sprint vem de um rival que passa voando — você segura direto e caça a roda dele
+ {k:'sprint',vigia:()=>{if(!TUT.sprN&&TUT.dt>3&&rampa(S.x)<2&&barra()>=Math.min(60,S.teto*.8)){const L=LB(),n=npcNovo({x:S.x-L*4,v:S.v+5,ftp:FTPv()*1.4,pace:1.1,papel:'livre',lane:.34});n.tutSpr=1;NPCS.push(n);TUT.sprN=n}},
+  quando:()=>!!TUT.sprN&&TUT.sprN.x>S.x+LB()*1.2&&!S.hold,alvo:TUT_R.raio,dedo:'segura',tit:'Sprint',
+  txt:'Esse aí passou <em>voando</em>! Com a barra cheia, <em>segure direto</em> e não solte: a força vai até o topo. Cole na roda dele.',feito:()=>S.hold},
+ {k:'sprint2',solto:1,quando:()=>true,tit:'Sprint',txt:'Não solte! Cole na roda dele.',feito:()=>{const n=TUT.sprN;if(!n)return false;const g=(n.x-S.x)/LB();if(g>2.5)TUT.sprLonge=1;return!!TUT.sprLonge&&g>0&&g<1.5},
+  limite:25,depois:'BRUUUM! Pegou a roda. Viu o quanto gasta? Soltou, a força cai.'}];
+{const _np=npcPasso;npcPasso=function(n,dt){_np(n,dt);if(!n.tutSpr)return;const kk=TUT&&TUT_P[TUT.i]&&TUT_P[TUT.i].k;
+ if(kk!=='sprint'&&kk!=='sprint2'){n.tutSpr=0;return}
+ const g=(n.x-S.x)/LB(),vt=kk==='sprint'?(g<1.2?S.v+5:S.v+.3):Math.max(8.5,12.5-.3*TUT.real);   // passa, espera um pouco à frente; no sprint abre e depois cansa
+ n.v+=(vt-n.v)*Math.min(1,dt*2)}}
 {const _u=usar;usar=function(id){const a=S.it&&S.it[id];_u(id);if(TUT&&S.it&&S.it[id]!==a)TUT.usou=true}}
 function tutLiga(){TUT={i:0,at:null,prep:{},real:0,dt:0,usou:false,hintT:0,tUlt:S.t,fim:false};tutEl.hidden=false;tutEsconde();
  if(EV){EV.proxCam=EV.furgaoX=EV.proxTorc=EV.proxEnc=1e12}   // nada aleatório: o tutorial chama cada coisa na hora dela
@@ -3074,7 +3084,7 @@ function tutSai(){if(!TUT)return;TUT=null;tutEsconde();tutEl.hidden=true;
  if(MODO==='livre'&&EV&&!S.fim){const C=ECO.caminhao;EV.proxCam=S.x+mr(C.prim[0],C.prim[1])*1000;EV.furgaoX=S.x+mr(20,40)*1000;EV.proxTorc=S.x+mr(3,5)*1000;EV.proxEnc=S.x+mr(NPCK.livre.prim[0],NPCK.livre.prim[1])*1000;
   terrenoTroca(tutFrente()+200,null,true)}}
 function tutCaixa(html,dica){tutBox.innerHTML=html;tutBox.classList.toggle('dica',!!dica);tutBox.classList.remove('off','novo');void tutBox.offsetWidth;tutBox.classList.add('novo')}
-function tutDica(txt,seg=2.6){tutLuz.classList.add('off');tutDedo.className='off';tutEl.classList.remove('toca');tutCaixa(`<b>${txt}</b>`,true);
+function tutDica(txt,seg=2.6){seg=Math.max(seg,1.4+String(txt).replace(/<[^>]+>/g,'').length/15);tutLuz.classList.add('off');tutDedo.className='off';tutEl.classList.remove('toca');tutCaixa(`<b>${txt}</b>`,true);
  tutPulaEl.classList.remove('esconde');tutLivre(tutBox.offsetWidth||300,tutBox.offsetHeight||60,null);TUT.hintT=seg}
 // 06/12 (dono): a caixa não pode cobrir o HUD (ficava em cima da altimetria / do %). Testa lugares e fica no que não cobre nada.
 const tutPulaEl=document.getElementById('tutPula');
@@ -3104,7 +3114,7 @@ function tutAbre(p){const modo=p.feito||p.conta?'acao':'toque';TUT.at=Object.ass
 function tutFim(){const A=TUT&&TUT.at;if(!A)return;TUT.at=null;TUT.i++;TUT.tUlt=S.t;TUT.real=0;somUi('tic');if(A.depois)tutDica(A.depois);else tutEsconde()}
 addEventListener('keydown',e=>{if(TUT&&TUT.at&&TUT.at.modo==='toque'&&e.code==='Enter'){const bt=tutBox.querySelector('.ok button');if(bt&&!bt.disabled)tutFim()}});
 document.getElementById('tutPula').onclick=()=>{CS.tut=1;csSalvar();tutSai()};
-function tutTick(dt){if(!TUT)return;if(MODO!=='livre'||S.fim)return;
+function tutTick(dt){if(!TUT)return;if(MODO!=='livre'||S.fim)return;if(pausado)return;   // 16/12: pausado não conta tempo (o sprint estourava o limite)
  TUT.real+=dt;TUT.dt=S.t-TUT.tUlt;
  if(TUT.hintT>0){TUT.hintT-=dt;if(TUT.hintT<=0&&!TUT.at){tutEsconde();if(TUT.fim){tutSai();return}}}
  if(pausado||TUT.fim)return;
@@ -3117,10 +3127,10 @@ function tutTick(dt){if(!TUT)return;if(MODO!=='livre'||S.fim)return;
  const p=TUT_P[TUT.i];
  if(!p&&TUT.hintT>.8)return;   // 12/12: deixa ler o último "depois" (o BRUUUM sumia na hora)
  if(!p){CS.tut=1;csSalvar();TUT.fim=true;tutDica('Pronto. Dica: no pelotão, fique na roda: a barra volta mais rápido.',5);return}
+ if(TUT.hintT>.8)return;   // deixa ler o "depois" antes do próximo (16/12: e só depois prepara o próximo — o torcedor passava enquanto você lia)
  if(!TUT.prep[p.k]){TUT.prep[p.k]=1;if(p.prep)p.prep()}
  if(p.vigia)p.vigia();
  if(p.pula&&p.pula()){TUT.i++;return}
- if(TUT.hintT>.8)return;   // deixa ler o "depois" antes do próximo
  if(p.quando())tutAbre(p)}
 let ult=performance.now();
 tam();novaDemo(true);montaPainel();cqChecar(true);
