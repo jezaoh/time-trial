@@ -832,7 +832,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='16/12/2026 00:15 tutorial: sprint caçando um rival, pausa sem tapar, dicas mais longas';
+const VERSAO='16/12/2026 00:23 tutorial: sprint espera 1,5 s antes de aceitar o toque';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -3052,7 +3052,7 @@ const TUT_P=[
   vigia:()=>{if(!NPCS.some(n=>n.tut&&n.x>S.x)){TUT.re=(TUT.re||0)+1;if(TUT.re>90){TUT.re=0;NPCS=NPCS.filter(n=>!n.tut);tutPelotao()}}else TUT.re=0},depois:'Sentiu? Lá dentro dá para ir rápido gastando pouco.'},
  {k:'torcedor',prep:()=>{EV.torcs.push({d:tutFrente()+60,ok:false,fase:0})},quando:()=>{const r=TUT_R.torc();return!!r&&r.x<W*.66},alvo:TUT_R.torc,tit:'Torcedor',txt:'Passe perto e ele te dá <em>água</em>. Se a garrafa estiver cheia, você bebe na hora.'},
  {k:'torcedor2',solto:1,quando:()=>TUT.dt>.2,tit:'Torcedor',txt:'Passe pelo torcedor.',feito:()=>!!TUT.torcOk,limite:30},
- {k:'agua',quando:()=>TUT.dt>1.5,pula:()=>!botItens.length,alvo:TUT_R.item,dedo:'toca',tit:'Itens',txt:'Água, banana e gel tiram cansaço e devolvem stamina. <em>Toque na água</em> para dar um gole.',feito:()=>TUT.usou,limite:25,depois:'Cada item tem uma recarga antes de usar de novo.'},
+ {k:'agua',quando:()=>TUT.dt>1.5&&cdResta('agua')<=0,pula:()=>!botItens.length,alvo:TUT_R.item,dedo:'toca',tit:'Itens',txt:'Água, banana e gel tiram cansaço e devolvem stamina. <em>Toque na água</em> para dar um gole.',feito:()=>TUT.usou,limite:25,depois:'Cada item tem uma recarga antes de usar de novo.'},
  {k:'caminhao',quando:()=>{if(TUT.dt>4)tutCam();const c=EV.cam;return!!c&&c.tipo==='caminhao'&&(c.fase==='segue'||c.fase==='joga')&&tutX(c.d)<W*.7},alvo:TUT_R.cam,tit:'Caminhão de banana',
   txt:'Fique colado atrás dele até a barrinha encher: o macaco joga uma <em>banana</em> pra você. E o vácuo dele é dos bons.'},
  {k:'caminhao2',solto:1,quando:()=>TUT.dt>.2,tit:'Caminhão',txt:'Cole atrás do caminhão até a barrinha encher.',feito:()=>!!TUT.pegouBan,limite:90,
@@ -3067,7 +3067,7 @@ const TUT_P=[
   txt:'O número no canto é a <em>rampa</em>. Aqui o peso conta: dose a força para não torrar a stamina.'},
  // 16/12 (dono): o sprint vem de um rival que passa voando — você segura direto e caça a roda dele
  {k:'sprint',vigia:()=>{if(!TUT.sprN&&TUT.dt>3&&rampa(S.x)<2&&barra()>=Math.min(60,S.teto*.8)){const L=LB(),n=npcNovo({x:S.x-L*4,v:S.v+5,ftp:FTPv()*1.4,pace:1.1,papel:'livre',lane:.34});n.tutSpr=1;NPCS.push(n);TUT.sprN=n}},
-  quando:()=>!!TUT.sprN&&TUT.sprN.x>S.x+LB()*1.2&&!S.hold,alvo:TUT_R.raio,dedo:'segura',tit:'Sprint',
+  quando:()=>!!TUT.sprN&&TUT.sprN.x>S.x+LB()*1.2&&!S.hold,alvo:TUT_R.raio,dedo:'segura',tit:'Sprint',ler:1.5,
   txt:'Esse aí passou <em>voando</em>! Com a barra cheia, <em>segure direto</em> e não solte: a força vai até o topo. Cole na roda dele.',feito:()=>S.hold},
  {k:'sprint2',solto:1,quando:()=>true,tit:'Sprint',txt:'Não solte! Cole na roda dele.',feito:()=>{const n=TUT.sprN;if(!n)return false;const g=(n.x-S.x)/LB();if(g>2.5)TUT.sprLonge=1;return!!TUT.sprLonge&&g>0&&g<1.5},
   limite:25,depois:'BRUUUM! Pegou a roda. Viu o quanto gasta? Soltou, a força cai.'}];
@@ -3120,6 +3120,7 @@ function tutTick(dt){if(!TUT)return;if(MODO!=='livre'||S.fim)return;if(pausado)r
  if(pausado||TUT.fim)return;
  const A=TUT.at;
  if(A){tutPos(A.alvo&&A.alvo(),A);if(A.vigia)A.vigia();if(A.modo!=='acao')return;
+  if(A.ler&&TUT.real<A.ler){if(S.hold)A.soltar=true;return}   // 16/12 (dono): quem vinha apertando e soltando fechava a caixa sem ler — os primeiros segundos não contam
   if(A.soltar){if(!S.hold)A.soltar=false;return}
   if(A.conta){if(A.conta())A.cnt+=dt;const b=tutBox.querySelector('.meta i');if(b)b.style.width=clamp(A.cnt/A.meta*100,0,100)+'%'}
   const ok=A.conta?A.cnt>=A.meta:A.feito&&TUT.real>.35&&A.feito();
