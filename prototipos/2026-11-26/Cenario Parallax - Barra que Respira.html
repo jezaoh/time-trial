@@ -540,7 +540,7 @@ const I18N={
  'Só você e o relógio.':'Just you and the clock.',
  'Sem recorde ainda':'No record yet',
  'Aposte e dispute':'Bet and race','Escolha e dispute':'Pick and race','ARRASTE PARA VER MAIS':'SCROLL FOR MORE','DISTÂNCIA':'DISTANCE','APOSTA':'BET','ETAPAS':'STAGES','MODO · MOEDAS E XP':'MODE · COINS AND XP','MODO · CONTRA O RELÓGIO · SÓ XP':'MODE · AGAINST THE CLOCK · XP ONLY',
- 'Rivais mais fracos que você':'Rivals weaker than you','sem doping':'no doping','Rivais do seu nível':'Rivals at your level','doping liberado':'doping allowed','Qualquer um: sempre 2–3 bem fortes, às vezes complô':'Anyone: always 2–3 very strong, sometimes a team plot',
+ 'Rivais mais fracos que você':'Rivals weaker than you','levam menos itens':'carry fewer items','Rivais do seu nível':'Rivals at your level','tudo liberado: até 3 itens, gel azul e vácuo de caminhão':'anything goes: up to 3 items, blue gel and truck draft','tudo liberado':'anything goes','Qualquer um: sempre 2–3 bem fortes, às vezes complô':'Anyone: always 2–3 very strong, sometimes a team plot',
  'APOSTA · 1º 5× · 2º 2× · 3º DEVOLVE':'BET · 1ST 5× · 2ND 2× · 3RD REFUND','14 rivais':'14 rivals',
  'Caminhão de banana, furgão do gel, torcedor com água e moedas na pista. Sair com o bolso vazio = o que pegar na estrada fica no seu estoque.':'Banana truck, gel van, fans with water and coins on the road. Leave with an empty pocket = what you pick up goes to your stock.','3 categorias. Só o Aberto vale moedas.':'3 categories. Only the Open pays coins.',
  '14 rivais. Só o Aberto vale moedas.':'14 rivals. Only the Open pays coins.','SÓ XP':'XP ONLY','só XP':'XP only','FIM DE SEMANA':'WEEKEND','REGULARES':'REGULARS','ABERTO':'OPEN','complô':'team plot','Categoria':'Category',
@@ -829,7 +829,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='15/12/2026 23:36 telas da Central cabendo na tela + contador 3-2-1 na pausa';
+const VERSAO='15/12/2026 23:37 Rachão: texto tudo liberado (itens, gel azul, vácuo de caminhão)';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -2706,7 +2706,7 @@ function renderCentral(){gmGrana();if(abaAtual!=='garagem')GAR_PROVA={};if(abaAt
    <button class="lp" data-modo="livre" data-escolhe="1" type="button">ESCOLHER O BOLSO</button></div></div>`);
   if(PORTA==='rachao'){const A=ECO.prova.aposta.op,RC=ECO.prova.rcat;if(!A.includes(CS.aposta))CS.aposta=A[0];if(!RC[CS.rachaoCat])CS.rachaoCat='reg';
   if(!ECO.prova.km.includes(CS.rachaoKm))CS.rachaoKm=30;const C=RC[CS.rachaoCat],semG=C.ap&&!LAB()&&CS.moedas<CS.aposta;
-  const RTXT={fds:'Rivais mais fracos que você · sem doping',reg:'Rivais do seu nível · doping liberado',aberto:'Qualquer um: sempre 2–3 bem fortes, às vezes complô'};
+  const RTXT={fds:'Rivais mais fracos que você · levam menos itens',reg:'Rivais do seu nível · tudo liberado: até 3 itens, gel azul e vácuo de caminhão',aberto:'Qualquer um: sempre 2–3 bem fortes, às vezes complô · tudo liberado'};
   h.push(`<div class="card larga"><div class="rCats">${Object.keys(RC).map(k=>`<button class="rCat" data-rcat="${k}" type="button" aria-pressed="${CS.rachaoCat===k}">
     <b>${RC[k].n}${RC[k].ap?'<i class="moeda"></i>':''}</b><small>${RTXT[k]}</small><em>${RC[k].ap?'APOSTA · 1º 5× · 2º 2× · 3º DEVOLVE':'SÓ XP'}</em></button>`).join('')}</div>
    <div class="rVai"><div class="grp"><span>DISTÂNCIA</span>${ECO.prova.km.map(k=>`<button class="chip" data-rkm="${k}" type="button" aria-pressed="${CS.rachaoKm===k}">${k} km</button>`).join('')}</div>
