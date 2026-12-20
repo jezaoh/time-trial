@@ -341,7 +341,7 @@ body.gm #central footer.gm-so{display:flex}
 .modoL{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}.modoL>div{flex:1 1 260px;display:flex;flex-direction:column;gap:6px}
 .modoL>.lp{margin-left:auto}
 /* Rachão: categorias lado a lado + linha de largada */
-.rCats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rCats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .rCat{border:0;cursor:pointer;text-align:left;color:var(--fg);padding:10px 12px;display:flex;flex-direction:column;gap:3px;background:#33404f;
  clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);transition:transform .15s,background .2s}
 .rCat b{font:italic 900 15px system-ui,sans-serif;letter-spacing:.04em;display:flex;gap:6px;align-items:center}.rCat b .moeda{width:15px;height:15px}
@@ -545,8 +545,8 @@ const I18N={
  'Esse aí passou <em>voando</em>! Com a barra cheia, <em>segure direto</em> e não solte: a força vai até o topo. Cole na roda dele.':'That one just <em>flew</em> past! With a full bar, <em>hold straight</em> and don\'t let go: power climbs to the top. Get on his wheel.',
  'Não solte! Cole na roda dele.':'Don\'t let go! Get on his wheel.','BRUUUM! Pegou a roda. Viu o quanto gasta? Soltou, a força cai.':'VROOOM! You caught the wheel. See how much it costs? Let go and your power drops.','Rivais do seu nível':'Rivals at your level','tudo liberado: até 3 itens, gel azul e vácuo de caminhão':'anything goes: up to 3 items, blue gel and truck draft','tudo liberado':'anything goes','Qualquer um: sempre 2–3 bem fortes, às vezes complô':'Anyone: always 2–3 very strong, sometimes a team plot',
  'APOSTA · 1º 5× · 2º 2× · 3º DEVOLVE':'BET · 1ST 5× · 2ND 2× · 3RD REFUND','14 rivais':'14 rivals',
- 'Caminhão de banana, furgão do gel, torcedor com água e moedas na pista. Sair com o bolso vazio = o que pegar na estrada fica no seu estoque.':'Banana truck, gel van, fans with water and coins on the road. Leave with an empty pocket = what you pick up goes to your stock.','3 categorias. Só o Aberto vale moedas.':'3 categories. Only the Open pays coins.',
- '14 rivais. Só o Aberto vale moedas.':'14 rivals. Only the Open pays coins.','SÓ XP':'XP ONLY','só XP':'XP only','FIM DE SEMANA':'WEEKEND','REGULARES':'REGULARS','ABERTO':'OPEN','complô':'team plot','Categoria':'Category',
+ 'Caminhão de banana, furgão do gel, torcedor com água e moedas na pista. Sair com o bolso vazio = o que pegar na estrada fica no seu estoque.':'Banana truck, gel van, fans with water and coins on the road. Leave with an empty pocket = what you pick up goes to your stock.',
+ 'Rachão e Rachão com aposta. Os dois pagam moedas.':'Rachão and Rachão with a bet. Both pay coins.','A turma do fim de semana: rivais perto do seu nível':'The weekend crew: rivals close to your level','MOEDAS PELA COLOCAÇÃO':'COINS BY POSITION','MOEDAS + APOSTA':'COINS + BET','RACHÃO COM APOSTA':'RACHÃO WITH A BET','3º DEVOLVE':'3rd GETS IT BACK','Moedas da prova':'Race coins','quebrou':'cracked','abandonou':'quit','fugas':'breakaways','Fugas':'Breakaways','Fuga chegou':'Breakaway made it','Fuga pega':'Breakaway caught','SÓ XP':'XP ONLY','só XP':'XP only','FIM DE SEMANA':'WEEKEND','REGULARES':'REGULARS','ABERTO':'OPEN','complô':'team plot','Categoria':'Category',
  'Rivais mais fracos que você, sem doping. Vale só XP.':'Rivals weaker than you, no doping. XP only.','Rivais do seu nível, doping liberado. Vale só XP.':'Rivals at your level, doping allowed. XP only.',
  'Qualquer um aparece: sempre 2–3 bem fortes, às vezes um complô para um líder. Aposta: 1º leva 5×, 2º 2×, 3º devolve.':'Anyone can show up: always 2–3 very strong riders, sometimes a team working for a leader. Bet: 1st wins 5×, 2nd 2×, 3rd gets it back.',
  'PRÓXIMO':'NEXT',
@@ -771,7 +771,7 @@ const I18N_HTML={
  'Você volta ao <b class="ac">nível 1</b>, sem moedas, itens, peças da Garagem, conquistas, títulos, recordes e patente. <b>Não dá para desfazer.</b>':
   'You go back to <b class="ac">level 1</b>, with no coins, items, Garage items, achievements, titles, records or rank. <b>This can\'t be undone.</b>',
  '<b>TUTORIAL</b> Ele volta na próxima pedalada livre.':'<b>TUTORIAL</b> It comes back on your next Free Ride.',
- '<b>RACHÃO</b> Os rivais usam itens: guarde os seus para o final. No Aberto, fique no top 3 para não perder a aposta.':'<b>RACHÃO</b> Rivals use items: save yours for the end. In the Open, finish in the top 3 so you don\'t lose your bet.',
+ '<b>RACHÃO</b> Os rivais usam itens: guarde os seus para o final. Fique de olho nas fugas. Com aposta, fique no top 3 para não perder.':'<b>RACHÃO</b> Rivals use items: save yours for the end. Watch out for breakaways. With a bet, finish in the top 3 so you don\'t lose it.',
  '<b>CONTRARRELÓGIO</b> Só você e o relógio. Ritmo constante rende mais que sprint.':'<b>TIME TRIAL</b> Just you and the clock. A steady pace beats sprinting.',
  '<b>TOUR</b> Vale o tempo somado das 5 etapas. Quebrar custa caro na geral.':'<b>TOUR</b> Total time over 5 stages counts. Cracking costs you dearly in the overall.',
  '<b>LOJA</b> Banana e gel só saem do estoque quando você usa. O que pegar na estrada fica seu.':'<b>SHOP</b> Bananas and gels only leave your stock when you use them. Whatever you pick up on the road is yours.',
@@ -832,7 +832,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='16/12/2026 00:23 tutorial: sprint espera 1,5 s antes de aceitar o toque';
+const VERSAO='20/12/2026 15:02 rachão: 2 categorias, moedas, fuga, classificação completa, setinha';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -1083,8 +1083,10 @@ const ECO={xpKm:.6,xpVac:.5,xpRec:20,moedaKm:.35,moedaVac:.2,moedaRec:20,aband:.
   // f: força dos rivais × o seu FTP · dope: FTP ×NPCK.corr.dope (escondido) · xp: multiplicador do XP
   // 16/12 (dono): Rachão é tudo liberado em TODAS as categorias — bolso cheio (até 3 itens) e gel azul. O Fim de Semana é mais fácil só pela força (sem o ×1,2).
   // fortes: no Aberto sempre 2–3 bem fortes · complo: chance de 3–4 trabalharem para um líder (sprinter no plano, escalador na serra)
-  rcat:{fds:{n:'FIM DE SEMANA',f:[.88,1.05],dope:false,xp:.8},reg:{n:'REGULARES',f:[.9,1.1],dope:true,xp:1},
-   aberto:{n:'ABERTO',f:[.7,1.4],dope:true,xp:1.2,ap:true,fortes:[2,3],forteF:[1.2,1.5],complo:.4,greg:[3,4],serra:23}},
+  // 20/12 (dono): só 2 categorias — RACHÃO (turma do fim de semana) e RACHÃO COM APOSTA (saiu o Regulares e o ×1,2 escondido).
+  // azulP: chance de cada rival ter gel azul (sorteio, como o bolso: npcBolsoSorteio)
+  rcat:{fds:{n:'RACHÃO',f:[.88,1.05],xp:.8,azulP:.1},
+   aberto:{n:'RACHÃO COM APOSTA',f:[.7,1.4],xp:1.2,azulP:.3,ap:true,fortes:[2,3],forteF:[1.2,1.5],complo:.4,greg:[3,4],serra:23}},
   // XP do Rachão = km × colocação × categoria (+ recorde): 1º ×2 · 2º ×1,7 · 3º ×1,5 · 4–5 ×1,25 · 6–10 ×1 · 11–15 ×0,8
   rxpPos:[2,1.7,1.5,1.25,1.25,1,1,1,1,1,.8,.8,.8,.8,.8],itensCorrida:['agua','iso','gel']},
  patentes:[{n:'INICIANTE',km:30,forca:190},{n:'INTERMEDIÁRIO',km:30,forca:205},{n:'ESPORTE',km:50,forca:220},{n:'ELITE',km:50,forca:235},
@@ -1109,7 +1111,7 @@ const ATR=[{k:'motor',n:'MOTOR',d:'+4 W de FTP por ponto (cada nível do ciclist
  {k:'escalada',n:'ESCALADA',d:'−1 kg por ponto: sobe melhor.'},
  {k:'sprint',n:'SPRINT',d:'+40 W de pico por ponto.'}];
 function csNovo(){return{v:1,nivel:1,xp:0,pontos:1,moedas:0,inv:{banana:0,gel:0,iso:0,azul:0},sk:{motor:0,folego:0,recup:0,escalada:0,sprint:0},
- recLivre:0,livres:0,kmTotal:0,cq:{},conq:{},camp:null,etapas:0,gar:{tem:{},uso:{}},nome:'',pat:0,rec:{},melhorPos:{},treinos:0,corridas:0,vitorias:0,aposta:100,rachaoKm:30,rachaoCat:'reg',titulo:'',bolso:null,crKm:50,crRec:{},crs:0,dias:{ult:'',seq:0,max:0,dom:{}},hist:[],tut:0,dicas:{},meta:null}}
+ recLivre:0,livres:0,kmTotal:0,cq:{},conq:{},camp:null,etapas:0,gar:{tem:{},uso:{}},nome:'',pat:0,rec:{},melhorPos:{},treinos:0,corridas:0,vitorias:0,aposta:100,rachaoKm:30,rachaoCat:'fds',titulo:'',bolso:null,crKm:50,crRec:{},crs:0,dias:{ult:'',seq:0,max:0,dom:{}},hist:[],tut:0,dicas:{},meta:null}}
 // campos novos entram com o padrão de csNovo (saves antigos continuam valendo)
 function csLer(){const n=csNovo();try{const j=JSON.parse(localStorage.getItem(SAVE)||'null');
  if(j&&j.v===1){Object.assign(n,j);n.inv=Object.assign(csNovo().inv,j.inv);n.gar=Object.assign({tem:{},uso:{}},j.gar);n.cq=n.cq||{};n.conq=n.conq||{};n.sk=Object.assign(csNovo().sk,j.sk);n.rec=n.rec||{};n.melhorPos=n.melhorPos||{};n.dias=Object.assign(csNovo().dias,j.dias);n.dias.dom=n.dias.dom||{};n.hist=Array.isArray(j.hist)?j.hist:[];n.dicas=n.dicas||{};
@@ -1681,6 +1683,7 @@ function desenha(dt){
  if(MODO==='crono'&&FANT)desenhaNPC(FANT,sk,bx,yT,RT,cw,s);   // 13/12: fantasma do recorde
  ox.save();ox.translate(bx,yc);ox.rotate(ang);desenhaCiclista(s,dt,u);ox.restore();
  for(const n of ord)if(n.lane>P.faixa)desenhaNPC(n,sk,bx,yT,RT,cw,s);
+ setinha(bx,yc,s);
  desenhaVeiculo(sk,bx,yT,RT,cw,yc);
  ox.restore();
  if(ok(FRENTE.img))camadaTile(FRENTE,s,H+6*s-IH*s+camY*1.1);                             // vegetação desfocada da frente
@@ -1704,6 +1707,13 @@ function desenha(dt){
   gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,'+clamp(tunel,0,.92)+')');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H)}
  hud(u);
 }
+// 20/12 (dono): setinha amarela em cima de você quando tem 3+ ciclistas por perto (achar-se no pelotão)
+function setinha(bx,yc,s){if(MODO!=='rachao'&&MODO!=='corrida')return;const L=LB();let k=0;
+ for(const n of NPCS)if(!n.fora&&n.fim==null&&Math.abs(n.x-S.x)<3*L)k++;
+ S.setA=clamp((S.setA||0)+(k>=3?.05:-.05),0,1);if(S.setA<=0)return;
+ const h=PE*s*P.tam,w=Math.max(8,h*.28),y=yc-h*1.12-w*.4+Math.sin(performance.now()/180)*w*.25;
+ ox.save();ox.globalAlpha=S.setA;ox.fillStyle='#f5c518';ox.strokeStyle='#15181d';ox.lineWidth=Math.max(2,w*.18);ox.lineJoin='round';
+ ox.beginPath();ox.moveTo(bx-w,y-w*1.1);ox.lineTo(bx+w,y-w*1.1);ox.lineTo(bx,y);ox.closePath();ox.stroke();ox.fill();ox.restore()}
 function desenhaCiclista(s,dt,u){
  const k=s*P.tam,w=FW*k,h=FH*k,kmh=S.v*3.6;
  // 02/12 (dono): sem a poeira atrás da roda
@@ -1740,7 +1750,14 @@ const NPCK={vacMax:.4,                                  // vácuo atrás de um c
  caca:{min:6,max:150,base:.95,porGente:.06,teto:1.6},   // 02/12: pelotão caça quem fugiu: quem puxa vai a FTP×(base + porGente×tamanho do grupo); o custo é dividido (revezamento)
  livre:{prim:[1.5,3],prox:[4,7],max:9,passeio:.4,cansKm:[20,80],cansP:[.1,.35]},   // Pedal Livre: encontros (FIS do antigo)
  corr:{n:14,dope:1.2,oficial:1.05,   // Corrida: pelotão um pouco acima da força da patente (robô a 90–95% ficava em 1º–2º)
-  itens:3,azulFad:76,ataqueP:.06,sprintKm:.8}};
+  itens:3,azulFad:76,ataqueP:.06,sprintKm:.8},
+ // 20/12 (dono): fuga no Rachão. n30/n50/n80: quantas fugas (mín–máx) · km: onde (fração da prova) · qtd: chance de 1 / de 2 (senão 3)
+ // atq: ataques soltos no Rachão × (a fuga entra no lugar deles; sem isso o pelotão virava grupinhos de 1–2)
+ // f: força da fuga × FTP · salto: segundos de prova do ataque inicial · pego: a menos de N bikes de 2+ do pelotão = pego
+ // dosa: ritmo dos rivais nas provas de 50 / 80+ km (× o ritmo de cruzeiro) · senta: força de quem esgotou a reserva na fuga
+ // caca: pelotão atrás de uma fuga, pela diferença em segundos [s, força 0–1]; final: últimos km = caça total
+ fuga:{n30:[0,1],n50:[1,2],n80:[2,3],km:[.12,.7],qtd:[.4,.67],f:[1.06,1.15],salto:[10,20],resMin:50,fadMax:60,atq:.15,pego:1.2,
+  caca:[[20,0],[40,.35],[60,.7]],final:10,senta:.75,dosa:[.97,.93],ponte:1,ponteMax:40,bolso:[.35,.4]}};
 const KITS=['#d8323c','#1f6fe0','#20a050','#f08a1c','#7a3cc8','#15181d','#f2d230','#e0457b','#18b3c4','#f4f6f8','#8a1c2c','#2d4d8a'];
 const PELES=['#f3cfa6','#e2ad7e','#c68642','#9b6338','#6b4226'];
 const QUADROS=['#eef1f4','#15181d','#d8323c','#1f6fe0','#f2d230','#20a050','#f08a1c'];
@@ -1812,12 +1829,22 @@ function npcPasso(n,dt){const dtp=dt*P.ts,g=rampa(n.x),L=LB(),corr=MODO==='racha
  if(n.quebrou){alvo=teto=n.ftp*.5}
  else{
   // seguir a roda: alcançar quem está até ~6 bikes à frente (ritmo de quem está na frente, fechando o buraco)
-  const quer=corr||n.segue>0;
-  if(quer&&f.n&&f.g<6){const vT=f.n.v*(1+.06*clamp(f.g-1.1,-1,3));alvo=pNeed(vT,g,n.kg,n.cda,n.vac);teto=F*(corr?1.25:1.1)}
+  const quer=corr||n.segue>0,fugaF=MODO==='rachao'&&f.n&&f.n.fuga&&!n.fuga;   // 20/12: a roda de quem está na fuga não serve (o pelotão deixa ir)
+  if(fugaF)n.vac=0;   // não senta no vácuo da fuga: deixa abrir
+  if(quer&&f.n&&f.g<6&&!fugaF){const vT=f.n.v*(1+.06*clamp(f.g-1.1,-1,3));alvo=pNeed(vT,g,n.kg,n.cda,n.vac);teto=F*(corr?1.25:1.1)}
   // 02/12 (dono): pelotão busca. Quem está na frente de um grupo (sem roda até 6 bikes) e vê alguém fugido à frente puxa forte;
   // quanto maior o grupo, mais forte (revezamento) — os outros vêm na roda com o vácuo de grupo
-  if(corr&&!(quer&&f.n&&f.g<6)&&!n.quebrou){const K=NPCK.caca;let lid=-1e12;for(const o of NPCS)if(o!==n&&!o.fora&&o.fim==null&&!o.quebrou)lid=Math.max(lid,o.x);lid=Math.max(lid,S.x);
-   const gap=(lid-n.x)/L;if(gap>K.min&&gap<K.max){const k=grupoEm(n.x);if(k>=3){n.puxa=k;alvo=Math.max(alvo,F*Math.min(K.teto,K.base+K.porGente*k));teto=Math.max(teto,F*K.teto)}}}
+  if(corr&&!(quer&&f.n&&f.g<6&&!fugaF)&&!n.quebrou){const K=NPCK.caca;let lid=-1e12,lo=null;for(const o of NPCS)if(o!==n&&!o.fora&&o.fim==null&&!o.quebrou&&o.x>lid){lid=o.x;lo=o}if(S.x>lid){lid=S.x;lo=null}
+   const gap=(lid-n.x)/L;
+   if(lo&&!n.fuga&&MODO==='rachao'){const k=grupoEm(n.x),FG=NPCK.fuga;   // 20/12: no Rachão, atrás de um rival (fuga ou não), a força da caçada vem da diferença em segundos
+    if(gap>(lo.fuga?FG.pego:K.min)&&gap<K.max&&k>=(lo.fuga?2:3)){const gs=(lid-n.x)/Math.max(6,n.v),falta=S.x0+PROVA.km*1000-n.x;let c=1;
+     if(falta>FG.final*1000){c=0;for(const[t,v]of FG.caca)if(gs>=t)c=v;if(gs>=FG.caca[FG.caca.length-1][0]+20)c=1}
+     n.puxa=k;alvo=Math.max(alvo,F*(.9+(Math.min(K.teto,K.base+K.porGente*k)-.9)*c));teto=Math.max(teto,F*K.teto)}
+    else if(f.n&&!fugaF&&f.g>=6&&f.g<FG.ponteMax&&n.res>20&&n.fad<85){alvo=Math.max(alvo,F*FG.ponte);teto=Math.max(teto,F*1.1)}}   // 20/12: quem ficou sozinho volta para o grupo da frente (ponte)
+   else if(gap>K.min&&gap<K.max){const k=grupoEm(n.x);if(k>=3){n.puxa=k;alvo=Math.max(alvo,F*Math.min(K.teto,K.base+K.porGente*k));teto=Math.max(teto,F*K.teto)}}}
+  if(n.fuga){if(n.res<=0)n.senta=true;   // fuga: segura acima do FTP até a reserva acabar; depois "senta" (vai a ~85%) e espera o pelotão
+   const naRoda=f.n&&f.n.fuga&&f.g<3;   // na roda de outro da fuga: só segue (quem puxa é o da frente; senão os dois no vácuo voavam)
+   if(n.senta){alvo=Math.min(alvo,F*NPCK.fuga.senta);teto=F*.9}else if(!naRoda){alvo=Math.max(alvo,F*n.fuga);teto=Math.max(teto,F*1.25)}}else n.senta=false
   if(n.ataque>0){n.ataque-=dtp;alvo=Math.max(alvo,F*1.3);teto=F*1.4}
   // 16/12 (dono): complô no Rachão Aberto — gregário até 4 bikes à frente do líder puxa no FTP (o líder vem na roda); você fugiu do líder = eles caçam
   if(corr&&n.greg&&n.fad<85){const ld=n.greg;if(!ld.quebrou&&ld.fim==null){const d=(n.x-ld.x)/L;
@@ -1825,7 +1852,7 @@ function npcPasso(n,dt){const dtp=dt*P.ts,g=rampa(n.x),L=LB(),corr=MODO==='racha
    const fuga=(S.x-ld.x)/L;if(fuga>2&&fuga<NPCK.caca.max){alvo=Math.max(alvo,F*1.12);teto=Math.max(teto,F*1.3)}}}
   if(corr){const falta=S.x0+PROVA.km*1000-n.x;
    if(falta<NPCK.corr.sprintKm*1000&&falta>0){teto=Math.min(F*3.2,(700+40*5)*n.spr)*(.4+.6*n.res/100);alvo=teto}
-   else if(n.ataque<=0&&n.res>60&&Math.random()<NPCK.corr.ataqueP*dt*(g>3?2.5:1)*(falta<5000?3:1)*n.agr){n.ataque=mr(20,60);falar(n,FALA.ataque,.7,true)}
+   else if(n.ataque<=0&&n.res>60&&Math.random()<NPCK.corr.ataqueP*(MODO==='rachao'?NPCK.fuga.atq:1)*dt*(g>3?2.5:1)*(falta<5000?3:1)*n.agr){n.ataque=mr(20,60);falar(n,FALA.ataque,.7,true)}
    else if(f.n&&f.g<1.6&&Math.random()<dt/25)falar(n,n.fad>65?FALA.cansado:FALA.grupo,.5)}
   if(n.segue>0)n.segue-=dtp}
  n.pw+=(clamp(alvo,0,teto)-n.pw)*Math.min(1,dt*4);
@@ -1879,19 +1906,58 @@ function provaGrade(forca,dope){const n=NPCK.corr.n;NPCS=[];const L=LB(),tps=Obj
   NPCS.push(npcNovo({nome:nomes[i],tipo:tp,ftp:f,pace:mr(.78,.86),x:S.x+(i%5-2)*L*.9+(Math.floor(i/5)-1)*L*1.2,v:S.v,papel:'corrida',
    bolso:npcBolso(dope),azul:dope,agr:mr(.4,1.6),lane:.1+((i*7)%5)*.08}))}}
 // 16/12 (dono): grade do Rachão pela categoria (força em relação ao SEU FTP; o Rachão não tem patente)
-const rachCat=()=>ECO.prova.rcat[PROVA.cat]||ECO.prova.rcat.reg;
+const rachCat=()=>ECO.prova.rcat[PROVA.cat]||ECO.prova.rcat.fds;
 function subidaPorKm(x0,km){let h=0;for(let x=x0;x<x0+km*1000;x+=50){const g=rampa(x);if(g>0)h+=50*g/100}return h/km}
-function rachaoGrade(F){const C=rachCat(),n=NPCK.corr.n,L=LB(),nomes=NOMES.slice().sort(()=>Math.random()-.5),dp=C.dope?NPCK.corr.dope:1;
+function rachaoGrade(F){const C=rachCat(),n=NPCK.corr.n,L=LB(),nomes=NOMES.slice().sort(()=>Math.random()-.5),dp=1;
  const nf=C.fortes?Math.round(mr(C.fortes[0],C.fortes[1]+.99)-.49):0;NPCS=[];
  for(let i=0;i<n;i++){const tp=pick(Object.keys(TIPOS)),k=i<nf?mr(C.forteF[0],C.forteF[1]):mr(C.f[0],C.f[1]);
-  NPCS.push(npcNovo({nome:nomes[i],tipo:tp,ftp:F*k*dp,pace:mr(.78,.86),x:S.x+(i%5-2)*L*.9+(Math.floor(i/5)-1)*L*1.2,v:S.v,papel:'corrida',
-   bolso:npcBolso(true),azul:true,agr:mr(.4,1.6),lane:.1+((i*7)%5)*.08}))}
+  NPCS.push(npcNovo({nome:nomes[i],tipo:tp,ftp:F*k*dp,pace:mr(.78,.86)*(PROVA.km>=80?NPCK.fuga.dosa[1]:PROVA.km>=50?NPCK.fuga.dosa[0]:1),x:S.x+(i%5-2)*L*.9+(Math.floor(i/5)-1)*L*1.2,v:S.v,papel:'corrida',
+   bolso:npcBolsoSorteio(),azul:Math.random()<(C.azulP||0),agr:mr(.4,1.6),lane:.1+((i*7)%5)*.08}))}
  PROVA.serra=subidaPorKm(S.x,PROVA.km);PROVA.complo=null;
  // complô: o líder é do tipo que a pista favorece (escalador na serra, sprinter no plano), um dos mais fortes; 3–4 trabalham para ele
  if(C.complo&&Math.random()<C.complo){const tl=PROVA.serra>=C.serra?'escalador':'sprinter',ord=NPCS.slice().sort((a,b)=>b.ftp-a.ftp),ld=ord[0];
   const T=TIPOS[tl];Object.assign(ld,{tipo:tl,kg:T.kg,cda:T.cda,spr:T.spr,agr:.3,lider:true});
   const ng=Math.round(mr(C.greg[0],C.greg[1]+.99)-.49);ord.slice(1).filter(q=>q.ftp<ld.ftp).slice(0,ng).forEach(q=>{q.greg=ld;q.agr=.2});
-  PROVA.complo={tipo:tl,n:ng}}}
+  PROVA.complo={tipo:tl,n:ng}}
+ fugaPlano()}
+// 20/12 (dono): no Rachão nem todo mundo tem o bolso cheio — sorteio: 35% completo · 40% médio · 25% na raça
+function npcBolsoSorteio(){const r=Math.random(),B=NPCK.fuga.bolso;
+ if(r<B[0])return{agua:5,iso:5,banana:3,gel:3};
+ if(r<B[0]+B[1])return{agua:5,iso:5,banana:0,gel:Math.random()<.5?1:2};
+ return{agua:5,iso:0,banana:Math.random()<.5?1:0,gel:0}}
+// 20/12 (dono): FUGA no Rachão — 1 a 3 rivais saem juntos e seguram ~106–115% do FTP por vários km; o pelotão deixa ir e
+// caça mais quando a diferença passa de ~40 s, e caça de vez nos últimos 10 km. Quem está na fuga pode quebrar.
+function fugaPlano(){const K=NPCK.fuga,km=PROVA.km,q=km<=30?K.n30:km<=50?K.n50:K.n80;
+ const nf=Math.round(mr(q[0],q[1]+.99)-.49);PROVA.fugas=[];PROVA.fst=[];
+ for(let i=0;i<nf;i++)PROVA.fugas.push(S.x0+mr(K.km[0],K.km[1])*km*1000);PROVA.fugas.sort((a,b)=>a-b)}
+function fugaTick(){if(MODO!=='rachao'||!PROVA.fugas)return;const K=NPCK.fuga,L=LB(),vivos=NPCS.filter(n=>!n.fora&&n.fim==null&&!n.quebrou);
+ // nova fuga: quando o pelotão passa do km sorteado (uma de cada vez)
+ if(PROVA.fugas.length&&vivos.length){const fr=Math.max(...vivos.map(n=>n.x));const aberta=PROVA.fst.some(f=>f.fim==null);
+  if(fr>=PROVA.fugas[0]&&!aberta){
+   // sai do grupo onde VOCÊ está (se tem 3+ rivais perto); senão, do grupo da frente da prova
+   const perto=x=>vivos.filter(n=>Math.abs(n.x-x)<3*L).length,ref=perto(S.x)>=3?S.x:fr;
+   const cand=vivos.filter(n=>!n.lider&&!n.greg&&!n.fuga&&n.res>K.resMin&&n.fad<K.fadMax);
+   const frenteG=ref<S.x0+PROVA.km*1000*.85?cand.filter(n=>Math.abs(n.x-ref)<3*L):[];   // nos últimos 15% não sai fuga nova
+   if(!frenteG.length){PROVA.fugas[0]+=2000;if(PROVA.fugas[0]>S.x0+PROVA.km*1000*.85||ref>=S.x0+PROVA.km*1000*.85)PROVA.fugas.shift()}   // ninguém em condição: tenta 2 km depois
+   else{PROVA.fugas.shift();const a=frenteG[Math.floor(Math.random()*frenteG.length)],nq=Math.random()<K.qtd[0]?1:Math.random()<K.qtd[1]?2:3;
+    const gr=[a,...cand.filter(o=>o!==a).sort((p,q)=>Math.abs(p.x-a.x)-Math.abs(q.x-a.x)).slice(0,nq-1)],f=mr(K.f[0],K.f[1]),id=PROVA.fst.length;
+    for(const o of gr){o.fuga=f;o.fugaId=id;o.ataque=mr(K.salto[0],K.salto[1])}
+    PROVA.fst.push({t0:S.t,abriu:false,n:gr.length,km:+((a.x-S.x0)/1000).toFixed(1),f:+f.toFixed(2),fim:null,quebrou:0,azul:gr.filter(o=>o.azul).length,maxGap:0});
+    falar(a,FALA.ataque,1,true)}}}
+ // fugas em andamento: pegos (2+ do pelotão colados), quebrados ou chegaram
+ for(const f of PROVA.fst){if(f.fim!=null)continue;const id=PROVA.fst.indexOf(f),gr=NPCS.filter(n=>n.fugaId===id&&n.fuga);
+  // abriu: o 1º do pelotão ficou 2+ bikes atrás do último da fuga; sem abrir em ~3 min de prova, não pegou
+  if(gr.length&&!f.abriu){const ul=Math.min(...gr.map(n=>n.x)),pz=NPCS.filter(o=>!o.fuga&&!o.fora&&o.fim==null&&!o.quebrou&&o.x<ul+L).map(o=>o.x);
+   const d=pz.length?(ul-Math.max(...pz))/L:9;if(d>=2)f.abriu=true;else if((S.t-f.t0)*P.ts>180)for(const n of gr)n.fuga=0}
+  for(const n of gr){if(n.quebrou){n.fuga=0;f.quebrou++;continue}if(n.fim!=null){n.fuga=0;f.fim='chegou';continue}
+   if(!f.abriu)continue;
+   const perto=NPCS.filter(o=>o!==n&&!o.fuga&&!o.quebrou&&!o.fora&&o.fim==null&&Math.abs(o.x-n.x)<K.pego*L).length;
+   const passou=NPCS.filter(o=>!o.fuga&&!o.quebrou&&!o.fora&&o.x>n.x+L).length+(S.x>n.x+L?1:0);   // o pelotão passou por ele
+   if(perto>=2||passou>=2||S.x>n.x+2*L){n.fuga=0;n.ataque=0;falar(n,FALA.cansado,.6)}}
+  const pel=vivos.filter(n=>!n.fuga),ld=Math.max(...gr.map(n=>n.x),-1e12);
+  if(gr.length&&pel.length){const pm=Math.max(S.x,...pel.map(n=>n.x));f.maxGap=Math.max(f.maxGap,Math.round((ld-pm)/Math.max(6,S.v||10)))}
+  if(!NPCS.some(n=>n.fugaId===id&&n.fuga))f.fim=f.fim||(f.quebrou>=f.n?'quebrou':'pega');
+  if(f.fim==='chegou')for(const n of NPCS)if(n.fugaId===id)n.fuga=0}}
 const posAtual=()=>1+NPCS.filter(n=>n.fim!=null||(!n.quebrou&&n.x>S.x)).length;
 // ---------- eventos (caminhão, furgão, torcedor, moedas, NPCs) ----------
 function eventosNovo(){const C=ECO.caminhao,M=ECO.moedasPista,livre=MODO==='livre',kmF=mr(2,30);
@@ -1951,7 +2017,7 @@ function eventosPasso(dt){S.vac=0;if(MODO==='abertura'||!EV||!CAMV.sk||S.fim)ret
    if(n.papel==='livre'&&!n.passou&&rel<-.3&&rel>-1.5){n.passou=true;if(Math.random()<.6){n.segue=mr(60,240);falar(n,FALA.roda,.6)}else falar(n,n.fad>65?FALA.cansado:FALA.passou,.5)}
    if(rel<-(bx/sk/L)-6||rel>(W/sk/L)+25)n.fora=true}
   NPCS=NPCS.filter(n=>!n.fora)}
- for(const n of NPCS)npcPasso(n,dt);
+ fugaTick();for(const n of NPCS)npcPasso(n,dt);
  const f=frente(S.x,null);const vacN=vacGrupo(S.x,null,f);S.vac=Math.max(vacV,vacN);
  if(c&&c.tipo==='caminhao'&&vacV>.2&&vacV>=vacN)S.camKm+=S.v*dt*P.ts/1000;   // conquista CARONA DE CAMINHÃO
  if(S.gas>0){S.gas-=dt;S.mord=0;S.ms=Math.max(0,S.ms-30*dt)}
@@ -2239,9 +2305,10 @@ function fimCrono(chegou,aband){if(S.pago)return;S.pago=true;S.fim=true;pausado=
  document.getElementById('fimDeNovo').textContent='CORRER DE NOVO';
  pausaEl.hidden=true;mostraFim()}
 // fim do Rachão / Corrida (regras do carreira.js antigo). Quem não chegou: tempo estimado pelo ritmo atual; quem quebrou = abandonou.
+const difTxt=s=>{s=Math.round(s);return s<3600?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):relogio(s)};   // diferença para o vencedor: 4:12
 function fimCorrida(quebrouEu,chegou,aband){if(S.pago)return;S.pago=true;S.fim=true;pausado=true;dedos.clear();teclado=false;atualizaHold();
  const tp=S.t-S.t0,km=Math.min(PROVA.km,(S.x-S.x0)/1000),meta=PROVA.km*1000,rach=MODO==='rachao',L=[];let moedas=0,xp=0,pos=0,up=0,sobe='';
- const cl=NPCS.map(n=>({nome:n.nome,tipo:n.tipo,gi:n.gi,t:n.fim!=null?n.fim:n.quebrou?null:tp+Math.max(0,S.x0+meta-n.x)/Math.max(1,n.v)/P.ts}));
+ const cl=NPCS.map(n=>({nome:n.nome,tipo:n.tipo,gi:n.gi,q:n.quebrou,t:n.fim!=null?n.fim:n.quebrou&&MODO!=='rachao'?null:tp+Math.max(0,S.x0+meta-n.x)/Math.max(1,n.quebrou?Math.min(n.v,6):n.v)/P.ts}));   // 20/12: no Rachão quem quebrou tem tempo estimado (devagar)
  if(chegou)cl.push({nome:meuNome(),eu:true,t:tp});
  if(PROVA.tipo==='etapa'&&campAtivo())return fimEtapa(cl,chegou,aband,tp,km);
  cl.sort((a,b)=>(a.t==null)-(b.t==null)||a.t-b.t);
@@ -2250,10 +2317,10 @@ function fimCorrida(quebrouEu,chegou,aband){if(S.pago)return;S.pago=true;S.fim=t
  L.push(['Distância',fmt(km,1)+' / '+PROVA.km+' km'],['Tempo',relogio(tp*P.ts)]);
  if(LAB())L.push(['LAB do GM','nada vai para a carreira']);
  else{
-  if(aband)moedas=rach&&!PROVA.aposta?0:Math.floor(km*ECO.prova.rachaoKm*ECO.aband);   // 16/12: Rachão sem aposta não dá moedas
-  else if(!chegou)xp=km*ECO.prova.xpKm;
+  if(aband)moedas=Math.floor(km*(rach?ECO.moedaKm:ECO.prova.rachaoKm)*ECO.aband);   // 20/12: Rachão paga moedas por km nas 2 categorias
+  else if(!chegou){xp=km*ECO.prova.xpKm;if(rach)moedas=Math.floor(km*ECO.moedaKm*ECO.aband)}
   else{const xpp=ECO.prova.xpPos[Math.min(pos,15)-1];
-   if(rach){xp=km*ECO.prova.xpKm*ECO.prova.rxpPos[Math.min(pos,15)-1]*rachCat().xp;moedas=Math.round(PROVA.aposta*(ECO.prova.aposta.mult[pos]||0));CS.treinos++;if(PROVA.aposta>=500&&(ECO.prova.aposta.mult[pos]||0)>1)cqAdd('apost500');
+   if(rach){xp=km*ECO.prova.xpKm*ECO.prova.rxpPos[Math.min(pos,15)-1]*rachCat().xp;S.mProva=Math.round(km*ECO.moedaKm*ECO.prova.rxpPos[Math.min(pos,15)-1]);moedas=S.mProva+Math.round(PROVA.aposta*(ECO.prova.aposta.mult[pos]||0));CS.treinos++;if(PROVA.aposta>=500&&(ECO.prova.aposta.mult[pos]||0)>1)cqAdd('apost500');
     const r=CS.rec[PROVA.km];if(r==null||tp*P.ts<r){xp+=ECO.prova.xpRec;CS.rec[PROVA.km]=Math.round(tp*P.ts);L.push(['RECORDE NO '+PROVA.km+' KM','+'+ECO.prova.xpRec+' XP'])}
     if(!CS.melhorPos[PROVA.km]||pos<CS.melhorPos[PROVA.km])CS.melhorPos[PROVA.km]=pos}
    else{xp=xpp;moedas=ECO.prova.pos[Math.min(pos,15)-1];CS.corridas++;
@@ -2262,19 +2329,22 @@ function fimCorrida(quebrouEu,chegou,aband){if(S.pago)return;S.pago=true;S.fim=t
   if(rach&&chegou){if(pos===1){cqAdd('vitR');cqAdd('seqR')}else CS.cq.seqR=0;if(pos<=3)cqAdd('podR')}
   csSalvar();
   if(rach)L.push(['Categoria',rachCat().n+(PROVA.complo?' · complô':'')]);
-  if(rach&&PROVA.aposta)L.push(['Aposta',PROVA.aposta+' moedas'+(chegou&&pos<=3?' → recebeu '+moedas:' (perdeu)')]);
-  else if(rach)L.push(['Prêmio','só XP']);
-  else L.push(['Prêmio',moedas+' moedas']);
+  if(rach&&chegou)L.push(['Moedas da prova','+'+S.mProva]);
+  if(rach&&PROVA.aposta)L.push(['Aposta',PROVA.aposta+' moedas'+(chegou&&pos<=3?' → recebeu '+(moedas-S.mProva):' (perdeu)')]);
+  if(rach&&!chegou)L.push(['Moedas da prova','+'+moedas]);
+  if(!rach)L.push(['Prêmio',moedas+' moedas']);
+  if(rach&&PROVA.fst&&PROVA.fst.length)L.push(['Fugas',PROVA.fst.length+' · '+PROVA.fst.map(f=>f.fim==='chegou'?'chegou':f.fim==='quebrou'?'quebrou':'pega').join(' · ')]);
   L.push(['XP','+'+xp]);
   if(sobe)L.push(['PATENTE NOVA',sobe]);
   if(up)L.push(['NÍVEL '+CS.nivel+'!','+'+up+' ponto'+(up>1?'s':'')+' de habilidade']);
   L.push(...cqFim({tipo:rach?'rachao':'corrida',pos:chegou?pos:0,vacKm:S.vacKm,margem}));
   L.push(['Saldo',fmt(CS.moedas,0)+' moedas'])}
- const top=cl.slice(0,5).map((c,i)=>`<div><span>${i+1}º ${esc(c.nome)}${c.eu?titSpan():''}</span><b>${c.t==null?'abandonou':relogio(c.t*P.ts)}</b></div>`).join('');
+ // 20/12 (dono): classificação completa, com a diferença para o vencedor; você em destaque (e no fim, se não chegou)
+ const t1=cl[0]&&cl[0].t!=null?cl[0].t:null,linha=(c,i)=>`<div${c.eu?' style="color:#f5c518"':''}><span>${i==null?'—':i+1+'º'} ${esc(c.nome)}${c.eu?titSpan():''}</span><b>${c.t==null?(c.q?'quebrou':'abandonou'):(i===0||t1==null?relogio(c.t*P.ts):'+'+difTxt((c.t-t1)*P.ts))+(c.q?' · quebrou':'')}</b></div>`;
+ const top=cl.map((c,i)=>linha(c,i)).join('')+(chegou?'':linha({nome:meuNome(),eu:true,t:null,q:quebrouEu},null));
  document.getElementById('fimT').textContent=aband?'PROVA ENCERRADA':!chegou?'QUEBROU':pos===1?'VOCÊ VENCEU!':pos+'º LUGAR';
- document.getElementById('fimS').textContent=(rach?'RACHÃO '+rachCat().n+' ':'CORRIDA ')+PROVA.km+' km'+(!chegou&&!aband?' • abandonou no km '+fmt(km,1):'');
- document.getElementById('fimL').innerHTML=L.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')+'<h3 style="margin:10px 0 2px;font:italic 900 15px system-ui">CLASSIFICAÇÃO</h3>'+top+
-  (pos>5?`<div><span>${pos}º ${esc(meuNome())}${titSpan()}</span><b>${relogio(tp*P.ts)}</b></div>`:'');
+ document.getElementById('fimS').textContent=(rach?rachCat().n+' ':'CORRIDA ')+PROVA.km+' km'+(!chegou&&!aband?' • abandonou no km '+fmt(km,1):'');
+ document.getElementById('fimL').innerHTML=L.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')+'<h3 style="margin:10px 0 2px;font:italic 900 15px system-ui">CLASSIFICAÇÃO</h3>'+top;
  document.getElementById('fimDeNovo').textContent=rach?'RACHÃO DE NOVO':MODO==='corrida'?'CORRER DE NOVO':'PEDALAR DE NOVO';
  pausaEl.hidden=true;mostraFim()}
 // fim de uma ETAPA de Tour: tempo de todos (quebrou/abandonou = último que chegou + 8% do vencedor), geral, prêmios; 5ª etapa = final
@@ -2571,7 +2641,7 @@ function comecar(modo,op){if(MODO!=='abertura')return;gmGrana();
 function veu(a=.8,dur=.9){const v=document.getElementById('veu');v.style.transition='none';v.style.opacity=a;void v.offsetWidth;v.style.transition='opacity '+dur+'s ease-out';v.style.opacity=0}
 function mostraFim(){const el=document.getElementById('fim');tutSai(false);if(el.hidden){somUi('fim');fimMontar()}el.hidden=false}
 function comecarJa(modo,op){if(MODO!=='abertura')return;veu(.75,1);
- if(modo==='rachao'){const cat=ECO.prova.rcat[op&&op.cat||CS.rachaoCat]?op&&op.cat||CS.rachaoCat:'reg',ap=ECO.prova.rcat[cat].ap?op&&op.aposta||CS.aposta:0;
+ if(modo==='rachao'){const cat=ECO.prova.rcat[op&&op.cat||CS.rachaoCat]?op&&op.cat||CS.rachaoCat:'fds',ap=ECO.prova.rcat[cat].ap?op&&op.aposta||CS.aposta:0;
   if(!LAB()&&CS.moedas<ap)return;PROVA={km:op&&op.km||CS.rachaoKm||30,aposta:LAB()?0:ap,tipo:'rachao',cat};
   if(!LAB()&&ap){CS.moedas-=ap;csSalvar()}}   // Rachão Aberto = aposta, paga na largada
  if(modo==='crono'){const k=CRONO.mapas[op&&op.km]?op.km:50;PROVA={km:k,aposta:0,tipo:'crono'}}
@@ -2697,7 +2767,7 @@ function renderCentral(){gmGrana();if(abaAtual!=='garagem')GAR_PROVA={};if(abaAt
   if(!PORTA){const C=campAtivo(),pt=patAtual(),M=LAB()?{ok:1}:metaHoje(),mp=CS.melhorPos[CS.rachaoKm],cr=crRec(CS.crKm),
     eu=C&&C.etapa?campGeral(C).find(x=>x.eu):null,dest=C?'tours':!M.ok?'livre':'';
    const P4=[['livre','PEDAL LIVRE','Estrada sem fim, até quebrar.',CS.recLivre?'Recorde '+fmt(CS.recLivre,1)+' km':'Sem recorde ainda'],
-    ['rachao','RACHÃO','3 categorias. Só o Aberto vale moedas.',mp?'Melhor: '+mp+'º no '+CS.rachaoKm+' km':'Escolha e dispute'],
+    ['rachao','RACHÃO','Rachão e Rachão com aposta. Os dois pagam moedas.',mp?'Melhor: '+mp+'º no '+CS.rachaoKm+' km':'Escolha e dispute'],
     ['tours','TOURS','5 etapas. Vencer sobe de patente.',C?'Etapa '+(C.etapa+1)+'/'+CAMP.etapas+(eu?' · '+eu.pos+'º na geral':''):'Patente '+pt.n],
     ['crono','CONTRARRELÓGIO','Só você e o relógio.',cr?'Recorde '+relogio(cr)+' ('+CS.crKm+' km)':'Sem recorde ainda']];
    h.push(`<div class="card larga portas">${P4.map(([k,n,d,st])=>`<button class="porta p_${k} ${dest===k?'dest':''}" data-porta="${k}" type="button">
@@ -2708,11 +2778,11 @@ function renderCentral(){gmGrana();if(abaAtual!=='garagem')GAR_PROVA={};if(abaAt
    <p>Recorde: <span class="ac">${CS.recLivre?fmt(CS.recLivre,1)+' km':'—'}</span></p>
    <p>Caminhão de banana, furgão do gel, torcedor com água e moedas na pista. Sair com o bolso vazio = o que pegar na estrada fica no seu estoque.</p></div>
    <button class="lp" data-modo="livre" data-escolhe="1" type="button">ESCOLHER O BOLSO</button></div></div>`);
-  if(PORTA==='rachao'){const A=ECO.prova.aposta.op,RC=ECO.prova.rcat;if(!A.includes(CS.aposta))CS.aposta=A[0];if(!RC[CS.rachaoCat])CS.rachaoCat='reg';
+  if(PORTA==='rachao'){const A=ECO.prova.aposta.op,RC=ECO.prova.rcat;if(!A.includes(CS.aposta))CS.aposta=A[0];if(!RC[CS.rachaoCat])CS.rachaoCat='fds';
   if(!ECO.prova.km.includes(CS.rachaoKm))CS.rachaoKm=30;const C=RC[CS.rachaoCat],semG=C.ap&&!LAB()&&CS.moedas<CS.aposta;
-  const RTXT={fds:'Rivais um pouco mais fracos que você',reg:'Rivais do seu nível',aberto:'Qualquer um: sempre 2–3 bem fortes, às vezes complô'};
+  const RTXT={fds:'A turma do fim de semana: rivais perto do seu nível',aberto:'Qualquer um: sempre 2–3 bem fortes, às vezes complô'};
   h.push(`<div class="card larga"><p style="font-size:12.5px">Corrida clandestina: vale tudo para todo mundo — itens, gel azul e vácuo de caminhão. A categoria só muda quem aparece e se tem aposta.</p><div class="rCats">${Object.keys(RC).map(k=>`<button class="rCat" data-rcat="${k}" type="button" aria-pressed="${CS.rachaoCat===k}">
-    <b>${RC[k].n}${RC[k].ap?'<i class="moeda"></i>':''}</b><small>${RTXT[k]}</small><em>${RC[k].ap?'APOSTA · 1º 5× · 2º 2× · 3º DEVOLVE':'SÓ XP'}</em></button>`).join('')}</div>
+    <b>${RC[k].n}${RC[k].ap?'<i class="moeda"></i>':''}</b><small>${RTXT[k]}</small><em>${RC[k].ap?'MOEDAS + APOSTA · 1º 5× · 2º 2× · 3º DEVOLVE':'MOEDAS PELA COLOCAÇÃO'}</em></button>`).join('')}</div>
    <div class="rVai"><div class="grp"><span>DISTÂNCIA</span>${ECO.prova.km.map(k=>`<button class="chip" data-rkm="${k}" type="button" aria-pressed="${CS.rachaoKm===k}">${k} km</button>`).join('')}</div>
     ${C.ap?`<div class="grp"><span>APOSTA</span>${A.map(a=>`<button class="chip" data-ap="${a}" type="button" aria-pressed="${CS.aposta===a}"><i class="moeda"></i>${a}</button>`).join('')}</div>`:''}
     <button class="lp" data-modo="rachao" type="button" ${semG?'disabled':''}>${semG?'SEM MOEDAS':C.ap?'APOSTAR '+CS.aposta+' E LARGAR':'LARGAR '+CS.rachaoKm+' KM'}</button></div>
@@ -2960,7 +3030,7 @@ function fimMontar(){fimPara();
   at+=1900;FIM_T.push(setTimeout(()=>{const k=cqB.firstChild;if(k&&k.classList)k.classList.add('sai')},at-320))});
  if(cqs.length)FIM_T.push(setTimeout(()=>{cqB.innerHTML=`<button class="fvCqRes" type="button">🏅 ${cqs.length} conquista${cqs.length>1?'s':''} nova${cqs.length>1?'s':''} · ver</button>`;cqB.firstChild.onclick=()=>detAbre(true)},at));
  // HISTÓRICO: guarda as últimas 10 (tudo em texto). 13/12 (dono): entrou e saiu não conta — só com 1 km ou 1 minuto (Rachão com aposta paga conta sempre)
- if(!lab&&(km>=1||S.t-S.t0>=60||(MODO==='rachao'&&PROVA.aposta>0))){const nomeM={livre:'PEDAL LIVRE',rachao:'RACHÃO '+(rachCat().n)+' '+PROVA.km+' KM',corrida:PROVA.tipo==='etapa'?'TOUR':'CORRIDA',crono:'CONTRARRELÓGIO '+PROVA.km+' KM'}[MODO]||String(MODO).toUpperCase();
+ if(!lab&&(km>=1||S.t-S.t0>=60||(MODO==='rachao'&&PROVA.aposta>0))){const nomeM={livre:'PEDAL LIVRE',rachao:rachCat().n+' '+PROVA.km+' KM',corrida:PROVA.tipo==='etapa'?'TOUR':'CORRIDA',crono:'CONTRARRELÓGIO '+PROVA.km+' KM'}[MODO]||String(MODO).toUpperCase();
   CS.hist=[{t:Date.now(),m:nomeM,tit:titTxt,sub:document.getElementById('fimS').textContent,st:st.map(x=>[x.a,x.b,x.s]),moe:dM,xp:Math.round(dX),cq:cqs.map(c=>c.n),
    r:rows.map(r=>r.h?['§',r.h]:[r.a,r.b]).filter(r=>r[0]!=='Saldo').concat(extra)}].concat(CS.hist||[]).slice(0,10);csSalvar()}}
 // ---------- HISTÓRICO (aba da Central)
@@ -2977,7 +3047,7 @@ function histHTML(){const L=CS.hist||[];
   <div class="hDet fvRows">${(r.r||[]).map(([a,b])=>a==='§'?`<h3>${esc(b)}</h3>`:`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
   <span class="hMais">TOQUE PARA VER TUDO</span></div>`))}
 // ---------- DICAS DE 1ª VEZ (sem pausar; uma vez cada)
-const DICAS={rachao:'<b>RACHÃO</b> Os rivais usam itens: guarde os seus para o final. No Aberto, fique no top 3 para não perder a aposta.',
+const DICAS={rachao:'<b>RACHÃO</b> Os rivais usam itens: guarde os seus para o final. Fique de olho nas fugas. Com aposta, fique no top 3 para não perder.',
  crono:'<b>CONTRARRELÓGIO</b> Só você e o relógio. Ritmo constante rende mais que sprint.',
  etapa:'<b>TOUR</b> Vale o tempo somado das 5 etapas. Quebrar custa caro na geral.',
  loja:'<b>LOJA</b> Banana e gel só saem do estoque quando você usa. O que pegar na estrada fica seu.',
