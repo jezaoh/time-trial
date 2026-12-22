@@ -358,6 +358,8 @@ body.gm #central footer.gm-so{display:flex}
 .arv .ef{min-height:0}
 .talLeg{margin:0;font-size:11px}.talLeg i{width:20px;height:20px;font-size:11px}
 /* Loja: cartões mais baixos */
+.lojaQ{display:flex;align-items:center;gap:6px;width:100%}.lojaQ [data-compra]{margin-left:auto;white-space:nowrap;padding:7px 12px!important}.lojaQ .q{min-width:30px;text-align:center;font:italic 900 17px system-ui}
+.lojaQ .chip{padding:5px 11px;font-size:15px;touch-action:manipulation;user-select:none;-webkit-user-select:none}.lojaQ .chip.mx{font-size:11px;padding:7px 9px}
 .lojaC{gap:5px}.lojaC img{height:40px!important}.lojaC h3{font-size:15px}.lojaC p{font-size:12px;line-height:1.3}.lojaC .lp.peq{padding:7px 16px;font-size:13px}
 /* Conquistas: total e título lado a lado */
 .cqDois{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}.cqDois>div{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -546,7 +548,7 @@ const I18N={
  'Não solte! Cole na roda dele.':'Don\'t let go! Get on his wheel.','BRUUUM! Pegou a roda. Viu o quanto gasta? Soltou, a força cai.':'VROOOM! You caught the wheel. See how much it costs? Let go and your power drops.','Rivais do seu nível':'Rivals at your level','tudo liberado: até 3 itens, gel azul e vácuo de caminhão':'anything goes: up to 3 items, blue gel and truck draft','tudo liberado':'anything goes','Qualquer um: sempre 2–3 bem fortes, às vezes complô':'Anyone: always 2–3 very strong, sometimes a team plot',
  'APOSTA · 1º 5× · 2º 2× · 3º DEVOLVE':'BET · 1ST 5× · 2ND 2× · 3RD REFUND','14 rivais':'14 rivals',
  'Caminhão de banana, furgão do gel, torcedor com água e moedas na pista. Sair com o bolso vazio = o que pegar na estrada fica no seu estoque.':'Banana truck, gel van, fans with water and coins on the road. Leave with an empty pocket = what you pick up goes to your stock.',
- 'Rachão e Rachão com aposta. Os dois pagam moedas.':'Rachão and Rachão with a bet. Both pay coins.','A turma do fim de semana: rivais perto do seu nível':'The weekend crew: rivals close to your level','MOEDAS PELA COLOCAÇÃO':'COINS BY POSITION','MOEDAS + APOSTA':'COINS + BET','RACHÃO COM APOSTA':'RACHÃO WITH A BET','3º DEVOLVE':'3rd GETS IT BACK','Moedas da prova':'Race coins','quebrou':'cracked','abandonou':'quit','fugas':'breakaways','Fugas':'Breakaways','Fuga chegou':'Breakaway made it','Fuga pega':'Breakaway caught','SÓ XP':'XP ONLY','só XP':'XP only','FIM DE SEMANA':'WEEKEND','REGULARES':'REGULARS','ABERTO':'OPEN','complô':'team plot','Categoria':'Category',
+ 'Rachão e Rachão com aposta. Os dois pagam moedas.':'Rachão and Rachão with a bet. Both pay coins.','A turma do fim de semana: rivais perto do seu nível':'The weekend crew: rivals close to your level','MOEDAS PELA COLOCAÇÃO':'COINS BY POSITION','MÁX':'MAX','MOEDAS + APOSTA':'COINS + BET','RACHÃO COM APOSTA':'RACHÃO WITH A BET','3º DEVOLVE':'3rd GETS IT BACK','Moedas da prova':'Race coins','quebrou':'cracked','abandonou':'quit','fugas':'breakaways','Fugas':'Breakaways','Fuga chegou':'Breakaway made it','Fuga pega':'Breakaway caught','SÓ XP':'XP ONLY','só XP':'XP only','FIM DE SEMANA':'WEEKEND','REGULARES':'REGULARS','ABERTO':'OPEN','complô':'team plot','Categoria':'Category',
  'Rivais mais fracos que você, sem doping. Vale só XP.':'Rivals weaker than you, no doping. XP only.','Rivais do seu nível, doping liberado. Vale só XP.':'Rivals at your level, doping allowed. XP only.',
  'Qualquer um aparece: sempre 2–3 bem fortes, às vezes um complô para um líder. Aposta: 1º leva 5×, 2º 2×, 3º devolve.':'Anyone can show up: always 2–3 very strong riders, sometimes a team working for a leader. Bet: 1st wins 5×, 2nd 2×, 3rd gets it back.',
  'PRÓXIMO':'NEXT',
@@ -832,7 +834,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='21/12/2026 23:03 link de teste ?teste=17 (nível e moedas prontos)';
+const VERSAO='21/12/2026 23:16 loja: comprar vários de uma vez';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -2844,7 +2846,9 @@ function renderCentral(){gmGrana();if(abaAtual!=='garagem')GAR_PROVA={};if(abaAt
   ECO.loja.forEach(it=>{const tem=it.id==='reset'?`${usados} ponto${usados===1?'':'s'} usado${usados===1?'':'s'}`:'Você tem '+(CS.inv[it.id]||0),
     pode=CS.moedas>=it.p&&(it.id!=='reset'||usados>0);
    h.push(`<div class="card lojaC"><div class="linha">${imgItem(it.id)}<div><h3>${it.n}</h3><span class="ac">${fmt(it.p,0)} moedas</span></div></div>
-    <p>${it.d}</p><div class="linha"><span>${tem}</span><button class="lp peq" data-compra="${it.id}" type="button" style="margin-left:auto" ${pode?'':'disabled'}>COMPRAR</button></div></div>`)});
+    <p>${it.d}</p><div class="linha"><span>${tem}</span>${it.id==='reset'?'':`<span class="ac" data-lt="${it.id}" style="margin-left:auto;font-weight:800">${lojaTot(it)}</span>`}${it.id==='reset'?`<button class="lp peq" data-compra="${it.id}" type="button" style="margin-left:auto" ${pode?'':'disabled'}>COMPRAR</button>`:
+     `</div><div class="lojaQ" data-lq="${it.id}"><button class="chip" data-lqd="-1" type="button">−</button><b class="q">${lojaQ(it.id)}</b><button class="chip" data-lqd="1" type="button">+</button><button class="chip mx" data-lqd="max" type="button">MÁX</button>
+     <button class="lp peq" data-compra="${it.id}" type="button" ${CS.moedas>=it.p*lojaQ(it.id)?'':'disabled'}>COMPRAR</button></div>`}</div></div>`)});
   h.push(`<div class="card larga"><p>2 caramanholas de 5 goles: água grátis, ou isotônico no lugar (até 2 garrafas). Antes de cada pedalada você escolhe o que levar
    (banana até 3, gel até 3, 1 gel azul). Só sai do inventário o que você usar; o que pegar na estrada fica seu.</p></div>`)}
  else if(abaAtual==='garagem')h.push(garHTML());
@@ -2871,6 +2875,7 @@ function renderCentral(){gmGrana();if(abaAtual!=='garagem')GAR_PROVA={};if(abaAt
    for(const k in PLANO_B){CS.sk[k]+=PLANO_B[k]}CS.pontos-=n;PLANO_B={};csSalvar();somUi('folego');vibra([12,40,30]);
    if(novos.length)dicaMostra('<b>TALENTO LIBERADO</b> '+novos.map(k=>TAL[k].n+': '+TAL[k].d).join(' '));renderCentral()})}
  conteudo.querySelectorAll('[data-compra]').forEach(b=>b.onclick=()=>comprar(b.dataset.compra));
+ conteudo.querySelectorAll('[data-lq]').forEach(lojaQLiga);
  conteudo.querySelectorAll('[data-tourver]').forEach(b=>b.onclick=()=>{const id=b.dataset.tourver;TOUR_VER=TOUR_VER===id?null:id;const st=conteudo.scrollTop;renderCentral();conteudo.scrollTop=st;
   const v=document.getElementById('tourVer');if(v)v.scrollIntoView({behavior:'smooth',block:'nearest'})});
  conteudo.querySelectorAll('[data-tour]').forEach(b=>b.onclick=()=>{const D=campDef(b.dataset.tour),p=campInsc();
@@ -2960,12 +2965,28 @@ document.getElementById('cpOk').onclick=()=>{document.getElementById('campeao').
 document.getElementById('cfNao').onclick=()=>{cfEl.hidden=true;cfFaz=null};
 cfEl.onclick=e=>{if(e.target===cfEl){cfEl.hidden=true;cfFaz=null}};
 document.getElementById('cfSim').onclick=()=>{cfEl.hidden=true;const f=cfFaz;cfFaz=null;if(f)f()};
+// 22/12 (dono): comprar VÁRIOS de uma vez — quantidade com − / + (segurar acelera) e MÁX; sem limite de estoque.
+// Confirmação só para compra grande (> LOJA_CONF moedas) ou gel azul; o resto compra direto.
+const LOJA_CONF=200,LQ={};
+const lojaQ=id=>LQ[id]||1,lojaTot=it=>{const q=lojaQ(it.id);return(EN()?'Total: ':'Total: ')+fmt(q*it.p,0)+(EN()?' coins':' moedas')};
+function lojaQMuda(el,d){const id=el.dataset.lq,it=ECO.loja.find(x=>x.id===id),mx=Math.max(1,Math.floor(CS.moedas/it.p));
+ LQ[id]=d==='max'?mx:clamp(lojaQ(id)+d,1,Math.max(mx,1));el.querySelector('.q').textContent=LQ[id];
+ const t=conteudo.querySelector(`[data-lt="${id}"]`);if(t)t.textContent=lojaTot(it);
+ const b=el.querySelector('[data-compra]');b.disabled=CS.moedas<it.p*LQ[id]}
+function lojaQLiga(el){el.querySelectorAll('[data-lqd]').forEach(b=>{const d=b.dataset.lqd==='max'?'max':+b.dataset.lqd;let tm=0,iv=0,n=0;
+ const para=()=>{clearTimeout(tm);clearInterval(iv);tm=iv=0};
+ b.onpointerdown=e=>{e.preventDefault();lojaQMuda(el,d);if(d==='max')return;n=0;
+  tm=setTimeout(()=>{iv=setInterval(()=>{n++;lojaQMuda(el,d*(n>15?5:1))},90)},380)};   // segurou: repete e, depois de ~1,4 s, vai de 5 em 5
+ b.onpointerup=b.onpointerleave=b.onpointercancel=para;b.onclick=e=>e.preventDefault()})}
 function comprar(id){const it=ECO.loja.find(x=>x.id===id);if(!it||CS.moedas<it.p)return;
+ if(id!=='reset'){const q=lojaQ(id),tot=q*it.p;if(CS.moedas<tot)return;
+  if(tot<=LOJA_CONF&&id!=='azul')return comprarJa(id,q);
+  return confirmar('COMPRAR '+q+'× '+it.n+'?',`Custa <b class="ac">${fmt(tot,0)} moedas</b>. Você tem ${fmt(CS.moedas,0)}; fica com ${fmt(CS.moedas-tot,0)}.`,()=>comprarJa(id,q))}
  confirmar(it.id==='reset'?'RESETAR PONTOS?':'COMPRAR '+it.n+'?',`Custa <b class="ac">${fmt(it.p,0)} moedas</b>. Você tem ${fmt(CS.moedas,0)}; fica com ${fmt(CS.moedas-it.p,0)}.`,()=>comprarJa(id))}
-function comprarJa(id){const it=ECO.loja.find(x=>x.id===id);if(!it||CS.moedas<it.p||trava('c'+id))return;
- if(id==='reset'){let u=0;for(const k in CS.sk){u+=CS.sk[k];CS.sk[k]=0}if(!u)return;CS.pontos+=u}
- else CS.inv[id]=(CS.inv[id]||0)+1;
- CS.moedas-=it.p;csSalvar();som('moeda');vibra(VIB.compra);renderCentral()}
+function comprarJa(id,q=1){const it=ECO.loja.find(x=>x.id===id);if(!it||CS.moedas<it.p*q||trava('c'+id))return;
+ if(id==='reset'){q=1;let u=0;for(const k in CS.sk){u+=CS.sk[k];CS.sk[k]=0}if(!u)return;CS.pontos+=u}
+ else CS.inv[id]=(CS.inv[id]||0)+q;
+ CS.moedas-=it.p*q;LQ[id]=1;csSalvar();som('moeda');vibra(VIB.compra);renderCentral()}
 document.getElementById('gmMoedas').onclick=()=>{if(!GM)return;CS.moedas+=500;csSalvar();renderCentral()};
 document.getElementById('gmNivel').onclick=()=>{if(!GM)return;ganharXP(xpNec(CS.nivel)-CS.xp);csSalvar();renderCentral()};
 document.getElementById('gmZera').onclick=()=>{if(GM&&confirm('Zerar a carreira (moedas, itens, nível, habilidades)?')){CS=csNovo();csSalvar();renderCentral()}};
