@@ -832,7 +832,7 @@ function trHTML(h){if(!EN()||h==null)return h;const r=I18N_HTML[h];if(r!=null)re
 if(EN()){const CP=CanvasRenderingContext2D.prototype;for(const k of ['fillText','strokeText','measureText']){const f=CP[k];CP[k]=function(s,...a){return f.call(this,tr(s),...a)}}}
 </script>
 <script>
-const VERSAO='20/12/2026 15:02 rachão: 2 categorias, moedas, fuga, classificação completa, setinha';
+const VERSAO='21/12/2026 23:03 link de teste ?teste=17 (nível e moedas prontos)';
 // ---------------------------------------------------------------------------------------------
 // Números ajustáveis
 const PADRAO={ftp:246,toque:5,morde:1.5,come:6,tauIn:.06,volta:.05,dureza:0,vazio:5,   // 02/12: números do dono (GM)
@@ -1118,6 +1118,9 @@ function csLer(){const n=csNovo();try{const j=JSON.parse(localStorage.getItem(SA
   if(j.tut==null&&(j.livres>0||j.nivel>1||j.corridas>0||j.treinos>0))n.tut=1}}catch(e){}return n}   // 06/12: quem já jogava não ganha o tutorial à força
 function csSalvar(){try{localStorage.setItem(SAVE,JSON.stringify(CS))}catch(e){}}
 let CS=csLer();
+// 22/12 (dono): link de TESTE ?teste=17 = começa no nível 17, pontos para distribuir, 20 mil moedas e tutorial feito (só na 1ª vez com esse número; depois segue o save normal)
+{const m=/[?&]teste=(\d+)\b/.exec(location.search),nv=m?Math.min(ECO.nivelMax,Math.max(1,+m[1])):0;
+ if(nv&&CS.teste!==nv){const nome=CS.nome;CS=Object.assign(csNovo(),{nivel:nv,pontos:nv,moedas:20000,tut:1,teste:nv,nome});csSalvar()}}
 // 13/12 (dono): no modo GM, dinheiro infinito (repõe sempre que baixa de 500 mil)
 function gmGrana(){if(GM&&CS.moedas<500000){CS.moedas=999999;csSalvar()}}gmGrana();
 const meuNome=()=>CS.nome||'VOCÊ';
